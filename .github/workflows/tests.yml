@@ -39,7 +39,7 @@ jobs:
       - name: Download complete frozen checkpoint and evidence
         run: |
           curl --fail --location --retry 12 --retry-delay 10 --retry-all-errors --output "$RUNNER_TEMP/saarthi-v52.zip" https://github.com/KenGonsalves/SAARTHI_CARE/releases/download/v5.2-dev/Saarthi_Care_MuRIL_v5_2.zip
-          echo "a9b9b5e4e65a154118ab6526e3b3ad04cef13f5cc3f63696031b5082c77811c5  $RUNNER_TEMP/saarthi-v52.zip" | sha256sum --check
+          echo "fed1991d58af61974a4d6bdb78c1d85888cfa4b85cd3a45f84e6b7faf31099cd  $RUNNER_TEMP/saarthi-v52.zip" | sha256sum --check
           unzip -q "$RUNNER_TEMP/saarthi-v52.zip" -d "$RUNNER_TEMP/saarthi-release"
       - name: Install verification dependencies
         run: |

@@ -7,7 +7,7 @@
     "CODE_CHANGES.patch": "79dffc74e944270959d12137171e92291d6b1757607b6e4c13a5ab2777ebdfc0",
     "COMPARISON.json": "1b4d16ba7fa085be0c7ec47eb45d5c6e1b138174ae85c758c5c9505597a7cd0b",
     "PACKAGED_RELEASE_GATE.json": "fc814ed65244f7e347165f0fa005aa589bc8ab86ede8bfb962be0696a9552bac",
-    "PACKAGED_TESTS.log": "c09b8e39b0eab41603f71fc03841b492d46b24e1e3f9ae23de7d0196f7c66d77",
+    "PACKAGED_TESTS.log": "a06c7840a6cd99a10d90e132ec2bc9c2facde9a452661a665c641e6ce6ec1c9e",
     "READINESS.md": "b8a2689d34ea8b4b7d114186b5d925efe0d13388dfada75cb6a53ccd82a5d0cc",
     "START_HERE.md": "2c17fb33379705be1c14d7f47d55bb2afde716ea4865f0545523da1e5c1f7166",
     "Saarthi_MuRIL/.github/workflows/v5.yml": "99fd27ab6bca25a35178a0775aec68a544aa53dde92b2d0efa7b74c8d1011654",
@@ -408,7 +408,7 @@
     "Saarthi_MuRIL/tests/test_v4_comparison.py": "320636788d34e852613b9964df807daccf7e03f4baa5bfc475a4d9afb5d2f009",
     "Saarthi_MuRIL/tests/test_v4_data.py": "bf7c42956c70ea1f20c52c8e27834f8ff10994de76788c23a1a290983bd45260",
     "Saarthi_MuRIL/tests/test_v4_training.py": "4dabb8c903bd3fe944ff835362c448830b51620e45924cbe6ae27597f02f75c8",
-    "Saarthi_MuRIL/tests/test_v51_inference_evaluation.py": "0e0231dc0f49d560014d65b997b7685efe0fe52db6bca29dee0835bac35ee553",
+    "Saarthi_MuRIL/tests/test_v51_inference_evaluation.py": "9cc063b2fb895f74e1bd3b9f77c450e4da25cff41a45a693376c9c616cfe05fe",
     "Saarthi_MuRIL/tests/test_v51_resolver.py": "7ce8265f7890ef24cbb1bb2545866c44eb725108fc43abe77f33936fbf423f1c",
     "Saarthi_MuRIL/tests/test_v51_training.py": "68bedf60822a5805101cd77ee0e7c25661ea609e0c4d7c364d2d39b91f09947f",
     "Saarthi_MuRIL/tests/test_v52_evaluation.py": "fc82f106ab1394a7d8a8278d9c1fa05e073aba6cb72b85468541dd109b438c28",
@@ -444,6 +444,8 @@
     "Saarthi_MuRIL/v5_catalog.py": "0a6aea3779e608e630232500a00f8ecb1edf741786fa672b291e94465efc83e0",
     "Saarthi_MuRIL/v5_decoding.py": "8bd5e1a6b274713d866471f274c20eaac8f1877ec76bbf110bf22b3e1f45875d",
     "Saarthi_MuRIL/v5_model.py": "422789d048e6839fbe67fe838f3852abe1f7236df70d7e1a1b7466346d1755de",
-    "Saarthi_MuRIL/validate_v52_policy.py": "23877d6a671cc4dd8fa016ab51ce3a3dd2afcc94ff2787db37b7dc8d3ca44605"
-  }
+    "Saarthi_MuRIL/validate_v52_policy.py": "23877d6a671cc4dd8fa016ab51ce3a3dd2afcc94ff2787db37b7dc8d3ca44605",
+    "GITHUB_UPLOAD_NOTE.md": "49971546d05f3747ef79cfeabfff4bd95adcd7a487ec877c2fa4edf600cb4056"
+  },
+  "github_upload_patch": "Test fixture portability only; exact thresholds and production code unchanged"
 }

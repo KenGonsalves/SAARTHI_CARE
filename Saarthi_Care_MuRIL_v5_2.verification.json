@@ -1,12 +1,14 @@
 {
-  "zip_sha256": "a9b9b5e4e65a154118ab6526e3b3ad04cef13f5cc3f63696031b5082c77811c5",
-  "zip_bytes": 544194287,
-  "files": 442,
+  "zip_sha256": "fed1991d58af61974a4d6bdb78c1d85888cfa4b85cd3a45f84e6b7faf31099cd",
+  "zip_bytes": 544203845,
+  "files": 443,
   "crc_verified": true,
   "checkpoint_sha256": "e760e5f3847913475052bf2441f6c9e121dc46fac1b39fb1b54d634ef4539c66",
   "packaged_tests": 454,
   "packaged_release_gate_matches_source": true,
   "release_gate_passed": false,
   "release_metric_failures": 7,
-  "provenance_errors": 0
+  "provenance_errors": 0,
+  "original_bundle_sha256": "a9b9b5e4e65a154118ab6526e3b3ad04cef13f5cc3f63696031b5082c77811c5",
+  "github_test_fixture_patch": true
 }
