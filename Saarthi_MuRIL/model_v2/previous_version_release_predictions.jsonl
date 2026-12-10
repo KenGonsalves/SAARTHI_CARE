@@ -1,0 +1,100 @@
+{"id": "release-001", "intent": "SOS_REQUEST", "intent_score": 0.9999998807907104, "entities": [{"label": "LOCATION", "start": 21, "end": 32, "text": "the hallway"}]}
+{"id": "release-002", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "release-003", "intent": "SOS_REQUEST", "intent_score": 0.9999933242797852, "entities": []}
+{"id": "release-004", "intent": "CLARIFY", "intent_score": 0.9837634563446045, "entities": []}
+{"id": "release-005", "intent": "OUT_OF_SCOPE", "intent_score": 0.9872933626174927, "entities": [{"label": "WELLNESS", "start": 39, "end": 43, "text": "safe"}]}
+{"id": "release-006", "intent": "OUT_OF_SCOPE", "intent_score": 0.9319106936454773, "entities": []}
+{"id": "release-007", "intent": "SOS_REQUEST", "intent_score": 0.9994425177574158, "entities": [{"label": "DATE", "start": 0, "end": 9, "text": "Yesterday"}, {"label": "DATE", "start": 63, "end": 72, "text": "yesterday"}]}
+{"id": "release-008", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 34, "end": 37, "text": "the"}, {"label": "LOCATION", "start": 38, "end": 51, "text": "east entrance"}]}
+{"id": "release-009", "intent": "OUT_OF_SCOPE", "intent_score": 0.9650255441665649, "entities": []}
+{"id": "release-010", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999243021011353, "entities": [{"label": "DATE", "start": 4, "end": 16, "text": "this morning"}, {"label": "MEDICINE", "start": 39, "end": 46, "text": "Tervalo"}, {"label": "MEDICINE", "start": 47, "end": 49, "text": "XR"}]}
+{"id": "release-011", "intent": "MEDICATION_TAKEN", "intent_score": 0.977053165435791, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "Mavecron"}, {"label": "MEDICINE", "start": 27, "end": 34, "text": "Ormelin"}, {"label": "MEDICINE", "start": 35, "end": 41, "text": "Retard"}]}
+{"id": "release-012", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 6, "end": 20, "text": "Ormelin Retard"}, {"label": "MEDICINE", "start": 31, "end": 35, "text": "Mark"}, {"label": "MEDICINE", "start": 36, "end": 43, "text": "Senvaxa"}, {"label": "DATE", "start": 59, "end": 66, "text": "tonight"}]}
+{"id": "release-013", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 21, "end": 29, "text": "Mavecron"}, {"label": "DURATION", "start": 43, "end": 55, "text": "half an hour"}]}
+{"id": "release-014", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999790191650391, "entities": [{"label": "MEDICINE", "start": 5, "end": 15, "text": "Tervalo XR"}, {"label": "MEDICINE", "start": 43, "end": 50, "text": "Senvaxa"}, {"label": "DURATION", "start": 60, "end": 74, "text": "twelve minutes"}]}
+{"id": "release-015", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "Tervalo"}, {"label": "MEDICINE", "start": 25, "end": 27, "text": "XR"}, {"label": "DATE", "start": 40, "end": 48, "text": "Saturday"}]}
+{"id": "release-016", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9993135929107666, "entities": [{"label": "DATE", "start": 29, "end": 37, "text": "Thursday"}, {"label": "TIME", "start": 41, "end": 59, "text": "quarter past three"}]}
+{"id": "release-017", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.917718231678009, "entities": [{"label": "LOCATION", "start": 29, "end": 39, "text": "the clinic"}]}
+{"id": "release-018", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 36, "end": 47, "text": "steadier on"}]}
+{"id": "release-019", "intent": "WELLNESS_REPORT", "intent_score": 0.9999997615814209, "entities": [{"label": "WELLNESS", "start": 40, "end": 51, "text": "very little"}]}
+{"id": "release-020", "intent": "CLARIFY", "intent_score": 0.9999998807907104, "entities": [{"label": "TIME", "start": 36, "end": 39, "text": "tea"}]}
+{"id": "release-021", "intent": "OUT_OF_SCOPE", "intent_score": 0.9026726484298706, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "Tervalo"}, {"label": "MEDICINE", "start": 25, "end": 27, "text": "XR"}, {"label": "WELLNESS", "start": 48, "end": 54, "text": "better"}]}
+{"id": "release-022", "intent": "CLARIFY", "intent_score": 0.9962072372436523, "entities": [{"label": "MEDICINE", "start": 24, "end": 32, "text": "Mavecron"}]}
+{"id": "release-023", "intent": "SOS_REQUEST", "intent_score": 0.9999998807907104, "entities": [{"label": "LOCATION", "start": 0, "end": 7, "text": "दरवाज़े"}]}
+{"id": "release-024", "intent": "SOS_REQUEST", "intent_score": 0.9999998807907104, "entities": []}
+{"id": "release-025", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "release-026", "intent": "SOS_REQUEST", "intent_score": 0.9940635561943054, "entities": []}
+{"id": "release-027", "intent": "OUT_OF_SCOPE", "intent_score": 0.999444305896759, "entities": [{"label": "WELLNESS", "start": 4, "end": 7, "text": "ठीक"}]}
+{"id": "release-028", "intent": "OUT_OF_SCOPE", "intent_score": 0.9972001314163208, "entities": [{"label": "LOCATION", "start": 15, "end": 21, "text": "बाथरूम"}]}
+{"id": "release-029", "intent": "CLARIFY", "intent_score": 0.9954987168312073, "entities": [{"label": "DATE", "start": 0, "end": 2, "text": "कल"}]}
+{"id": "release-030", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 0, "end": 10, "text": "अस्पताल के"}, {"label": "LOCATION", "start": 11, "end": 20, "text": "पिछले गेट"}]}
+{"id": "release-031", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999719858169556, "entities": []}
+{"id": "release-032", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}, {"label": "MEDICINE", "start": 16, "end": 24, "text": "टेर्वालो"}]}
+{"id": "release-033", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "मैवेक्रॉन"}, {"label": "MEDICINE", "start": 38, "end": 46, "text": "ओर्मेलिन"}]}
+{"id": "release-034", "intent": "MEDICATION_SKIP", "intent_score": 0.9999967813491821, "entities": [{"label": "MEDICINE", "start": 0, "end": 16, "text": "टेर्वालो एक्स आर"}, {"label": "MEDICINE", "start": 42, "end": 51, "text": "सेनवैक्सा"}]}
+{"id": "release-035", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "मैवेक्रॉन"}, {"label": "DURATION", "start": 23, "end": 32, "text": "बारह मिनट"}]}
+{"id": "release-036", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "सेनवैक्सा"}, {"label": "MEDICINE", "start": 27, "end": 35, "text": "ओर्मेलिन"}, {"label": "MEDICINE", "start": 36, "end": 43, "text": "रिटार्ड"}, {"label": "DURATION", "start": 51, "end": 60, "text": "पौने घंटे"}]}
+{"id": "release-037", "intent": "MEDICATION_SNOOZE", "intent_score": 0.5736938118934631, "entities": [{"label": "DATE", "start": 0, "end": 6, "text": "रविवार"}, {"label": "MEDICINE", "start": 10, "end": 26, "text": "टेर्वालो एक्स आर"}]}
+{"id": "release-038", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 10, "text": "तीन तारीख़"}, {"label": "TIME", "start": 14, "end": 24, "text": "सवा ग्यारह"}]}
+{"id": "release-039", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999946355819702, "entities": []}
+{"id": "release-040", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 6, "text": "हालचाल"}, {"label": "WELLNESS", "start": 33, "end": 43, "text": "थोड़ा आराम"}]}
+{"id": "release-041", "intent": "WELLNESS_REPORT", "intent_score": 0.9999383687973022, "entities": [{"label": "TIME", "start": 25, "end": 28, "text": "रात"}]}
+{"id": "release-042", "intent": "CLARIFY", "intent_score": 1.0, "entities": []}
+{"id": "release-043", "intent": "MEDICATION_TAKEN", "intent_score": 0.9077152609825134, "entities": [{"label": "TIME", "start": 5, "end": 7, "text": "एक"}, {"label": "MEDICINE", "start": 15, "end": 24, "text": "मैवेक्रॉन"}]}
+{"id": "release-044", "intent": "OUT_OF_SCOPE", "intent_score": 0.709642767906189, "entities": [{"label": "MEDICINE", "start": 30, "end": 39, "text": "सेनवैक्सा"}]}
+{"id": "release-045", "intent": "SOS_REQUEST", "intent_score": 0.9999759197235107, "entities": []}
+{"id": "release-046", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "release-047", "intent": "SOS_REQUEST", "intent_score": 0.9912050366401672, "entities": []}
+{"id": "release-048", "intent": "SOS_REQUEST", "intent_score": 0.6264771223068237, "entities": []}
+{"id": "release-049", "intent": "OUT_OF_SCOPE", "intent_score": 0.9667326807975769, "entities": [{"label": "WELLNESS", "start": 7, "end": 10, "text": "ठीक"}]}
+{"id": "release-050", "intent": "OUT_OF_SCOPE", "intent_score": 0.9758219122886658, "entities": []}
+{"id": "release-051", "intent": "SOS_REQUEST", "intent_score": 0.9727205634117126, "entities": [{"label": "DATE", "start": 0, "end": 3, "text": "काल"}]}
+{"id": "release-052", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 33, "end": 50, "text": "समोरच्या फाटकाजवळ"}]}
+{"id": "release-053", "intent": "LOCATION_SHARE", "intent_score": 0.8492812514305115, "entities": []}
+{"id": "release-054", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 10, "end": 18, "text": "टेर्वालो"}]}
+{"id": "release-055", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 11, "text": "मैव्हेक्रॉन"}, {"label": "MEDICINE", "start": 36, "end": 44, "text": "ऑर्मेलिन"}, {"label": "MEDICINE", "start": 45, "end": 52, "text": "रिटार्ड"}]}
+{"id": "release-056", "intent": "MEDICATION_SKIP", "intent_score": 0.9999850988388062, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "टेर्वालो"}, {"label": "MEDICINE", "start": 9, "end": 16, "text": "एक्स आर"}, {"label": "MEDICINE", "start": 34, "end": 45, "text": "सेनव्हॅक्सा"}]}
+{"id": "release-057", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 11, "text": "मैव्हेक्रॉन"}, {"label": "DURATION", "start": 21, "end": 25, "text": "बारा"}]}
+{"id": "release-058", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 13, "text": "सेनव्हॅक्साची"}, {"label": "MEDICINE", "start": 28, "end": 36, "text": "ऑर्मेलिन"}, {"label": "MEDICINE", "start": 37, "end": 44, "text": "रिटार्ड"}, {"label": "DURATION", "start": 53, "end": 57, "text": "पाऊण"}]}
+{"id": "release-059", "intent": "MEDICATION_LOOKUP", "intent_score": 0.5588599443435669, "entities": [{"label": "DATE", "start": 0, "end": 7, "text": "रविवारी"}, {"label": "MEDICINE", "start": 8, "end": 24, "text": "टेर्वालो एक्स आर"}]}
+{"id": "release-060", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 15, "text": "येत्या मंगळवारी"}, {"label": "TIME", "start": 16, "end": 22, "text": "दुपारी"}, {"label": "TIME", "start": 23, "end": 28, "text": "सव्वा"}]}
+{"id": "release-061", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999815225601196, "entities": []}
+{"id": "release-062", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 26, "end": 38, "text": "पूर्वीपेक्षा"}, {"label": "WELLNESS", "start": 39, "end": 47, "text": "पाय हलके"}]}
+{"id": "release-063", "intent": "WELLNESS_REPORT", "intent_score": 0.9999953508377075, "entities": []}
+{"id": "release-064", "intent": "CLARIFY", "intent_score": 0.9999996423721313, "entities": []}
+{"id": "release-065", "intent": "OUT_OF_SCOPE", "intent_score": 0.953191339969635, "entities": [{"label": "MEDICINE", "start": 13, "end": 28, "text": "मैव्हेक्रॉनच्या"}]}
+{"id": "release-066", "intent": "CLARIFY", "intent_score": 0.9877918362617493, "entities": [{"label": "MEDICINE", "start": 15, "end": 26, "text": "सेनव्हॅक्सा"}]}
+{"id": "release-067", "intent": "SOS_REQUEST", "intent_score": 0.9998897314071655, "entities": []}
+{"id": "release-068", "intent": "SOS_REQUEST", "intent_score": 0.9999997615814209, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Achanak"}]}
+{"id": "release-069", "intent": "OUT_OF_SCOPE", "intent_score": 0.9735491871833801, "entities": []}
+{"id": "release-070", "intent": "CLARIFY", "intent_score": 0.8842964768409729, "entities": []}
+{"id": "release-071", "intent": "OUT_OF_SCOPE", "intent_score": 0.9976716637611389, "entities": [{"label": "TIME", "start": 4, "end": 7, "text": "रात"}]}
+{"id": "release-072", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 42, "end": 56, "text": "the north gate"}]}
+{"id": "release-073", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "release-074", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 17, "end": 25, "text": "Mavecron"}, {"label": "MEDICINE", "start": 33, "end": 43, "text": "Tervalo XR"}]}
+{"id": "release-075", "intent": "MEDICATION_SKIP", "intent_score": 0.9999864101409912, "entities": [{"label": "MEDICINE", "start": 26, "end": 33, "text": "Senvaxa"}, {"label": "MEDICINE", "start": 43, "end": 51, "text": "Mavecron"}]}
+{"id": "release-076", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9994657635688782, "entities": [{"label": "MEDICINE", "start": 0, "end": 16, "text": "टेर्वालो एक्स आर"}, {"label": "WELLNESS", "start": 27, "end": 30, "text": "ठीक"}, {"label": "MEDICINE", "start": 57, "end": 64, "text": "Ormelin"}, {"label": "MEDICINE", "start": 65, "end": 71, "text": "Retard"}, {"label": "DURATION", "start": 75, "end": 88, "text": "seven minutes"}]}
+{"id": "release-077", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 27, "end": 36, "text": "मैवेक्रॉन"}]}
+{"id": "release-078", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 56, "end": 69, "text": "अगले शुक्रवार"}, {"label": "TIME", "start": 73, "end": 85, "text": "three thirty"}]}
+{"id": "release-079", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 30, "end": 35, "text": "चक्कर"}, {"label": "WELLNESS", "start": 36, "end": 38, "text": "कम"}]}
+{"id": "release-080", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 31, "end": 44, "text": "steadier than"}, {"label": "DATE", "start": 45, "end": 49, "text": "this"}]}
+{"id": "release-081", "intent": "CLARIFY", "intent_score": 0.9991745352745056, "entities": []}
+{"id": "release-082", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9646387696266174, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Ormelin"}, {"label": "MEDICINE", "start": 8, "end": 14, "text": "Retard"}, {"label": "DATE", "start": 47, "end": 55, "text": "weekends"}]}
+{"id": "release-083", "intent": "OUT_OF_SCOPE", "intent_score": 0.9998931884765625, "entities": [{"label": "MEDICINE", "start": 13, "end": 23, "text": "Tervalo XR"}]}
+{"id": "release-084", "intent": "SOS_REQUEST", "intent_score": 0.9996011853218079, "entities": []}
+{"id": "release-085", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "release-086", "intent": "CLARIFY", "intent_score": 0.999942421913147, "entities": []}
+{"id": "release-087", "intent": "SOS_REQUEST", "intent_score": 0.683869481086731, "entities": []}
+{"id": "release-088", "intent": "OUT_OF_SCOPE", "intent_score": 0.5710458159446716, "entities": []}
+{"id": "release-089", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 42, "end": 56, "text": "जुन्या पुलाजवळ"}]}
+{"id": "release-090", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999991655349731, "entities": []}
+{"id": "release-091", "intent": "MEDICATION_TAKEN", "intent_score": 0.9983951449394226, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Senvaxa"}, {"label": "MEDICINE", "start": 25, "end": 33, "text": "टेर्वालो"}, {"label": "MEDICINE", "start": 34, "end": 41, "text": "एक्स आर"}]}
+{"id": "release-092", "intent": "MEDICATION_SKIP", "intent_score": 0.9999681711196899, "entities": [{"label": "MEDICINE", "start": 0, "end": 10, "text": "Tervalo XR"}, {"label": "MEDICINE", "start": 34, "end": 42, "text": "Mavecron"}, {"label": "TIME", "start": 46, "end": 53, "text": "evening"}]}
+{"id": "release-093", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999386072158813, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "Mavecron"}, {"label": "MEDICINE", "start": 26, "end": 33, "text": "Senvaxa"}, {"label": "DURATION", "start": 46, "end": 50, "text": "बारा"}]}
+{"id": "release-094", "intent": "MEDICATION_SNOOZE", "intent_score": 0.5569091439247131, "entities": [{"label": "MEDICINE", "start": 5, "end": 19, "text": "Ormelin Retard"}]}
+{"id": "release-095", "intent": "MEDICATION_LOOKUP", "intent_score": 0.811514139175415, "entities": [{"label": "TIME", "start": 28, "end": 40, "text": "four fifteen"}]}
+{"id": "release-096", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 28, "end": 31, "text": "छान"}, {"label": "WELLNESS", "start": 54, "end": 61, "text": "थोडं जड"}]}
+{"id": "release-097", "intent": "WELLNESS_REPORT", "intent_score": 0.9999997615814209, "entities": [{"label": "WELLNESS", "start": 17, "end": 29, "text": "less worried"}]}
+{"id": "release-098", "intent": "CLARIFY", "intent_score": 0.9999985694885254, "entities": []}
+{"id": "release-099", "intent": "OUT_OF_SCOPE", "intent_score": 0.9970874190330505, "entities": [{"label": "MEDICINE", "start": 30, "end": 37, "text": "Senvaxa"}]}
+{"id": "release-100", "intent": "CLARIFY", "intent_score": 0.8031512498855591, "entities": [{"label": "MEDICINE", "start": 4, "end": 12, "text": "Mavecron"}]}

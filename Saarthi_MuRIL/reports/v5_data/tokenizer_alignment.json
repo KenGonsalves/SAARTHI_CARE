@@ -1,0 +1,20 @@
+{
+  "train_additions": {
+    "rows": 1457,
+    "max_tokens": 49,
+    "auxiliary_spans": 2910,
+    "alignment_errors": 0
+  },
+  "validation_additions": {
+    "rows": 512,
+    "max_tokens": 47,
+    "auxiliary_spans": 1170,
+    "alignment_errors": 0
+  },
+  "fresh_holdout": {
+    "rows": 200,
+    "max_tokens": 45,
+    "auxiliary_spans": 250,
+    "alignment_errors": 0
+  }
+}

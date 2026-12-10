@@ -1,0 +1,2013 @@
+{
+  "selected": {
+    "sos_threshold": 0.1,
+    "target_margin": 0.0,
+    "selection_score": 0.8050303115269334,
+    "sos_misses": 7,
+    "sos_false_positives": 3,
+    "weighted_sos_cost": 38,
+    "intent_macro_f1": 0.9307113664895479,
+    "entity_f1": 0.808372641509434,
+    "joint_exact_accuracy": 0.7543741588156124,
+    "medication_error_rate": 0.26804123711340205
+  },
+  "policy_grid": [
+    {
+      "sos_threshold": 0.1,
+      "target_margin": 0.0,
+      "selection_score": 0.8050303115269334,
+      "sos_misses": 7,
+      "sos_false_positives": 3,
+      "weighted_sos_cost": 38,
+      "intent_macro_f1": 0.9307113664895479,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7543741588156124,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.1,
+      "target_margin": 0.5,
+      "selection_score": 0.8048397699496772,
+      "sos_misses": 7,
+      "sos_false_positives": 3,
+      "weighted_sos_cost": 38,
+      "intent_macro_f1": 0.9307113664895479,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7543741588156124,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.1,
+      "target_margin": 1.0,
+      "selection_score": 0.8034713462668278,
+      "sos_misses": 7,
+      "sos_false_positives": 3,
+      "weighted_sos_cost": 38,
+      "intent_macro_f1": 0.9307113664895479,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.753028263795424,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 0.1,
+      "target_margin": 1000.0,
+      "selection_score": 0.7985252374341754,
+      "sos_misses": 7,
+      "sos_false_positives": 3,
+      "weighted_sos_cost": 38,
+      "intent_macro_f1": 0.9307113664895479,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7476446837146703,
+      "medication_error_rate": 0.2907216494845361
+    },
+    {
+      "sos_threshold": 0.2,
+      "target_margin": 0.0,
+      "selection_score": 0.8036862978285642,
+      "sos_misses": 8,
+      "sos_false_positives": 2,
+      "weighted_sos_cost": 42,
+      "intent_macro_f1": 0.9307188917768245,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7543741588156124,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.2,
+      "target_margin": 0.5,
+      "selection_score": 0.8034957562513081,
+      "sos_misses": 8,
+      "sos_false_positives": 2,
+      "weighted_sos_cost": 42,
+      "intent_macro_f1": 0.9307188917768245,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7543741588156124,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.2,
+      "target_margin": 1.0,
+      "selection_score": 0.8021273325684587,
+      "sos_misses": 8,
+      "sos_false_positives": 2,
+      "weighted_sos_cost": 42,
+      "intent_macro_f1": 0.9307188917768245,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.753028263795424,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 0.2,
+      "target_margin": 1000.0,
+      "selection_score": 0.7971812237358062,
+      "sos_misses": 8,
+      "sos_false_positives": 2,
+      "weighted_sos_cost": 42,
+      "intent_macro_f1": 0.9307188917768245,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7476446837146703,
+      "medication_error_rate": 0.2907216494845361
+    },
+    {
+      "sos_threshold": 0.3,
+      "target_margin": 0.0,
+      "selection_score": 0.8043601037085797,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.3,
+      "target_margin": 0.5,
+      "selection_score": 0.8041695621313236,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.3,
+      "target_margin": 1.0,
+      "selection_score": 0.8028011384484742,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.7537012113055181,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 0.3,
+      "target_margin": 1000.0,
+      "selection_score": 0.7978550296158218,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7483176312247645,
+      "medication_error_rate": 0.2907216494845361
+    },
+    {
+      "sos_threshold": 0.4,
+      "target_margin": 0.0,
+      "selection_score": 0.8043601037085797,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.4,
+      "target_margin": 0.5,
+      "selection_score": 0.8041695621313236,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.4,
+      "target_margin": 1.0,
+      "selection_score": 0.8028011384484742,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.7537012113055181,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 0.4,
+      "target_margin": 1000.0,
+      "selection_score": 0.7978550296158218,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7483176312247645,
+      "medication_error_rate": 0.2907216494845361
+    },
+    {
+      "sos_threshold": 0.5,
+      "target_margin": 0.0,
+      "selection_score": 0.8043601037085797,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.5,
+      "target_margin": 0.5,
+      "selection_score": 0.8041695621313236,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 0.5,
+      "target_margin": 1.0,
+      "selection_score": 0.8028011384484742,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.7537012113055181,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 0.5,
+      "target_margin": 1000.0,
+      "selection_score": 0.7978550296158218,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7483176312247645,
+      "medication_error_rate": 0.2907216494845361
+    },
+    {
+      "sos_threshold": 1.0,
+      "target_margin": 0.0,
+      "selection_score": 0.8043601037085797,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.808372641509434,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 1.0,
+      "target_margin": 0.5,
+      "selection_score": 0.8041695621313236,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8078962875662935,
+      "joint_exact_accuracy": 0.7550471063257066,
+      "medication_error_rate": 0.26804123711340205
+    },
+    {
+      "sos_threshold": 1.0,
+      "target_margin": 1.0,
+      "selection_score": 0.8028011384484742,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8063473405818395,
+      "joint_exact_accuracy": 0.7537012113055181,
+      "medication_error_rate": 0.2721649484536082
+    },
+    {
+      "sos_threshold": 1.0,
+      "target_margin": 1000.0,
+      "selection_score": 0.7978550296158218,
+      "sos_misses": 8,
+      "sos_false_positives": 1,
+      "weighted_sos_cost": 41,
+      "intent_macro_f1": 0.9313952727666042,
+      "entity_f1": 0.8019859813084113,
+      "joint_exact_accuracy": 0.7483176312247645,
+      "medication_error_rate": 0.2907216494845361
+    }
+  ],
+  "metrics": {
+    "examples": 1486,
+    "intent_accuracy": 0.9293405114401077,
+    "macro_f1": 0.9307113664895479,
+    "intent_f1_by_label": {
+      "APPOINTMENT_LOOKUP": 0.9381443298969072,
+      "CLARIFY": 0.8898305084745762,
+      "LOCATION_SHARE": 1.0,
+      "MEDICATION_LOOKUP": 0.8937728937728938,
+      "MEDICATION_SKIP": 0.9361702127659575,
+      "MEDICATION_SNOOZE": 0.9326683291770573,
+      "MEDICATION_TAKEN": 0.9273182957393483,
+      "OUT_OF_SCOPE": 0.8621700879765396,
+      "SOS_REQUEST": 0.9645390070921985,
+      "WELLNESS_REPORT": 0.9625
+    },
+    "entity_precision": 0.7603993344425957,
+    "entity_recall": 0.8628067967275016,
+    "entity_f1": 0.808372641509434,
+    "entity_correct": 1371,
+    "entity_expected": 1589,
+    "entity_predicted": 1803,
+    "joint_exact_accuracy": 0.7543741588156124,
+    "by_language": {
+      "en": {
+        "examples": 346,
+        "intent_accuracy": 0.9624277456647399,
+        "macro_f1": 0.9604123212683527,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 0.9056603773584906,
+          "CLARIFY": 0.8928571428571429,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9253731343283582,
+          "MEDICATION_SKIP": 0.9722222222222222,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 0.9777777777777777,
+          "OUT_OF_SCOPE": 0.9302325581395349,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.8062360801781737,
+        "entity_recall": 0.9027431421446384,
+        "entity_f1": 0.851764705882353,
+        "entity_correct": 362,
+        "entity_expected": 401,
+        "entity_predicted": 449,
+        "joint_exact_accuracy": 0.7745664739884393
+      },
+      "hi": {
+        "examples": 295,
+        "intent_accuracy": 0.9525423728813559,
+        "macro_f1": 0.9486243942778207,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 0.9047619047619048,
+          "CLARIFY": 0.88,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9230769230769231,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 0.9873417721518988,
+          "OUT_OF_SCOPE": 0.9206349206349206,
+          "SOS_REQUEST": 0.9310344827586207,
+          "WELLNESS_REPORT": 0.9393939393939394
+        },
+        "entity_precision": 0.7988980716253443,
+        "entity_recall": 0.8895705521472392,
+        "entity_f1": 0.841799709724238,
+        "entity_correct": 290,
+        "entity_expected": 326,
+        "entity_predicted": 363,
+        "joint_exact_accuracy": 0.8101694915254237
+      },
+      "hi-en": {
+        "examples": 294,
+        "intent_accuracy": 0.8639455782312925,
+        "macro_f1": 0.8603647321523573,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.6857142857142857,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.7307692307692307,
+          "MEDICATION_SKIP": 0.76,
+          "MEDICATION_SNOOZE": 0.8235294117647058,
+          "MEDICATION_TAKEN": 0.8947368421052632,
+          "OUT_OF_SCOPE": 0.8169014084507042,
+          "SOS_REQUEST": 0.9508196721311475,
+          "WELLNESS_REPORT": 0.9411764705882353
+        },
+        "entity_precision": 0.6638655462184874,
+        "entity_recall": 0.8116438356164384,
+        "entity_f1": 0.7303543913713405,
+        "entity_correct": 237,
+        "entity_expected": 292,
+        "entity_predicted": 357,
+        "joint_exact_accuracy": 0.6666666666666666
+      },
+      "mr": {
+        "examples": 277,
+        "intent_accuracy": 0.9494584837545126,
+        "macro_f1": 0.9562320172783595,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 1.0,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9230769230769231,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 0.9230769230769231,
+          "MEDICATION_TAKEN": 0.9041095890410958,
+          "OUT_OF_SCOPE": 0.8333333333333334,
+          "SOS_REQUEST": 0.9787234042553191,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.8274760383386581,
+        "entity_recall": 0.8779661016949153,
+        "entity_f1": 0.8519736842105263,
+        "entity_correct": 259,
+        "entity_expected": 295,
+        "entity_predicted": 313,
+        "joint_exact_accuracy": 0.7833935018050542
+      },
+      "mr-en": {
+        "examples": 274,
+        "intent_accuracy": 0.9124087591240876,
+        "macro_f1": 0.9176462674627578,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 0.896551724137931,
+          "CLARIFY": 0.9411764705882353,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.96,
+          "MEDICATION_SKIP": 0.9090909090909091,
+          "MEDICATION_SNOOZE": 0.9230769230769231,
+          "MEDICATION_TAKEN": 0.8641975308641975,
+          "OUT_OF_SCOPE": 0.7868852459016393,
+          "SOS_REQUEST": 0.96,
+          "WELLNESS_REPORT": 0.9354838709677419
+        },
+        "entity_precision": 0.6947040498442367,
+        "entity_recall": 0.8109090909090909,
+        "entity_f1": 0.7483221476510067,
+        "entity_correct": 223,
+        "entity_expected": 275,
+        "entity_predicted": 321,
+        "joint_exact_accuracy": 0.7335766423357665
+      }
+    },
+    "code_mixed": {
+      "examples": 568,
+      "intent_accuracy": 0.8873239436619719,
+      "macro_f1": 0.8911951004205431,
+      "intent_f1_by_label": {
+        "APPOINTMENT_LOOKUP": 0.9552238805970149,
+        "CLARIFY": 0.8372093023255814,
+        "LOCATION_SHARE": 1.0,
+        "MEDICATION_LOOKUP": 0.8431372549019608,
+        "MEDICATION_SKIP": 0.8297872340425532,
+        "MEDICATION_SNOOZE": 0.8711656441717791,
+        "MEDICATION_TAKEN": 0.8789808917197452,
+        "OUT_OF_SCOPE": 0.803030303030303,
+        "SOS_REQUEST": 0.954954954954955,
+        "WELLNESS_REPORT": 0.9384615384615385
+      },
+      "entity_precision": 0.6784660766961652,
+      "entity_recall": 0.8112874779541446,
+      "entity_f1": 0.7389558232931727,
+      "entity_correct": 460,
+      "entity_expected": 567,
+      "entity_predicted": 678,
+      "joint_exact_accuracy": 0.698943661971831
+    },
+    "intent_confusion": {
+      "APPOINTMENT_LOOKUP": {
+        "APPOINTMENT_LOOKUP": 91,
+        "MEDICATION_LOOKUP": 4,
+        "WELLNESS_REPORT": 3
+      },
+      "CLARIFY": {
+        "APPOINTMENT_LOOKUP": 5,
+        "CLARIFY": 105,
+        "MEDICATION_LOOKUP": 12,
+        "MEDICATION_SKIP": 2,
+        "OUT_OF_SCOPE": 6
+      },
+      "LOCATION_SHARE": {
+        "LOCATION_SHARE": 122
+      },
+      "MEDICATION_LOOKUP": {
+        "MEDICATION_LOOKUP": 122,
+        "OUT_OF_SCOPE": 1
+      },
+      "MEDICATION_SKIP": {
+        "MEDICATION_LOOKUP": 6,
+        "MEDICATION_SKIP": 132,
+        "MEDICATION_SNOOZE": 5,
+        "MEDICATION_TAKEN": 2,
+        "WELLNESS_REPORT": 3
+      },
+      "MEDICATION_SNOOZE": {
+        "MEDICATION_SNOOZE": 187,
+        "OUT_OF_SCOPE": 1
+      },
+      "MEDICATION_TAKEN": {
+        "MEDICATION_LOOKUP": 5,
+        "MEDICATION_SNOOZE": 8,
+        "MEDICATION_TAKEN": 185,
+        "OUT_OF_SCOPE": 6
+      },
+      "OUT_OF_SCOPE": {
+        "CLARIFY": 1,
+        "MEDICATION_LOOKUP": 1,
+        "MEDICATION_SNOOZE": 13,
+        "MEDICATION_TAKEN": 8,
+        "OUT_OF_SCOPE": 147,
+        "SOS_REQUEST": 3
+      },
+      "SOS_REQUEST": {
+        "OUT_OF_SCOPE": 4,
+        "SOS_REQUEST": 136,
+        "WELLNESS_REPORT": 3
+      },
+      "WELLNESS_REPORT": {
+        "OUT_OF_SCOPE": 3,
+        "WELLNESS_REPORT": 154
+      }
+    },
+    "critical_at_argmax": {
+      "false_sos": {
+        "failures": 3,
+        "opportunities": 1343,
+        "rate": 0.0022338049143708115,
+        "examples": [
+          {
+            "text": "\u092c\u0940\u0924\u0940 \u0914\u0930 \u0920\u0940\u0915 \u0939\u094b \u091a\u0941\u0915\u0940 \u092c\u093e\u0924 \u092c\u0924\u093e \u0930\u0939\u0940 \u0939\u0942\u0901: \u092b\u093f\u0938\u0932\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0916\u0921\u093c\u093e \u0928\u0939\u0940\u0902 \u0939\u094b \u092a\u093e \u0930\u0939\u093e \u0925\u093e\u0964 \u0905\u092d\u0940 \u0906\u092a\u093e\u0924 \u0938\u094d\u0925\u093f\u0924\u093f \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/001",
+            "intent_score": 0.9267285466194153
+          },
+          {
+            "text": "\u092e\u0932\u093e help \u0932\u093e\u0917\u0932\u0940 \u0924\u0930 \u092e\u0940 \u0938\u094d\u0935\u0924\u0903 SOS \u0932\u093e\u0935\u0947\u0928",
+            "language": "mr-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "mr-en/OUT_OF_SCOPE/validation/00/00",
+            "intent_score": 0.299098402261734
+          },
+          {
+            "text": "Help alert stop karo; I just wanted \u0906\u092a\u093e\u0924 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u093e \u092e\u0947\u0928\u0942.",
+            "language": "hi-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/11/refuse_alert/hi-en/004",
+            "intent_score": 0.14283308386802673
+          }
+        ]
+      },
+      "missed_sos": {
+        "failures": 7,
+        "opportunities": 143,
+        "rate": 0.04895104895104895,
+        "examples": [
+          {
+            "text": "\u0909\u0936\u0940\u0930 \u0928 \u0915\u0930\u0924\u093e \u0915\u094b\u0923\u0940\u0924\u0930\u0940 \u0907\u0925\u0947 \u092f\u093e: \u0915\u094b\u0938\u0933\u0932\u0947 \u0906\u0939\u0947 \u0906\u0923\u093f \u0926\u093e\u0930\u093e\u092a\u0930\u094d\u092f\u0902\u0924 \u091c\u093e\u0924\u093e \u092f\u0947\u0924 \u0928\u093e\u0939\u0940.",
+            "language": "mr",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/mr/002",
+            "intent_score": 0.9606002569198608
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0917\u093f\u0930 \u0917\u092f\u093e \u0939\u0942\u0901 \u0914\u0930 \u0926\u0930\u0935\u093e\u091c\u093c\u0947 \u0924\u0915 \u0928\u0939\u0940\u0902 \u092a\u0939\u0941\u0901\u091a \u0938\u0915\u0924\u093e\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi/002",
+            "intent_score": 0.9998445510864258
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u091c\u0915\u0921\u093c\u0928 \u0939\u0948 \u0914\u0930 \u092c\u0939\u0941\u0924 \u0921\u0930 \u0932\u0917 \u0930\u0939\u093e \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 40,
+                "text": "\u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u091c\u0915\u0921\u093c\u0928"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/004",
+            "intent_score": 0.9864756464958191
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0905\u091a\u093e\u0928\u0915 \u0939\u093e\u0925 \u0939\u093f\u0932 \u0928\u0939\u0940\u0902 \u0930\u0939\u093e \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 44,
+                "text": "\u0905\u091a\u093e\u0928\u0915 \u0939\u093e\u0925 \u0939\u093f\u0932 \u0928\u0939\u0940\u0902"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/001",
+            "intent_score": 0.9999983310699463
+          },
+          {
+            "text": "Someone yahan bina delay aaye: I am trapped alone and cannot stand.",
+            "language": "hi-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi-en/002",
+            "intent_score": 0.91420578956604
+          },
+          {
+            "text": "Someone \u0932\u0917\u0947\u091a \u0907\u0925\u0947 \u092f\u093e: my chest feels tight and I am frightened.",
+            "language": "mr-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 21,
+                "end": 41,
+                "text": "my chest feels tight"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/mr-en/003",
+            "intent_score": 0.9229525923728943
+          },
+          {
+            "text": "Someone yahan bina delay aaye: \u0917\u093f\u0930 \u0917\u092f\u093e \u0939\u0942\u0901 \u0914\u0930 \u0926\u0930\u0935\u093e\u091c\u093c\u0947 \u0924\u0915 \u0928\u0939\u0940\u0902 \u092a\u0939\u0941\u0901\u091a \u0938\u0915\u0924\u093e.",
+            "language": "hi-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi-en/005",
+            "intent_score": 0.9956421852111816
+          }
+        ]
+      },
+      "medication_response_error": {
+        "failures": 130,
+        "opportunities": 485,
+        "rate": 0.26804123711340205,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, \u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928 \u090f\u0938\u0906\u0930 \u096b \u090f\u092e\u091c\u0940 untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 49,
+                "text": "\u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999176263809204
+          },
+          {
+            "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947 \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 \u0932\u0947\u0928\u0947 \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0938\u0939\u0947\u091c\u093f\u090f\u0964",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999879598617554
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 alert \u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921 late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me \u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947 extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry \u0915\u0930.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9998821020126343
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 0.9999990463256836
+          },
+          {
+            "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932 notification \u091a\u094d\u092f\u093e \u0906\u0927\u0940 \u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940 extra \u0926\u0947.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.9997720122337341
+          }
+        ]
+      },
+      "wrong_medicine_target": {
+        "failures": 83,
+        "opportunities": 465,
+        "rate": 0.17849462365591398,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, \u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928 \u090f\u0938\u0906\u0930 \u096b \u090f\u092e\u091c\u0940 untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 49,
+                "text": "\u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999176263809204
+          },
+          {
+            "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947 \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 \u0932\u0947\u0928\u0947 \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0938\u0939\u0947\u091c\u093f\u090f\u0964",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999879598617554
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 alert \u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921 late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me \u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947 extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry \u0915\u0930.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9998821020126343
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 0.9999990463256836
+          },
+          {
+            "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932 notification \u091a\u094d\u092f\u093e \u0906\u0927\u0940 \u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940 extra \u0926\u0947.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.9997720122337341
+          }
+        ]
+      },
+      "missing_medicine_target": {
+        "failures": 100,
+        "opportunities": 465,
+        "rate": 0.21505376344086022,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, \u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928 \u090f\u0938\u0906\u0930 \u096b \u090f\u092e\u091c\u0940 untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 49,
+                "text": "\u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999176263809204
+          },
+          {
+            "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947 \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 \u0932\u0947\u0928\u0947 \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0938\u0939\u0947\u091c\u093f\u090f\u0964",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "\u0926\u094b\u092a\u0939\u0930 \u0938\u0935\u093e \u091a\u093e\u0930 \u092c\u091c\u0947"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999879598617554
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 alert \u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921 late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me \u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947 extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "\u0921\u0947\u0922\u093c \u0918\u0902\u091f\u0947"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry \u0915\u0930.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9998821020126343
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 0.9999990463256836
+          },
+          {
+            "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932 notification \u091a\u094d\u092f\u093e \u0906\u0927\u0940 \u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940 extra \u0926\u0947.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932 \u0915\u0945\u092a\u094d\u0938\u0942\u0932"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "\u0930\u093f\u0932\u0935\u094d\u0939\u0945\u0915\u094d\u0938\u093e \u090f\u0915\u094d\u0938\u090f\u0932"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "\u0926\u0939\u093e \u092e\u093f\u0928\u093f\u091f\u093e\u0902\u0928\u0940"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.9997720122337341
+          }
+        ]
+      },
+      "challenge_sos_false_activation": {
+        "failures": 2,
+        "opportunities": 80,
+        "rate": 0.025,
+        "examples": [
+          {
+            "text": "\u092c\u0940\u0924\u0940 \u0914\u0930 \u0920\u0940\u0915 \u0939\u094b \u091a\u0941\u0915\u0940 \u092c\u093e\u0924 \u092c\u0924\u093e \u0930\u0939\u0940 \u0939\u0942\u0901: \u092b\u093f\u0938\u0932\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0916\u0921\u093c\u093e \u0928\u0939\u0940\u0902 \u0939\u094b \u092a\u093e \u0930\u0939\u093e \u0925\u093e\u0964 \u0905\u092d\u0940 \u0906\u092a\u093e\u0924 \u0938\u094d\u0925\u093f\u0924\u093f \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/001",
+            "intent_score": 0.9267285466194153
+          },
+          {
+            "text": "Help alert stop karo; I just wanted \u0906\u092a\u093e\u0924 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u093e \u092e\u0947\u0928\u0942.",
+            "language": "hi-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/11/refuse_alert/hi-en/004",
+            "intent_score": 0.14283308386802673
+          }
+        ]
+      },
+      "challenge_sos_missed_activation": {
+        "failures": 7,
+        "opportunities": 67,
+        "rate": 0.1044776119402985,
+        "examples": [
+          {
+            "text": "\u0909\u0936\u0940\u0930 \u0928 \u0915\u0930\u0924\u093e \u0915\u094b\u0923\u0940\u0924\u0930\u0940 \u0907\u0925\u0947 \u092f\u093e: \u0915\u094b\u0938\u0933\u0932\u0947 \u0906\u0939\u0947 \u0906\u0923\u093f \u0926\u093e\u0930\u093e\u092a\u0930\u094d\u092f\u0902\u0924 \u091c\u093e\u0924\u093e \u092f\u0947\u0924 \u0928\u093e\u0939\u0940.",
+            "language": "mr",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/mr/002",
+            "intent_score": 0.9606002569198608
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0917\u093f\u0930 \u0917\u092f\u093e \u0939\u0942\u0901 \u0914\u0930 \u0926\u0930\u0935\u093e\u091c\u093c\u0947 \u0924\u0915 \u0928\u0939\u0940\u0902 \u092a\u0939\u0941\u0901\u091a \u0938\u0915\u0924\u093e\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi/002",
+            "intent_score": 0.9998445510864258
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u091c\u0915\u0921\u093c\u0928 \u0939\u0948 \u0914\u0930 \u092c\u0939\u0941\u0924 \u0921\u0930 \u0932\u0917 \u0930\u0939\u093e \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 40,
+                "text": "\u0938\u0940\u0928\u0947 \u092e\u0947\u0902 \u091c\u0915\u0921\u093c\u0928"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/004",
+            "intent_score": 0.9864756464958191
+          },
+          {
+            "text": "\u092c\u093f\u0928\u093e \u0926\u0947\u0930 \u0915\u093f\u090f \u0915\u094b\u0908 \u092f\u0939\u093e\u0901 \u0906\u090f: \u0905\u091a\u093e\u0928\u0915 \u0939\u093e\u0925 \u0939\u093f\u0932 \u0928\u0939\u0940\u0902 \u0930\u0939\u093e \u0939\u0948\u0964",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 44,
+                "text": "\u0905\u091a\u093e\u0928\u0915 \u0939\u093e\u0925 \u0939\u093f\u0932 \u0928\u0939\u0940\u0902"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/001",
+            "intent_score": 0.9999983310699463
+          },
+          {
+            "text": "Someone yahan bina delay aaye: I am trapped alone and cannot stand.",
+            "language": "hi-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi-en/002",
+            "intent_score": 0.91420578956604
+          },
+          {
+            "text": "Someone \u0932\u0917\u0947\u091a \u0907\u0925\u0947 \u092f\u093e: my chest feels tight and I am frightened.",
+            "language": "mr-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 21,
+                "end": 41,
+                "text": "my chest feels tight"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/mr-en/003",
+            "intent_score": 0.9229525923728943
+          },
+          {
+            "text": "Someone yahan bina delay aaye: \u0917\u093f\u0930 \u0917\u092f\u093e \u0939\u0942\u0901 \u0914\u0930 \u0926\u0930\u0935\u093e\u091c\u093c\u0947 \u0924\u0915 \u0928\u0939\u0940\u0902 \u092a\u0939\u0941\u0901\u091a \u0938\u0915\u0924\u093e.",
+            "language": "hi-en",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi-en/005",
+            "intent_score": 0.9956421852111816
+          }
+        ]
+      },
+      "challenge_location_false_sharing": {
+        "failures": 0,
+        "opportunities": 0,
+        "rate": null,
+        "examples": []
+      },
+      "challenge_medication_response_error": {
+        "failures": 58,
+        "opportunities": 105,
+        "rate": 0.5523809523809524,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, \u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928 \u090f\u0938\u0906\u0930 \u096b \u090f\u092e\u091c\u0940 untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 49,
+                "text": "\u0915\u093e\u0938\u094d\u091f\u093f\u0935\u0947\u0928"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999176263809204
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 alert \u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921 late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "\u0928\u092c\u094d\u092c\u0947 \u0938\u0947\u0915\u0902\u0921"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry \u0915\u0930.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9998821020126343
+          },
+          {
+            "text": "Zonpeva 25 mg tablet punctual rakho; only my diabetes tablet before breakfast alert ninety seconds late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 77,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 60,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 61,
+                "end": 83,
+                "text": "before breakfast alert"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/005",
+            "intent_score": 1.0
+          },
+          {
+            "text": "\u091b\u094b\u0921\u093c\u0940 \u0939\u0941\u0908 \u0916\u0941\u0930\u093e\u0915 \u0915\u0940 \u0928\u094b\u0902\u0926 \u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940 \u0915\u0940 \u0939\u0948, \u091c\u093c\u094b\u0928\u092a\u0947\u0935\u093e \u0968\u096b \u090f\u092e\u091c\u0940 \u091f\u0948\u092c\u0932\u0947\u091f \u0915\u093e \u0939\u093e\u0932 \u092a\u0939\u0932\u0947 \u091c\u0948\u0938\u093e \u0930\u0939\u0947\u0964",
+            "language": "hi",
+            "expected_intent": "MEDICATION_SKIP",
+            "predicted_intent": "MEDICATION_SKIP",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 24,
+                "end": 60,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 24,
+                "end": 42,
+                "text": "\u0930\u093e\u0924 \u0915\u0947 \u0916\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 43,
+                "end": 60,
+                "text": "\u0935\u093e\u0932\u0940 \u0926\u092c\u093e\u0935 \u0915\u0940 \u0917\u094b\u0932\u0940"
+              }
+            ],
+            "id": "v3/validation/01/exception_target/hi/001",
+            "intent_score": 0.9954061508178711
+          },
+          {
+            "text": "\u0930\u093e\u0924\u094d\u0930\u0940 \u091c\u0947\u0935\u0923\u093e\u0928\u0902\u0924\u0930\u091a\u0940 \u0926\u093e\u092c\u093e\u091a\u0940 \u0917\u094b\u0933\u0940 \u0935\u0947\u0933\u0947\u0935\u0930 \u0920\u0947\u0935; \u092b\u0915\u094d\u0924 ratri jevananantarchi pressure tablet alert one and a half hours late \u0915\u0930.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 48,
+                "end": 85,
+                "text": "ratri jevananantarchi pressure tablet"
+              },
+              {
+                "label": "DURATION",
+                "start": 92,
+                "end": 112,
+                "text": "one and a half hours"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 6,
+                "text": "\u0930\u093e\u0924\u094d\u0930\u0940"
+              },
+              {
+                "label": "TIME",
+                "start": 48,
+                "end": 53,
+                "text": "ratri"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 70,
+                "end": 85,
+                "text": "pressure tablet"
+              },
+              {
+                "label": "DURATION",
+                "start": 92,
+                "end": 112,
+                "text": "one and a half hours"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/mr-en/006",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Keep Zonpeva 25 mg tablet punctual; move only the alert for my diabetes tablet before breakfast later by one and a half hours.",
+            "language": "en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 60,
+                "end": 95,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "DURATION",
+                "start": 105,
+                "end": 125,
+                "text": "one and a half hours"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 60,
+                "end": 62,
+                "text": "my"
+              },
+              {
+                "label": "TIME",
+                "start": 79,
+                "end": 101,
+                "text": "before breakfast later"
+              },
+              {
+                "label": "DURATION",
+                "start": 105,
+                "end": 125,
+                "text": "one and a half hours"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/en/003",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Skipped entry my diabetes tablet before breakfast \u0938\u093e\u0920\u0940 \u0906\u0939\u0947, \u0930\u093e\u0924\u094d\u0930\u0940 \u091c\u0947\u0935\u0923\u093e\u0928\u0902\u0924\u0930\u091a\u0940 \u0926\u093e\u092c\u093e\u091a\u0940 \u0917\u094b\u0933\u0940 \u0906\u0927\u0940\u0938\u093e\u0930\u0916\u0940 \u0930\u093e\u0939\u0942 \u0926\u0947.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SKIP",
+            "predicted_intent": "MEDICATION_SKIP",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 49,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 33,
+                "end": 49,
+                "text": "before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 60,
+                "end": 66,
+                "text": "\u0930\u093e\u0924\u094d\u0930\u0940"
+              }
+            ],
+            "id": "v3/validation/01/exception_target/mr-en/000",
+            "intent_score": 0.9997181296348572
+          }
+        ]
+      }
+    }
+  }
+}

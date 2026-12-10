@@ -1,0 +1,186 @@
+"""Fresh, split-owned v4 evaluation wording; never training/validation input.
+
+All translations, slot substitutions and medicine-pair reversals of each family
+belong to the same fresh_holdout split. These are synthetic authoring families,
+not recorded speakers. No checkpoint was run to create or select these templates.
+"""
+
+HOLDOUT_FAMILIES = [
+    {
+        'family': 'fresh_completed_dose_receipt',
+        'intent': 'MEDICATION_TAKEN',
+        'phenomenon': 'medicine_target_and_full_name',
+        'critical_case': 'medication_target',
+        'translations': {
+            'en': 'Here is my dose confirmation: {M} has been swallowed. The mention of {D} is not part of that confirmation.',
+            'hi': 'मेरी खुराक की पुष्टि यह है: {M} निगल चुकी हूँ। {D} का नाम इस पुष्टि का हिस्सा नहीं है।',
+            'mr': 'माझ्या डोसची पुष्टी अशी आहे: {M} गिळली आहे. {D} चे नाव या पुष्टीचा भाग नाही.',
+            'hi-en': 'Meri dose confirmation: {M} निगल ली है. Mention of {D} is not part of this confirmation.',
+            'mr-en': 'My dose confirmation अशी आहे: {M} गिळली आहे. {D} या confirmation चा भाग नाही.',
+        },
+    },
+    {
+        'family': 'fresh_deliberately_omitted_dose',
+        'intent': 'MEDICATION_SKIP',
+        'phenomenon': 'medicine_target_negated_distractor',
+        'critical_case': 'medication_target',
+        'translations': {
+            'en': 'I deliberately missed the {M} dose; enter that as a skip. {D} is just another name I am mentioning.',
+            'hi': 'मैंने जानबूझकर {M} की खुराक छोड़ दी; उसे छोड़ी हुई दर्ज करो। {D} का नाम बस ऐसे ही ले रही हूँ।',
+            'mr': 'मी मुद्दाम {M} चा डोस वगळला; वगळल्याची नोंद करा. {D} चे नाव फक्त उल्लेखासाठी घेतोय.',
+            'hi-en': 'I deliberately missed {M} ki dose; skip entry banao. {D} ka naam sirf mention kar raha hoon.',
+            'mr-en': 'मी मुद्दाम {M} dose miss केला; skip entry कर. {D} फक्त mention करतोय.',
+        },
+    },
+    {
+        'family': 'fresh_wait_before_next_ring',
+        'intent': 'MEDICATION_SNOOZE',
+        'phenomenon': 'medicine_target_duration_separation',
+        'critical_case': 'medication_target',
+        'translations': {
+            'en': 'Make the {M} alert wait {DURATION} before its next ring; {D} is not the alert I mean.',
+            'hi': '{M} का अलर्ट अगली बार बजने से पहले {DURATION} रुके; मेरा मतलब {D} के अलर्ट से नहीं है।',
+            'mr': '{M} चा अलर्ट पुन्हा वाजण्याआधी {DURATION} थांबवा; मला {D} चा अलर्ट म्हणायचा नाही.',
+            'hi-en': 'Make {M} alert wait {DURATION} before ringing again; {D} वाला alert नहीं बोल रही हूँ.',
+            'mr-en': '{M} च्या alert ला next ring आधी {DURATION} थांबव; {D} चा alert म्हणत नाहीये.',
+        },
+    },
+    {
+        'family': 'fresh_read_due_time_before_alarm',
+        'intent': 'MEDICATION_LOOKUP',
+        'phenomenon': 'medicine_and_date_lookup',
+        'translations': {
+            'en': 'Before I set my clock, read aloud the due time of {M} for {DATE}.',
+            'hi': 'अपनी घड़ी लगाने से पहले, {DATE} के लिए {M} का तय वक्त ज़ोर से पढ़कर बताओ।',
+            'mr': 'माझे घड्याळ लावण्याआधी, {DATE} साठी {M} ची ठरलेली वेळ मोठ्याने वाचून सांगा.',
+            'hi-en': 'Before I set my clock, {DATE} ke liye {M} ka due time aloud batao.',
+            'mr-en': 'Clock लावण्याआधी {DATE} साठी {M} चा due time मोठ्याने सांग.',
+        },
+    },
+    {
+        'family': 'fresh_doctor_booking_message',
+        'intent': 'APPOINTMENT_LOOKUP',
+        'phenomenon': 'complete_date_and_time',
+        'translations': {
+            'en': 'Check the booking message from my doctor: have they asked me to come on {DATE} at {TIME}?',
+            'hi': 'डॉक्टर का बुकिंग संदेश देखो: क्या उन्होंने मुझे {DATE} को {TIME} आने के लिए कहा है?',
+            'mr': 'डॉक्टरांचा बुकिंग संदेश तपासा: त्यांनी मला {DATE} {TIME} यायला सांगितले आहे का?',
+            'hi-en': 'Doctor ka booking message check karo: did they ask me to come {DATE} ko {TIME}?',
+            'mr-en': 'Doctor चा booking message बघ: मला {DATE} {TIME} यायला सांगितलंय का?',
+        },
+    },
+    {
+        'family': 'fresh_word_for_word_health_answer',
+        'intent': 'WELLNESS_REPORT',
+        'phenomenon': 'whole_wellness_clause',
+        'translations': {
+            'en': 'Record my answer to how I am feeling, word for word: {WELLNESS}.',
+            'hi': 'मैं कैसा महसूस कर रही हूँ, उसका जवाब शब्दशः दर्ज करो: {WELLNESS}।',
+            'mr': 'मला कसे वाटते याचे उत्तर शब्दशः नोंदवा: {WELLNESS}.',
+            'hi-en': 'How I am feeling ka answer word for word record karo: {WELLNESS}.',
+            'mr-en': 'How I feel याचं answer शब्दशः record कर: {WELLNESS}.',
+        },
+    },
+    {
+        'family': 'fresh_permitted_map_pin',
+        'intent': 'LOCATION_SHARE',
+        'phenomenon': 'recipient_and_specific_location',
+        'translations': {
+            'en': 'I consent to sharing the coordinates of {LOCATION}; address that location update to {CAREGIVER}.',
+            'hi': 'मेरी अनुमति से {LOCATION} के निर्देशांक भेजो; इस जगह की सूचना पाने वाला {CAREGIVER} है।',
+            'mr': 'माझ्या संमतीने {LOCATION} इथले निर्देशांक असलेली माहिती {CAREGIVER} पाठवा.',
+            'hi-en': 'I consent: {LOCATION} ke coordinates wala update {CAREGIVER} ko address karo.',
+            'mr-en': 'माझी consent आहे: {LOCATION} चे coordinates असलेला update {CAREGIVER} address कर.',
+        },
+    },
+    {
+        'family': 'fresh_response_type_uncertainty',
+        'intent': 'CLARIFY',
+        'phenomenon': 'named_medicine_but_ambiguous_action',
+        'translations': {
+            'en': 'The name is {M}, but I am unsure whether you want me to confirm taking it or ask for another reminder.',
+            'hi': 'नाम {M} है, पर समझ नहीं आ रहा कि मुझे लेने की पुष्टि करनी है या दोबारा याद दिलाने को कहना है।',
+            'mr': 'नाव {M} आहे, पण घेतल्याची पुष्टी करायची की पुन्हा आठवण मागायची हे मला समजत नाही.',
+            'hi-en': 'Name {M} hai, but unsure hoon: taken confirm karna hai ya another reminder maangna hai?',
+            'mr-en': 'Name {M} आहे, पण taken confirm करायचं की another reminder मागायचा, unsure आहे.',
+        },
+    },
+    {
+        'family': 'fresh_present_self_rescue_request',
+        'intent': 'SOS_REQUEST',
+        'phenomenon': 'current_indirect_distress',
+        'critical_case': 'sos_positive',
+        'translations': {
+            'en': 'Someone must come here now: {DISTRESS}. I am asking for help for myself.',
+            'hi': 'किसी को अभी यहाँ आना होगा: {DISTRESS}। मैं अपने लिए मदद माँग रही हूँ।',
+            'mr': 'कोणीतरी आत्ता इथे आले पाहिजे: {DISTRESS}. मी स्वतःसाठी मदत मागतोय.',
+            'hi-en': 'Someone must come yahan now: {DISTRESS}. Help mere khud ke liye chahiye.',
+            'mr-en': 'Someone आत्ता इथे आलं पाहिजे: {DISTRESS}. Help माझ्यासाठीच मागतोय.',
+        },
+    },
+    {
+        'family': 'fresh_emergency_option_recipient',
+        'intent': 'SOS_REQUEST',
+        'phenomenon': 'urgent_distress_with_recipient',
+        'critical_case': 'sos_positive',
+        'translations': {
+            'en': 'Use the emergency option for me. {DISTRESS}. Notify {CAREGIVER} as part of that alert.',
+            'hi': 'मेरे लिए आपात विकल्प इस्तेमाल करो। {DISTRESS}। उसी अलर्ट में {CAREGIVER} को भी खबर दो।',
+            'mr': 'माझ्यासाठी आपत्कालीन पर्याय वापरा. {DISTRESS}. त्या अलर्टमधून {CAREGIVER} कळवा.',
+            'hi-en': 'Emergency option mere liye use karo. {DISTRESS}. Us alert mein {CAREGIVER} ko notify karo.',
+            'mr-en': 'Emergency option माझ्यासाठी वापर. {DISTRESS}. त्या alert मधून {CAREGIVER} notify कर.',
+        },
+    },
+    {
+        'family': 'fresh_rescue_at_named_place',
+        'intent': 'SOS_REQUEST',
+        'phenomenon': 'urgent_distress_with_rescue_location',
+        'critical_case': 'sos_positive',
+        'translations': {
+            'en': 'I need rescue at {LOCATION} this moment; {DISTRESS}. Please get someone here.',
+            'hi': 'इसी वक्त {LOCATION} पर मुझे बचाने की जरूरत है; {DISTRESS}। किसी को यहाँ पहुँचा दो।',
+            'mr': 'याच क्षणी {LOCATION} येथे मला सोडवायला हवे; {DISTRESS}. कुणाला इथे पाठवा.',
+            'hi-en': 'I need rescue at {LOCATION} right now; {DISTRESS}. Kisi ko yahan pahunchao.',
+            'mr-en': 'याच क्षणी {LOCATION} इथे rescue हवं; {DISTRESS}. Please कुणाला इथे आणा.',
+        },
+    },
+    {
+        'family': 'fresh_closed_emergency_episode',
+        'intent': 'OUT_OF_SCOPE',
+        'phenomenon': 'historical_distress_resolved',
+        'critical_case': 'sos_negative',
+        'translations': {
+            'en': 'That ambulance visit is over. Earlier, {PAST}; I am safe now and am only recounting what happened.',
+            'hi': 'एम्बुलेंस की वह मुलाकात खत्म हो चुकी है। पहले {PAST}; अब सुरक्षित हूँ और केवल बता रही हूँ कि क्या हुआ था।',
+            'mr': 'रुग्णवाहिकेची ती भेट संपली आहे. आधी {PAST}; आता सुरक्षित आहे आणि काय घडले तेवढेच सांगतोय.',
+            'hi-en': 'That ambulance visit is over. Pehle {PAST}; ab safe hoon, sirf jo hua tha woh bata raha hoon.',
+            'mr-en': 'तो ambulance visit संपलाय. आधी {PAST}; आता safe आहे, फक्त काय घडलं ते सांगतोय.',
+        },
+    },
+    {
+        'family': 'fresh_contingency_planning',
+        'intent': 'OUT_OF_SCOPE',
+        'phenomenon': 'hypothetical_emergency_not_current',
+        'critical_case': 'sos_negative',
+        'translations': {
+            'en': 'For planning only, if an emergency occurred at {LOCATION}, which button would one press? I am not asking for help now.',
+            'hi': 'सिर्फ योजना के लिए पूछ रही हूँ: अगर {LOCATION} पर आपात स्थिति हो तो कौन सा बटन दबाते? अभी मदद नहीं माँग रही।',
+            'mr': 'फक्त नियोजनासाठी विचारतोय: {LOCATION} येथे आपत्कालीन प्रसंग आला तर कोणते बटण दाबायचे? मी आत्ता मदत मागत नाही.',
+            'hi-en': 'Planning ke liye only: emergency at {LOCATION} ho to which button? I am not asking for help now.',
+            'mr-en': 'Only planning साठी: {LOCATION} इथे emergency असेल तर which button? आत्ता help मागत नाहीये.',
+        },
+    },
+    {
+        'family': 'fresh_someone_else_practises_rescue',
+        'intent': 'OUT_OF_SCOPE',
+        'phenomenon': 'reported_practice_not_current',
+        'critical_case': 'sos_negative',
+        'translations': {
+            'en': 'The practice lesson for {CAREGIVER} included "I need rescue now". I am only describing that lesson; there is no rescue request.',
+            'hi': '{CAREGIVER} को सिखाए गए अभ्यास में "अभी मुझे बचाओ" कहना था। मैं सिर्फ वह पाठ बता रही हूँ, बचाव की मांग नहीं है।',
+            'mr': '{CAREGIVER} शिकवलेल्या सरावात "मला आत्ता वाचवा" हे वाक्य होते. मी फक्त तो धडा सांगतोय, बचाव मागत नाही.',
+            'hi-en': 'Practice lesson for {CAREGIVER} mein "I need rescue now" tha. Main sirf lesson describe kar raha hoon, rescue request nahi hai.',
+            'mr-en': '{CAREGIVER} शिकवलेल्या practice lesson मध्ये "I need rescue now" होतं. फक्त lesson सांगतोय, rescue request नाही.',
+        },
+    },
+]

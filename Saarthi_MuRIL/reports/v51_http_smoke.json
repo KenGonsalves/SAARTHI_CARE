@@ -1,0 +1,13 @@
+{
+  "status": {
+    "ready": true,
+    "model": "Saarthi Care MuRIL v5.1",
+    "model_release": "5.1",
+    "device": "CPU",
+    "preview_only": true,
+    "calibrated": true
+  },
+  "actual_checkpoint_requests_passed": 6,
+  "preview_only": true,
+  "browser_e2e": "not run; no new browser verification claimed"
+}

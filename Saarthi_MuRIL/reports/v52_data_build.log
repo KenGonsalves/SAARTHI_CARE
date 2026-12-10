@@ -1,0 +1,100 @@
+{
+  "splits": {
+    "train": {
+      "rows": 12366,
+      "sha256": "ecd4a2d15348ada450cd053fdad6eb45625eaa284dcfff10bc3e40dcf9e80b89",
+      "by_language": {
+        "en": 2526,
+        "mr": 2345,
+        "hi-en": 2613,
+        "hi": 2421,
+        "mr-en": 2461
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 1989,
+        "OUT_OF_SCOPE": 1198,
+        "CLARIFY": 1150,
+        "WELLNESS_REPORT": 1049,
+        "SOS_REQUEST": 886,
+        "MEDICATION_SKIP": 1623,
+        "LOCATION_SHARE": 611,
+        "MEDICATION_LOOKUP": 1733,
+        "APPOINTMENT_LOOKUP": 432,
+        "MEDICATION_SNOOZE": 1695
+      },
+      "wording_families": 782,
+      "critical_denominators": {
+        "sos_negative": 800,
+        "medication_target": 3396,
+        "sos_positive": 627
+      }
+    },
+    "validation": {
+      "rows": 2718,
+      "sha256": "ea11d9882fc4d8e48397568b691838ec3072a0d915d99ff99f42edd7cde37742",
+      "by_language": {
+        "hi-en": 565,
+        "mr": 529,
+        "en": 558,
+        "hi": 532,
+        "mr-en": 534
+      },
+      "by_intent": {
+        "WELLNESS_REPORT": 267,
+        "MEDICATION_TAKEN": 384,
+        "LOCATION_SHARE": 162,
+        "MEDICATION_SKIP": 168,
+        "MEDICATION_SNOOZE": 278,
+        "CLARIFY": 298,
+        "OUT_OF_SCOPE": 406,
+        "SOS_REQUEST": 276,
+        "MEDICATION_LOOKUP": 301,
+        "APPOINTMENT_LOOKUP": 178
+      },
+      "wording_families": 281,
+      "critical_denominators": {
+        "medication_target": 395,
+        "sos_positive": 200,
+        "sos_negative": 313
+      }
+    },
+    "fresh_holdout": {
+      "rows": 400,
+      "sha256": "e6793749d23eb0d5dad63cd113db5a17c9516e5f7647368302bfcdd6fc461a8c",
+      "by_language": {
+        "en": 80,
+        "hi": 80,
+        "mr": 80,
+        "hi-en": 80,
+        "mr-en": 80
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 40,
+        "MEDICATION_SKIP": 40,
+        "MEDICATION_SNOOZE": 40,
+        "APPOINTMENT_LOOKUP": 40,
+        "WELLNESS_REPORT": 40,
+        "LOCATION_SHARE": 40,
+        "SOS_REQUEST": 40,
+        "MEDICATION_LOOKUP": 40,
+        "CLARIFY": 40,
+        "OUT_OF_SCOPE": 40
+      },
+      "wording_families": 20,
+      "critical_denominators": {
+        "medication_target": 120,
+        "sos_positive": 40,
+        "sos_negative": 40
+      }
+    }
+  },
+  "additions": {
+    "train": 1000,
+    "validation": 210
+  },
+  "quarantined_families": {
+    "fresh": 0,
+    "train": 0,
+    "validation": 1
+  }
+}

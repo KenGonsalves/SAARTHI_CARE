@@ -1,0 +1,371 @@
+{"id": "hi/MEDICATION_LOOKUP/test/02/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9097557067871094, "entities": [{"label": "TIME", "start": 0, "end": 9, "text": "साढ़े सात"}]}
+{"id": "mr-en/LOCATION_SHARE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 0.9999992847442627, "entities": [{"label": "CAREGIVER", "start": 29, "end": 36, "text": "Prakash"}]}
+{"id": "hi/OUT_OF_SCOPE/test/02/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 9, "end": 17, "text": "मिल्वेटा"}]}
+{"id": "mr/LOCATION_SHARE/test/01/00", "intent": "LOCATION_SHARE", "intent_score": 0.9769678115844727, "entities": [{"label": "CAREGIVER", "start": 18, "end": 24, "text": "प्रकाश"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/01/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 3, "end": 10, "text": "Dorinex"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9995567202568054, "entities": [{"label": "DATE", "start": 0, "end": 11, "text": "12 December"}]}
+{"id": "mr/LOCATION_SHARE/test/01/01", "intent": "LOCATION_SHARE", "intent_score": 0.9702327251434326, "entities": [{"label": "CAREGIVER", "start": 18, "end": 24, "text": "विक्रम"}]}
+{"id": "en/WELLNESS_REPORT/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 43, "end": 48, "text": "dizzy"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/00/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 11, "end": 18, "text": "Milveta"}]}
+{"id": "en/MEDICATION_LOOKUP/test/01/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999998807907104, "entities": [{"label": "DATE", "start": 39, "end": 50, "text": "12 December"}]}
+{"id": "en/LOCATION_SHARE/test/01/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 7, "end": 13, "text": "Joseph"}]}
+{"id": "en/MEDICATION_LOOKUP/test/00/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999784231185913, "entities": [{"label": "MEDICINE", "start": 38, "end": 45, "text": "Dorinex"}]}
+{"id": "en/MEDICATION_SKIP/test/01/00", "intent": "MEDICATION_SKIP", "intent_score": 0.9999998807907104, "entities": [{"label": "MEDICINE", "start": 14, "end": 21, "text": "Dorinex"}]}
+{"id": "en/LOCATION_SHARE/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 0.9999222755432129, "entities": [{"label": "CAREGIVER", "start": 33, "end": 38, "text": "Anita"}]}
+{"id": "mr-en/OUT_OF_SCOPE/test/02/01", "intent": "OUT_OF_SCOPE", "intent_score": 0.9830165505409241, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Dorinex"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/02/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 27, "text": "मिल्वेटा"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/01/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999700784683228, "entities": [{"label": "MEDICINE", "start": 24, "end": 31, "text": "Belvora"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/02/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 26, "end": 33, "text": "प्रसन्न"}]}
+{"id": "hi-en/CLARIFY/test/01/01", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 6, "text": "प्रकाश"}]}
+{"id": "hi-en/LOCATION_SHARE/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 34, "end": 40, "text": "प्रकाश"}]}
+{"id": "en/OUT_OF_SCOPE/test/03/01", "intent": "OUT_OF_SCOPE", "intent_score": 0.999970555305481, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Milveta"}]}
+{"id": "en/MEDICATION_SNOOZE/test/01/01", "intent": "CLARIFY", "intent_score": 0.591156542301178, "entities": [{"label": "MEDICINE", "start": 23, "end": 30, "text": "Milveta"}, {"label": "DURATION", "start": 37, "end": 45, "text": "one hour"}]}
+{"id": "hi/MEDICATION_LOOKUP/test/01/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.5960178971290588, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "बेलवोरा"}]}
+{"id": "mr-en/OUT_OF_SCOPE/test/02/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9980725049972534, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "en/MEDICATION_LOOKUP/test/02/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9917933344841003, "entities": [{"label": "TIME", "start": 34, "end": 52, "text": "six in the evening"}]}
+{"id": "mr/APPOINTMENT_LOOKUP/test/01/02", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 10, "text": "१२ डिसेंबर"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/02/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 5, "end": 12, "text": "थका हुआ"}]}
+{"id": "mr/MEDICATION_SKIP/test/01/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 9, "text": "रात्री नऊ"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/00/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999065399169922, "entities": [{"label": "DATE", "start": 0, "end": 9, "text": "१२ दिसंबर"}]}
+{"id": "en/MEDICATION_SNOOZE/test/00/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 10, "end": 18, "text": "one hour"}, {"label": "MEDICINE", "start": 52, "end": 59, "text": "Dorinex"}]}
+{"id": "mr/MEDICATION_TAKEN/test/01/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 3, "text": "पाच"}]}
+{"id": "mr-en/MEDICATION_LOOKUP/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.999993085861206, "entities": []}
+{"id": "hi/LOCATION_SHARE/test/00/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 6, "text": "प्रकाश"}]}
+{"id": "mr/LOCATION_SHARE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 0.9999290704727173, "entities": [{"label": "CAREGIVER", "start": 14, "end": 40, "text": "माझ्या काळजीवाहू व्यक्तीला"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/01/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 12, "text": "half an hour"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/01/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 16, "end": 25, "text": "जरा उशीरा"}, {"label": "DURATION", "start": 27, "end": 39, "text": "half an hour"}]}
+{"id": "mr-en/SOS_REQUEST/test/02/01", "intent": "SOS_REQUEST", "intent_score": 0.9999983310699463, "entities": [{"label": "CAREGIVER", "start": 27, "end": 32, "text": "Meena"}]}
+{"id": "en/CLARIFY/test/02/02", "intent": "CLARIFY", "intent_score": 0.9240627288818359, "entities": [{"label": "MEDICINE", "start": 30, "end": 37, "text": "Dorinex"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/01/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 3, "end": 10, "text": "Belvora"}]}
+{"id": "en/WELLNESS_REPORT/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 43, "end": 54, "text": "a bit tired"}]}
+{"id": "hi-en/SOS_REQUEST/test/02/01", "intent": "SOS_REQUEST", "intent_score": 0.9999995231628418, "entities": [{"label": "CAREGIVER", "start": 45, "end": 51, "text": "Joseph"}]}
+{"id": "mr/APPOINTMENT_LOOKUP/test/01/01", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 8, "text": "शुक्रवार"}]}
+{"id": "hi/WELLNESS_REPORT/test/02/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 29, "end": 36, "text": "थका हुआ"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/00/00", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999905824661255, "entities": [{"label": "WELLNESS", "start": 11, "end": 20, "text": "जरा उशिरा"}, {"label": "DURATION", "start": 22, "end": 31, "text": "अर्धा तास"}]}
+{"id": "mr/MEDICATION_TAKEN/test/02/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 27, "text": "मिल्वेटा"}]}
+{"id": "mr-en/MEDICATION_LOOKUP/test/01/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.951358437538147, "entities": [{"label": "TIME", "start": 0, "end": 8, "text": "सकाळी आठ"}]}
+{"id": "en/CLARIFY/test/00/02", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "Dorinex"}]}
+{"id": "en/LOCATION_SHARE/test/00/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 5, "end": 10, "text": "Meena"}]}
+{"id": "mr/SOS_REQUEST/test/00/00", "intent": "SOS_REQUEST", "intent_score": 0.9997864365577698, "entities": []}
+{"id": "hi/MEDICATION_TAKEN/test/01/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999996423721313, "entities": [{"label": "TIME", "start": 0, "end": 8, "text": "दोपहर दो"}, {"label": "MEDICINE", "start": 21, "end": 28, "text": "बेलवोरा"}]}
+{"id": "mr/MEDICATION_SKIP/test/00/01", "intent": "MEDICATION_SKIP", "intent_score": 0.9999935626983643, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/02/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 26, "end": 37, "text": "थकल्यासारखं"}]}
+{"id": "mr/MEDICATION_SKIP/test/01/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 10, "text": "दुपारी दोन"}]}
+{"id": "hi/SOS_REQUEST/test/02/00", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 29, "end": 34, "text": "अनिता"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/02/01", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999995231628418, "entities": [{"label": "TIME", "start": 0, "end": 7, "text": "सुबह आठ"}]}
+{"id": "hi/MEDICATION_SKIP/test/02/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}, {"label": "DATE", "start": 12, "end": 14, "text": "आज"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/02/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.6539182662963867, "entities": [{"label": "WELLNESS", "start": 23, "end": 31, "text": "सबसे पास"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 33, "end": 44, "text": "थोड़ा सुस्त"}]}
+{"id": "hi/MEDICATION_SKIP/test/02/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}, {"label": "DATE", "start": 11, "end": 13, "text": "आज"}]}
+{"id": "en/MEDICATION_LOOKUP/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999997615814209, "entities": [{"label": "DATE", "start": 39, "end": 50, "text": "next Monday"}]}
+{"id": "en/MEDICATION_SKIP/test/02/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 21, "end": 39, "text": "six in the evening"}, {"label": "MEDICINE", "start": 40, "end": 53, "text": "Dorinex entry"}]}
+{"id": "mr/MEDICATION_SKIP/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 0.999997615814209, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/02/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 15, "end": 24, "text": "डोरिनेक्स"}]}
+{"id": "hi/OUT_OF_SCOPE/test/02/02", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 9, "end": 16, "text": "बेलवोरा"}]}
+{"id": "mr/MEDICATION_SKIP/test/02/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": []}
+{"id": "hi-en/OUT_OF_SCOPE/test/01/02", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "जोसेफ"}]}
+{"id": "en/MEDICATION_TAKEN/test/00/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.8555940985679626, "entities": [{"label": "TIME", "start": 28, "end": 31, "text": "the"}, {"label": "TIME", "start": 32, "end": 36, "text": "noon"}, {"label": "MEDICINE", "start": 37, "end": 44, "text": "Belvora"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/02/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 5, "end": 12, "text": "Dorinex"}]}
+{"id": "hi/WELLNESS_REPORT/test/00/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 41, "end": 48, "text": "थका हुआ"}]}
+{"id": "mr-en/LOCATION_SHARE/test/00/01", "intent": "LOCATION_SHARE", "intent_score": 0.9886391162872314, "entities": [{"label": "CAREGIVER", "start": 0, "end": 7, "text": "आशा राव"}]}
+{"id": "mr-en/APPOINTMENT_LOOKUP/test/02/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9973491430282593, "entities": []}
+{"id": "mr-en/MEDICATION_SKIP/test/01/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 3, "end": 10, "text": "बेलवोरा"}]}
+{"id": "en/SOS_REQUEST/test/02/01", "intent": "SOS_REQUEST", "intent_score": 0.9999998807907104, "entities": [{"label": "LOCATION", "start": 24, "end": 34, "text": "Green Park"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/02/00", "intent": "MEDICATION_SKIP", "intent_score": 0.9998730421066284, "entities": []}
+{"id": "mr/MEDICATION_SNOOZE/test/01/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}, {"label": "DURATION", "start": 34, "end": 44, "text": "पाच मिनिटे"}]}
+{"id": "hi-en/SOS_REQUEST/test/02/02", "intent": "SOS_REQUEST", "intent_score": 0.9999991655349731, "entities": [{"label": "CAREGIVER", "start": 45, "end": 50, "text": "Meena"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/01/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}, {"label": "DURATION", "start": 33, "end": 43, "text": "वीस मिनिटे"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/00/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Dorinex"}]}
+{"id": "hi-en/SOS_REQUEST/test/01/00", "intent": "SOS_REQUEST", "intent_score": 0.9999605417251587, "entities": []}
+{"id": "hi/WELLNESS_REPORT/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 37, "end": 42, "text": "बेचैन"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/00/01", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999991655349731, "entities": [{"label": "WELLNESS", "start": 11, "end": 20, "text": "जरा उशिरा"}, {"label": "DURATION", "start": 22, "end": 32, "text": "दहा मिनिटे"}]}
+{"id": "mr-en/LOCATION_SHARE/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 0.9999991655349731, "entities": [{"label": "CAREGIVER", "start": 29, "end": 34, "text": "Meena"}]}
+{"id": "mr-en/LOCATION_SHARE/test/00/00", "intent": "LOCATION_SHARE", "intent_score": 0.9846530556678772, "entities": [{"label": "CAREGIVER", "start": 0, "end": 6, "text": "विक्रम"}]}
+{"id": "en/MEDICATION_LOOKUP/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9966803789138794, "entities": [{"label": "TIME", "start": 34, "end": 38, "text": "8 AM"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/00/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 8, "text": "आधा घंटा"}, {"label": "MEDICINE", "start": 28, "end": 37, "text": "डोरिनेक्स"}]}
+{"id": "mr-en/SOS_REQUEST/test/00/02", "intent": "SOS_REQUEST", "intent_score": 0.9999959468841553, "entities": [{"label": "LOCATION", "start": 0, "end": 14, "text": "गुलमोहर उद्यान"}]}
+{"id": "mr/MEDICATION_TAKEN/test/00/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.9429441094398499, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "hi/APPOINTMENT_LOOKUP/test/00/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": []}
+{"id": "hi/APPOINTMENT_LOOKUP/test/02/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}]}
+{"id": "hi/SOS_REQUEST/test/02/01", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 29, "end": 33, "text": "मीना"}]}
+{"id": "hi/CLARIFY/test/02/02", "intent": "CLARIFY", "intent_score": 0.9999938011169434, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "शाम छह"}]}
+{"id": "en/SOS_REQUEST/test/02/00", "intent": "SOS_REQUEST", "intent_score": 0.9999990463256836, "entities": [{"label": "LOCATION", "start": 24, "end": 37, "text": "Market Square"}]}
+{"id": "mr-en/OUT_OF_SCOPE/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.602850079536438, "entities": []}
+{"id": "en/MEDICATION_TAKEN/test/02/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Belvora"}, {"label": "DATE", "start": 25, "end": 36, "text": "12 December"}]}
+{"id": "en/MEDICATION_SKIP/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 0.9973970651626587, "entities": [{"label": "MEDICINE", "start": 35, "end": 42, "text": "Dorinex"}]}
+{"id": "hi/LOCATION_SHARE/test/01/00", "intent": "LOCATION_SHARE", "intent_score": 0.9999923706054688, "entities": [{"label": "CAREGIVER", "start": 22, "end": 29, "text": "आशा राव"}]}
+{"id": "hi/WELLNESS_REPORT/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 37, "end": 48, "text": "थोड़ा सुस्त"}]}
+{"id": "hi/CLARIFY/test/00/00", "intent": "CLARIFY", "intent_score": 0.8898054361343384, "entities": [{"label": "MEDICINE", "start": 0, "end": 12, "text": "उस वाली गोली"}]}
+{"id": "mr-en/CLARIFY/test/00/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 20, "end": 29, "text": "डोरिनेक्स"}]}
+{"id": "en/MEDICATION_SNOOZE/test/00/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 10, "end": 22, "text": "five minutes"}, {"label": "MEDICINE", "start": 56, "end": 63, "text": "Belvora"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/01/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 6, "text": "Vikram"}]}
+{"id": "mr/WELLNESS_REPORT/test/00/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 38, "end": 54, "text": "पूर्वीपेक्षा बरं"}]}
+{"id": "mr-en/LOCATION_SHARE/test/01/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": []}
+{"id": "en/SOS_REQUEST/test/01/00", "intent": "SOS_REQUEST", "intent_score": 0.9999693632125854, "entities": [{"label": "WELLNESS", "start": 13, "end": 17, "text": "very"}, {"label": "CAREGIVER", "start": 28, "end": 40, "text": "my caregiver"}]}
+{"id": "en/MEDICATION_SKIP/test/02/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 21, "end": 36, "text": "half past seven"}, {"label": "MEDICINE", "start": 37, "end": 44, "text": "Dorinex"}]}
+{"id": "en/MEDICATION_SKIP/test/02/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 21, "end": 36, "text": "half past seven"}, {"label": "MEDICINE", "start": 37, "end": 44, "text": "Milveta"}]}
+{"id": "hi/SOS_REQUEST/test/00/00", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 33, "end": 38, "text": "अनिता"}]}
+{"id": "en/MEDICATION_SNOOZE/test/00/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 10, "end": 24, "text": "twenty minutes"}, {"label": "MEDICINE", "start": 58, "end": 65, "text": "Dorinex"}]}
+{"id": "hi/MEDICATION_TAKEN/test/00/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "hi/MEDICATION_TAKEN/test/00/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "en/OUT_OF_SCOPE/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 0.9999852180480957, "entities": [{"label": "CAREGIVER", "start": 38, "end": 45, "text": "Prakash"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 5, "text": "अशक्त"}]}
+{"id": "mr-en/CLARIFY/test/02/00", "intent": "CLARIFY", "intent_score": 0.9996658563613892, "entities": []}
+{"id": "en/MEDICATION_SNOOZE/test/01/02", "intent": "CLARIFY", "intent_score": 0.8394196629524231, "entities": [{"label": "MEDICINE", "start": 23, "end": 30, "text": "Dorinex"}, {"label": "DURATION", "start": 37, "end": 45, "text": "one hour"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/02/01", "intent": "MEDICATION_SKIP", "intent_score": 0.7503312826156616, "entities": [{"label": "MEDICINE", "start": 3, "end": 10, "text": "बेलवोरा"}]}
+{"id": "mr/SOS_REQUEST/test/01/00", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 16, "end": 23, "text": "आशा राव"}]}
+{"id": "mr/SOS_REQUEST/test/01/02", "intent": "SOS_REQUEST", "intent_score": 0.9999914169311523, "entities": [{"label": "CAREGIVER", "start": 16, "end": 22, "text": "प्रकाश"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/00/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999990463256836, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}]}
+{"id": "mr-en/LOCATION_SHARE/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 0.9999972581863403, "entities": [{"label": "CAREGIVER", "start": 29, "end": 34, "text": "अनिता"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/02/00", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999990463256836, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}]}
+{"id": "hi-en/APPOINTMENT_LOOKUP/test/01/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 7, "text": "सुबह आठ"}]}
+{"id": "mr/WELLNESS_REPORT/test/00/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 38, "end": 41, "text": "बरं"}]}
+{"id": "hi/CLARIFY/test/02/00", "intent": "CLARIFY", "intent_score": 0.9999969005584717, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/01/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 33, "end": 41, "text": "मिल्वेटा"}]}
+{"id": "en/SOS_REQUEST/test/02/02", "intent": "SOS_REQUEST", "intent_score": 0.9999997615814209, "entities": [{"label": "LOCATION", "start": 24, "end": 36, "text": "Shanti Nagar"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/00/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999874830245972, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}]}
+{"id": "hi/MEDICATION_TAKEN/test/02/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 22, "end": 31, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/00/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 29, "end": 39, "text": "10 minutes"}]}
+{"id": "en/CLARIFY/test/01/00", "intent": "CLARIFY", "intent_score": 0.5614885687828064, "entities": []}
+{"id": "mr-en/MEDICATION_TAKEN/test/01/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 13, "end": 21, "text": "मिल्वेटा"}]}
+{"id": "en/OUT_OF_SCOPE/test/00/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "mr/MEDICATION_LOOKUP/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.8609751462936401, "entities": [{"label": "DATE", "start": 0, "end": 6, "text": "सोमवार"}]}
+{"id": "mr/OUT_OF_SCOPE/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9677658677101135, "entities": []}
+{"id": "hi/SOS_REQUEST/test/00/01", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 33, "end": 37, "text": "मीना"}]}
+{"id": "hi/OUT_OF_SCOPE/test/01/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "mr-en/CLARIFY/test/01/00", "intent": "CLARIFY", "intent_score": 0.9072862267494202, "entities": []}
+{"id": "mr-en/CLARIFY/test/00/02", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 20, "end": 27, "text": "बेलवोरा"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/02/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9947049021720886, "entities": [{"label": "DATE", "start": 0, "end": 5, "text": "उद्या"}]}
+{"id": "hi-en/CLARIFY/test/02/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 23, "end": 30, "text": "सुबह आठ"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/02/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 16, "end": 26, "text": "पाच मिनिटे"}]}
+{"id": "en/OUT_OF_SCOPE/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 0.9998111128807068, "entities": [{"label": "CAREGIVER", "start": 38, "end": 46, "text": "Asha Rao"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/00/01", "intent": "WELLNESS_REPORT", "intent_score": 0.9999982118606567, "entities": [{"label": "WELLNESS", "start": 37, "end": 44, "text": "प्रसन्न"}]}
+{"id": "mr/OUT_OF_SCOPE/test/02/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999991655349731, "entities": []}
+{"id": "mr/CLARIFY/test/01/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": []}
+{"id": "mr/LOCATION_SHARE/test/00/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 4, "text": "मीना"}]}
+{"id": "hi-en/LOCATION_SHARE/test/01/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 8, "end": 16, "text": "बस अड्डा"}]}
+{"id": "en/MEDICATION_SKIP/test/01/01", "intent": "MEDICATION_SKIP", "intent_score": 0.9999998807907104, "entities": [{"label": "MEDICINE", "start": 14, "end": 21, "text": "Belvora"}]}
+{"id": "mr-en/LOCATION_SHARE/test/00/02", "intent": "LOCATION_SHARE", "intent_score": 0.994761049747467, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "Anita"}]}
+{"id": "hi-en/CLARIFY/test/01/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "Anita"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/02/02", "intent": "MEDICATION_SKIP", "intent_score": 0.6060522794723511, "entities": [{"label": "MEDICINE", "start": 3, "end": 12, "text": "डोरिनेक्स"}]}
+{"id": "hi/MEDICATION_SKIP/test/00/00", "intent": "MEDICATION_SKIP", "intent_score": 0.9996601343154907, "entities": [{"label": "MEDICINE", "start": 18, "end": 25, "text": "बेलवोरा"}, {"label": "WELLNESS", "start": 54, "end": 59, "text": "छोड़ी"}]}
+{"id": "mr/SOS_REQUEST/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 0.984574019908905, "entities": [{"label": "LOCATION", "start": 12, "end": 21, "text": "शांती नगर"}]}
+{"id": "hi-en/LOCATION_SHARE/test/01/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 8, "end": 18, "text": "बाज़ार चौक"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/02/02", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 5, "end": 12, "text": "Milveta"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/00/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 18, "text": "quarter of an hour"}, {"label": "MEDICINE", "start": 34, "end": 43, "text": "डोरिनेक्स"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/02/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 16, "end": 28, "text": "पंधरा मिनिटे"}]}
+{"id": "en/WELLNESS_REPORT/test/00/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 24, "end": 35, "text": "a bit tired"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/00/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 8, "text": "आधा घंटा"}, {"label": "MEDICINE", "start": 28, "end": 36, "text": "मिल्वेटा"}]}
+{"id": "hi/LOCATION_SHARE/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 12, "end": 17, "text": "अनिता"}]}
+{"id": "mr/OUT_OF_SCOPE/test/00/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9998732805252075, "entities": []}
+{"id": "hi/MEDICATION_TAKEN/test/01/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999997615814209, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}, {"label": "MEDICINE", "start": 19, "end": 27, "text": "मिल्वेटा"}]}
+{"id": "en/WELLNESS_REPORT/test/00/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 20, "end": 23, "text": "put"}, {"label": "WELLNESS", "start": 24, "end": 45, "text": "better than yesterday"}]}
+{"id": "hi/LOCATION_SHARE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 12, "end": 16, "text": "मीना"}]}
+{"id": "hi/MEDICATION_LOOKUP/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9618542790412903, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "शाम छह"}]}
+{"id": "mr/CLARIFY/test/00/00", "intent": "CLARIFY", "intent_score": 0.6358822584152222, "entities": [{"label": "MEDICINE", "start": 7, "end": 14, "text": "बेलवोरा"}]}
+{"id": "hi-en/LOCATION_SHARE/test/00/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 4, "text": "मीना"}]}
+{"id": "en/APPOINTMENT_LOOKUP/test/01/02", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9998561143875122, "entities": [{"label": "DATE", "start": 36, "end": 45, "text": "yesterday"}]}
+{"id": "mr/WELLNESS_REPORT/test/02/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 12, "end": 15, "text": "बरं"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/02/02", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999892711639404, "entities": [{"label": "TIME", "start": 0, "end": 3, "text": "पाच"}]}
+{"id": "hi-en/CLARIFY/test/02/02", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 23, "end": 38, "text": "half past seven"}]}
+{"id": "hi-en/SOS_REQUEST/test/00/02", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 30, "end": 36, "text": "Vikram"}]}
+{"id": "en/MEDICATION_TAKEN/test/02/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Belvora"}, {"label": "DATE", "start": 25, "end": 30, "text": "today"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 33, "end": 45, "text": "कमज़ोर लिखना"}]}
+{"id": "hi/APPOINTMENT_LOOKUP/test/01/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": []}
+{"id": "mr-en/MEDICATION_LOOKUP/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 18, "text": "six in the evening"}]}
+{"id": "en/WELLNESS_REPORT/test/00/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 24, "end": 34, "text": "quite weak"}]}
+{"id": "en/MEDICATION_SKIP/test/00/01", "intent": "MEDICATION_SKIP", "intent_score": 0.9872069954872131, "entities": [{"label": "MEDICINE", "start": 35, "end": 42, "text": "Belvora"}]}
+{"id": "en/OUT_OF_SCOPE/test/01/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999970197677612, "entities": []}
+{"id": "mr-en/OUT_OF_SCOPE/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9976123571395874, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "en/APPOINTMENT_LOOKUP/test/01/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999914169311523, "entities": [{"label": "DATE", "start": 36, "end": 44, "text": "tomorrow"}]}
+{"id": "mr-en/APPOINTMENT_LOOKUP/test/01/02", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9766892194747925, "entities": [{"label": "TIME", "start": 13, "end": 23, "text": "दुपारी दोन"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/02/02", "intent": "MEDICATION_SNOOZE", "intent_score": 0.5138668417930603, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/00/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Belvora"}]}
+{"id": "mr-en/SOS_REQUEST/test/00/01", "intent": "SOS_REQUEST", "intent_score": 0.9999946355819702, "entities": [{"label": "LOCATION", "start": 0, "end": 9, "text": "बस स्थानक"}]}
+{"id": "hi/WELLNESS_REPORT/test/00/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 41, "end": 52, "text": "थोड़ा सुस्त"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/01/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 16, "end": 25, "text": "जरा उशीरा"}, {"label": "DURATION", "start": 27, "end": 37, "text": "वीस मिनिटे"}]}
+{"id": "en/WELLNESS_REPORT/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 43, "end": 49, "text": "unwell"}]}
+{"id": "en/LOCATION_SHARE/test/00/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 5, "end": 11, "text": "Vikram"}]}
+{"id": "mr/WELLNESS_REPORT/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 7, "text": "अस्वस्थ"}]}
+{"id": "mr/SOS_REQUEST/test/01/01", "intent": "SOS_REQUEST", "intent_score": 0.9999998807907104, "entities": [{"label": "CAREGIVER", "start": 16, "end": 22, "text": "विक्रम"}]}
+{"id": "hi/WELLNESS_REPORT/test/00/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 41, "end": 44, "text": "ठीक"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/00/02", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999991655349731, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/SOS_REQUEST/test/00/01", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 30, "end": 36, "text": "Joseph"}]}
+{"id": "hi/MEDICATION_LOOKUP/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9529616832733154, "entities": [{"label": "MEDICINE", "start": 17, "end": 25, "text": "मिल्वेटा"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 12, "end": 20, "text": "मिल्वेटा"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/00/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 21, "end": 24, "text": "ठीक"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/00/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 37, "end": 53, "text": "पूर्वीपेक्षा बरं"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 0.9958378076553345, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}, {"label": "WELLNESS", "start": 42, "end": 45, "text": "ठीक"}]}
+{"id": "hi/MEDICATION_SKIP/test/02/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}, {"label": "DATE", "start": 13, "end": 15, "text": "आज"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/01/01", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9998810291290283, "entities": [{"label": "DURATION", "start": 30, "end": 39, "text": "पाँच मिनट"}, {"label": "MEDICINE", "start": 56, "end": 63, "text": "बेलवोरा"}]}
+{"id": "hi/LOCATION_SHARE/test/00/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 4, "text": "मीना"}]}
+{"id": "hi-en/LOCATION_SHARE/test/00/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "Anita"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/02/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 26, "end": 33, "text": "अस्वस्थ"}]}
+{"id": "mr/MEDICATION_SKIP/test/01/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 14, "text": "संध्याकाळी सहा"}]}
+{"id": "mr/LOCATION_SHARE/test/00/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "जोसेफ"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/00/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999985694885254, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "mr-en/APPOINTMENT_LOOKUP/test/00/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999970197677612, "entities": []}
+{"id": "mr-en/APPOINTMENT_LOOKUP/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 0.9999994039535522, "entities": [{"label": "TIME", "start": 13, "end": 31, "text": "six in the evening"}]}
+{"id": "en/APPOINTMENT_LOOKUP/test/02/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999994039535522, "entities": []}
+{"id": "hi/MEDICATION_SNOOZE/test/02/02", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999966621398926, "entities": [{"label": "TIME", "start": 0, "end": 8, "text": "दोपहर दो"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/00/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 12, "end": 19, "text": "बेलवोरा"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/00/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 29, "end": 37, "text": "one hour"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.5575268268585205, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Milveta"}]}
+{"id": "mr-en/SOS_REQUEST/test/01/00", "intent": "SOS_REQUEST", "intent_score": 0.9999940395355225, "entities": [{"label": "WELLNESS", "start": 28, "end": 37, "text": "खूप तातडी"}]}
+{"id": "mr-en/MEDICATION_LOOKUP/test/02/01", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Milveta"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/01/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9998624324798584, "entities": [{"label": "MEDICINE", "start": 24, "end": 31, "text": "Dorinex"}]}
+{"id": "hi/APPOINTMENT_LOOKUP/test/02/02", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 4, "text": "पाँच"}]}
+{"id": "en/MEDICATION_SNOOZE/test/02/01", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999996423721313, "entities": [{"label": "DURATION", "start": 31, "end": 39, "text": "one hour"}]}
+{"id": "en/MEDICATION_TAKEN/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 0.7654727697372437, "entities": [{"label": "TIME", "start": 28, "end": 50, "text": "the six in the evening"}, {"label": "MEDICINE", "start": 51, "end": 63, "text": "Dorinex dose"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 0.9998732805252075, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}, {"label": "WELLNESS", "start": 40, "end": 43, "text": "ठीक"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/01/02", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9997971653938293, "entities": [{"label": "DURATION", "start": 30, "end": 38, "text": "आधा घंटा"}, {"label": "MEDICINE", "start": 55, "end": 63, "text": "मिल्वेटा"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/02/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999840259552002, "entities": [{"label": "TIME", "start": 0, "end": 4, "text": "noon"}]}
+{"id": "mr/APPOINTMENT_LOOKUP/test/02/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": []}
+{"id": "hi-en/SOS_REQUEST/test/02/00", "intent": "SOS_REQUEST", "intent_score": 0.999998927116394, "entities": [{"label": "CAREGIVER", "start": 45, "end": 51, "text": "विक्रम"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/02/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 15, "end": 22, "text": "Belvora"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 7, "text": "प्रसन्न"}]}
+{"id": "hi/MEDICATION_SKIP/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 0.9992806315422058, "entities": [{"label": "MEDICINE", "start": 18, "end": 26, "text": "मिल्वेटा"}, {"label": "WELLNESS", "start": 55, "end": 60, "text": "छोड़ी"}]}
+{"id": "en/OUT_OF_SCOPE/test/03/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999986886978149, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Dorinex"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/02/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999481439590454, "entities": [{"label": "TIME", "start": 0, "end": 8, "text": "सकाळी आठ"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/00/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 18, "text": "quarter of an hour"}, {"label": "MEDICINE", "start": 34, "end": 41, "text": "Belvora"}]}
+{"id": "mr/MEDICATION_TAKEN/test/00/02", "intent": "CLARIFY", "intent_score": 0.5330990552902222, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/00/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 6, "text": "हालचाल"}, {"label": "WELLNESS", "start": 21, "end": 26, "text": "बेचैन"}]}
+{"id": "hi/MEDICATION_SKIP/test/01/00", "intent": "MEDICATION_SKIP", "intent_score": 0.9997072815895081, "entities": [{"label": "MEDICINE", "start": 0, "end": 15, "text": "बेलवोरा की गोली"}]}
+{"id": "en/MEDICATION_SKIP/test/01/02", "intent": "MEDICATION_SKIP", "intent_score": 0.9999998807907104, "entities": [{"label": "MEDICINE", "start": 14, "end": 21, "text": "Milveta"}]}
+{"id": "hi/LOCATION_SHARE/test/01/01", "intent": "LOCATION_SHARE", "intent_score": 0.9999992847442627, "entities": [{"label": "CAREGIVER", "start": 22, "end": 26, "text": "मीना"}]}
+{"id": "hi-en/CLARIFY/test/00/00", "intent": "CLARIFY", "intent_score": 0.9999758005142212, "entities": []}
+{"id": "mr/MEDICATION_TAKEN/test/01/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 9, "text": "रात्री नऊ"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/00/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 29, "end": 43, "text": "twenty minutes"}]}
+{"id": "hi/WELLNESS_REPORT/test/02/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 29, "end": 40, "text": "थोड़ा सुस्त"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/02/01", "intent": "MEDICATION_SNOOZE", "intent_score": 0.8967098593711853, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Dorinex"}]}
+{"id": "en/MEDICATION_SKIP/test/00/00", "intent": "MEDICATION_SKIP", "intent_score": 0.9903250932693481, "entities": [{"label": "MEDICINE", "start": 35, "end": 42, "text": "Milveta"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 0.9467692971229553, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Dorinex"}, {"label": "WELLNESS", "start": 40, "end": 43, "text": "ठीक"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.999980092048645, "entities": []}
+{"id": "hi/SOS_REQUEST/test/00/02", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 33, "end": 39, "text": "विक्रम"}]}
+{"id": "mr/MEDICATION_SKIP/test/00/00", "intent": "MEDICATION_SKIP", "intent_score": 0.999934196472168, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/01/01", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 7, "text": "आशा राव"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/02/00", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 28, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/01/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 33, "end": 40, "text": "बेलवोरा"}]}
+{"id": "en/OUT_OF_SCOPE/test/03/02", "intent": "OUT_OF_SCOPE", "intent_score": 0.9997842907905579, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Belvora"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/01/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 33, "end": 40, "text": "Dorinex"}]}
+{"id": "en/MEDICATION_LOOKUP/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.999942421913147, "entities": [{"label": "MEDICINE", "start": 38, "end": 45, "text": "Belvora"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/01/00", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999043941497803, "entities": [{"label": "DURATION", "start": 30, "end": 41, "text": "पंद्रह मिनट"}, {"label": "MEDICINE", "start": 58, "end": 66, "text": "मिल्वेटा"}]}
+{"id": "hi/CLARIFY/test/01/01", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 6, "end": 14, "text": "मिल्वेटा"}]}
+{"id": "mr/MEDICATION_TAKEN/test/02/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 26, "text": "बेलवोरा"}]}
+{"id": "mr/WELLNESS_REPORT/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 11, "text": "थकल्यासारखं"}]}
+{"id": "en/MEDICATION_TAKEN/test/00/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.854749858379364, "entities": [{"label": "TIME", "start": 28, "end": 31, "text": "the"}, {"label": "TIME", "start": 32, "end": 36, "text": "noon"}, {"label": "MEDICINE", "start": 37, "end": 44, "text": "Dorinex"}]}
+{"id": "hi/APPOINTMENT_LOOKUP/test/02/01", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 9, "text": "साढ़े सात"}]}
+{"id": "hi/SOS_REQUEST/test/02/02", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 29, "end": 36, "text": "आशा राव"}]}
+{"id": "hi/OUT_OF_SCOPE/test/00/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9983372688293457, "entities": []}
+{"id": "hi-en/MEDICATION_SNOOZE/test/02/00", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9892144799232483, "entities": [{"label": "MEDICINE", "start": 3, "end": 10, "text": "Dorinex"}]}
+{"id": "hi/OUT_OF_SCOPE/test/02/01", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 9, "end": 18, "text": "डोरिनेक्स"}]}
+{"id": "hi/CLARIFY/test/02/01", "intent": "CLARIFY", "intent_score": 0.9999856948852539, "entities": [{"label": "TIME", "start": 0, "end": 7, "text": "सुबह आठ"}]}
+{"id": "en/MEDICATION_LOOKUP/test/01/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999948740005493, "entities": [{"label": "DATE", "start": 39, "end": 47, "text": "tomorrow"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/00/00", "intent": "WELLNESS_REPORT", "intent_score": 0.9999974966049194, "entities": [{"label": "WELLNESS", "start": 37, "end": 42, "text": "अशक्त"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/00/02", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999995231628418, "entities": [{"label": "WELLNESS", "start": 11, "end": 20, "text": "जरा उशिरा"}, {"label": "DURATION", "start": 22, "end": 32, "text": "पाच मिनिटे"}]}
+{"id": "en/MEDICATION_LOOKUP/test/00/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999454021453857, "entities": [{"label": "MEDICINE", "start": 38, "end": 45, "text": "Milveta"}]}
+{"id": "mr/WELLNESS_REPORT/test/02/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 12, "end": 23, "text": "थकल्यासारखं"}]}
+{"id": "mr-en/MEDICATION_LOOKUP/test/01/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9995903372764587, "entities": [{"label": "TIME", "start": 0, "end": 3, "text": "पाच"}]}
+{"id": "mr/LOCATION_SHARE/test/00/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "अनिता"}]}
+{"id": "hi-en/APPOINTMENT_LOOKUP/test/01/02", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 15, "text": "half past seven"}]}
+{"id": "mr/CLARIFY/test/00/01", "intent": "CLARIFY", "intent_score": 0.45858141779899597, "entities": [{"label": "MEDICINE", "start": 7, "end": 16, "text": "डोरिनेक्स"}]}
+{"id": "en/MEDICATION_SNOOZE/test/02/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 31, "end": 43, "text": "half an hour"}]}
+{"id": "mr/APPOINTMENT_LOOKUP/test/00/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.8244883418083191, "entities": []}
+{"id": "mr-en/MEDICATION_TAKEN/test/01/02", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999996423721313, "entities": [{"label": "MEDICINE", "start": 13, "end": 20, "text": "बेलवोरा"}]}
+{"id": "en/CLARIFY/test/02/00", "intent": "CLARIFY", "intent_score": 0.9670354723930359, "entities": [{"label": "MEDICINE", "start": 30, "end": 37, "text": "Milveta"}]}
+{"id": "mr/WELLNESS_REPORT/test/00/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 38, "end": 43, "text": "अशक्त"}]}
+{"id": "en/WELLNESS_REPORT/test/02/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 32, "end": 53, "text": "better than yesterday"}]}
+{"id": "hi/MEDICATION_SKIP/test/00/01", "intent": "MEDICATION_SKIP", "intent_score": 0.9999305009841919, "entities": [{"label": "MEDICINE", "start": 18, "end": 27, "text": "डोरिनेक्स"}, {"label": "WELLNESS", "start": 56, "end": 61, "text": "छोड़ी"}]}
+{"id": "hi/WELLNESS_REPORT/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 37, "end": 50, "text": "पहले से बेहतर"}]}
+{"id": "hi-en/LOCATION_SHARE/test/01/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "LOCATION", "start": 8, "end": 19, "text": "मुख्य द्वार"}]}
+{"id": "hi/MEDICATION_TAKEN/test/02/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 22, "end": 29, "text": "बेलवोरा"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/02/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 15, "end": 23, "text": "मिल्वेटा"}]}
+{"id": "en/MEDICATION_SNOOZE/test/01/00", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9774854183197021, "entities": [{"label": "MEDICINE", "start": 23, "end": 30, "text": "Belvora"}, {"label": "DURATION", "start": 37, "end": 47, "text": "10 minutes"}]}
+{"id": "mr-en/OUT_OF_SCOPE/test/01/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "hi/LOCATION_SHARE/test/01/02", "intent": "LOCATION_SHARE", "intent_score": 0.9999980926513672, "entities": [{"label": "CAREGIVER", "start": 22, "end": 27, "text": "अनिता"}]}
+{"id": "mr-en/SOS_REQUEST/test/02/02", "intent": "SOS_REQUEST", "intent_score": 0.9997162222862244, "entities": [{"label": "CAREGIVER", "start": 27, "end": 33, "text": "प्रकाश"}]}
+{"id": "hi-en/SOS_REQUEST/test/00/00", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 30, "end": 37, "text": "Prakash"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/02/01", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 5, "end": 12, "text": "बेलवोरा"}]}
+{"id": "en/MEDICATION_TAKEN/test/01/00", "intent": "MEDICATION_TAKEN", "intent_score": 0.9864577651023865, "entities": [{"label": "MEDICINE", "start": 9, "end": 16, "text": "Milveta"}]}
+{"id": "hi/MEDICATION_SNOOZE/test/00/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 7, "text": "दस मिनट"}, {"label": "MEDICINE", "start": 27, "end": 35, "text": "मिल्वेटा"}]}
+{"id": "en/MEDICATION_TAKEN/test/02/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 4, "end": 11, "text": "Milveta"}, {"label": "DATE", "start": 25, "end": 36, "text": "next Monday"}]}
+{"id": "mr/SOS_REQUEST/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 0.7491448521614075, "entities": [{"label": "LOCATION", "start": 12, "end": 29, "text": "मुख्य प्रवेशद्वार"}]}
+{"id": "en/MEDICATION_LOOKUP/test/02/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9918877482414246, "entities": [{"label": "TIME", "start": 34, "end": 38, "text": "noon"}]}
+{"id": "mr-en/SOS_REQUEST/test/02/00", "intent": "SOS_REQUEST", "intent_score": 0.999790608882904, "entities": [{"label": "CAREGIVER", "start": 27, "end": 32, "text": "जोसेफ"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/02/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 5, "end": 10, "text": "बेचैन"}]}
+{"id": "hi-en/APPOINTMENT_LOOKUP/test/02/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": []}
+{"id": "hi-en/MEDICATION_SNOOZE/test/01/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 11, "text": "पंद्रह मिनट"}]}
+{"id": "en/CLARIFY/test/02/01", "intent": "CLARIFY", "intent_score": 0.9158726930618286, "entities": [{"label": "MEDICINE", "start": 30, "end": 37, "text": "Belvora"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 33, "end": 38, "text": "बेचैन"}]}
+{"id": "mr/CLARIFY/test/00/02", "intent": "CLARIFY", "intent_score": 0.9217405915260315, "entities": [{"label": "MEDICINE", "start": 7, "end": 15, "text": "मिल्वेटा"}]}
+{"id": "en/MEDICATION_TAKEN/test/01/02", "intent": "MEDICATION_TAKEN", "intent_score": 0.9601566195487976, "entities": [{"label": "MEDICINE", "start": 9, "end": 16, "text": "Dorinex"}]}
+{"id": "hi-en/APPOINTMENT_LOOKUP/test/01/01", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 11, "text": "nine thirty"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/01/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999361038208008, "entities": [{"label": "MEDICINE", "start": 24, "end": 33, "text": "डोरिनेक्स"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/01/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 16, "end": 25, "text": "जरा उशीरा"}, {"label": "DURATION", "start": 27, "end": 37, "text": "दहा मिनिटे"}]}
+{"id": "en/LOCATION_SHARE/test/00/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 5, "end": 12, "text": "Prakash"}]}
+{"id": "en/APPOINTMENT_LOOKUP/test/01/01", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9987592697143555, "entities": [{"label": "DATE", "start": 36, "end": 47, "text": "12 December"}]}
+{"id": "hi-en/OUT_OF_SCOPE/test/00/00", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "hi/MEDICATION_TAKEN/test/01/02", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999984502792358, "entities": [{"label": "TIME", "start": 0, "end": 9, "text": "साढ़े सात"}, {"label": "MEDICINE", "start": 22, "end": 29, "text": "बेलवोरा"}]}
+{"id": "en/LOCATION_SHARE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 0.9999381303787231, "entities": [{"label": "CAREGIVER", "start": 33, "end": 39, "text": "Vikram"}]}
+{"id": "hi/LOCATION_SHARE/test/00/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 5, "text": "जोसेफ"}]}
+{"id": "en/WELLNESS_REPORT/test/02/01", "intent": "WELLNESS_REPORT", "intent_score": 0.6217055320739746, "entities": [{"label": "WELLNESS", "start": 32, "end": 36, "text": "fine"}]}
+{"id": "en/WELLNESS_REPORT/test/02/02", "intent": "WELLNESS_REPORT", "intent_score": 0.9999998807907104, "entities": [{"label": "WELLNESS", "start": 32, "end": 43, "text": "a bit tired"}]}
+{"id": "en/LOCATION_SHARE/test/01/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 7, "end": 14, "text": "Prakash"}]}
+{"id": "mr/MEDICATION_TAKEN/test/01/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "TIME", "start": 0, "end": 14, "text": "संध्याकाळी सहा"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999972581863403, "entities": [{"label": "MEDICINE", "start": 0, "end": 9, "text": "डोरिनेक्स"}]}
+{"id": "mr-en/MEDICATION_SNOOZE/test/00/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 10, "text": "10 minutes"}, {"label": "MEDICINE", "start": 26, "end": 33, "text": "Belvora"}]}
+{"id": "en/LOCATION_SHARE/test/01/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 7, "end": 12, "text": "Meena"}]}
+{"id": "mr/MEDICATION_TAKEN/test/00/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.6964026689529419, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}]}
+{"id": "hi/WELLNESS_REPORT/test/02/00", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 29, "end": 34, "text": "बेचैन"}]}
+{"id": "hi-en/LOCATION_SHARE/test/00/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 6, "text": "विक्रम"}]}
+{"id": "mr/CLARIFY/test/02/00", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999998807907104, "entities": []}
+{"id": "hi/MEDICATION_LOOKUP/test/02/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9752028584480286, "entities": [{"label": "TIME", "start": 0, "end": 6, "text": "रात नौ"}]}
+{"id": "hi/CLARIFY/test/01/02", "intent": "CLARIFY", "intent_score": 0.9999998807907104, "entities": [{"label": "MEDICINE", "start": 6, "end": 15, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/00/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 21, "end": 28, "text": "थका हुआ"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/02/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 26, "text": "Dorinex"}]}
+{"id": "mr/APPOINTMENT_LOOKUP/test/01/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 2, "text": "आज"}]}
+{"id": "hi-en/MEDICATION_TAKEN/test/00/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999892711639404, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Dorinex"}]}
+{"id": "hi/MEDICATION_SKIP/test/01/02", "intent": "MEDICATION_SKIP", "intent_score": 0.999581515789032, "entities": [{"label": "MEDICINE", "start": 0, "end": 16, "text": "मिल्वेटा की गोली"}]}
+{"id": "hi-en/MEDICATION_SKIP/test/00/02", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Milveta"}]}
+{"id": "mr/MEDICATION_LOOKUP/test/02/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9929206967353821, "entities": [{"label": "DATE", "start": 0, "end": 4, "text": "परवा"}]}
+{"id": "mr-en/MEDICATION_LOOKUP/test/02/02", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "Belvora"}]}
+{"id": "hi/LOCATION_SHARE/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 12, "end": 18, "text": "विक्रम"}]}
+{"id": "mr/WELLNESS_REPORT/test/01/01", "intent": "WELLNESS_REPORT", "intent_score": 0.9999996423721313, "entities": [{"label": "WELLNESS", "start": 0, "end": 3, "text": "बरं"}]}
+{"id": "mr-en/APPOINTMENT_LOOKUP/test/01/00", "intent": "WELLNESS_REPORT", "intent_score": 0.5063505172729492, "entities": [{"label": "TIME", "start": 13, "end": 17, "text": "noon"}]}
+{"id": "en/APPOINTMENT_LOOKUP/test/00/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.999889612197876, "entities": [{"label": "LOCATION", "start": 29, "end": 39, "text": "the clinic"}]}
+{"id": "hi/MEDICATION_LOOKUP/test/00/00", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9925689101219177, "entities": []}
+{"id": "hi-en/CLARIFY/test/01/02", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 0, "end": 7, "text": "आशा राव"}]}
+{"id": "mr/WELLNESS_REPORT/test/02/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 12, "end": 19, "text": "प्रसन्न"}]}
+{"id": "en/OUT_OF_SCOPE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 0.9999669790267944, "entities": [{"label": "CAREGIVER", "start": 38, "end": 43, "text": "Meena"}]}
+{"id": "en/CLARIFY/test/00/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "Belvora"}]}
+{"id": "mr-en/WELLNESS_REPORT/test/01/02", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 0, "end": 16, "text": "पूर्वीपेक्षा बरं"}]}
+{"id": "hi/MEDICATION_TAKEN/test/00/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}]}
+{"id": "hi-en/WELLNESS_REPORT/test/02/01", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 5, "end": 18, "text": "पहले से बेहतर"}]}
+{"id": "en/MEDICATION_TAKEN/test/01/01", "intent": "MEDICATION_TAKEN", "intent_score": 0.98989337682724, "entities": [{"label": "MEDICINE", "start": 9, "end": 16, "text": "Belvora"}]}
+{"id": "hi/SOS_REQUEST/test/01/00", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "en/CLARIFY/test/00/01", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 17, "end": 24, "text": "Milveta"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/00/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 11, "end": 20, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_SNOOZE/test/01/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 0, "end": 9, "text": "पाँच मिनट"}]}
+{"id": "mr/SOS_REQUEST/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 0.5613985657691956, "entities": [{"label": "LOCATION", "start": 12, "end": 25, "text": "सवेरा दवाखाना"}]}
+{"id": "mr-en/MEDICATION_TAKEN/test/01/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 13, "end": 22, "text": "डोरिनेक्स"}]}
+{"id": "mr-en/CLARIFY/test/00/01", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 20, "end": 27, "text": "Belvora"}]}
+{"id": "hi-en/LOCATION_SHARE/test/02/02", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 34, "end": 39, "text": "Anita"}]}
+{"id": "mr-en/SOS_REQUEST/test/00/00", "intent": "SOS_REQUEST", "intent_score": 0.9999871253967285, "entities": [{"label": "LOCATION", "start": 0, "end": 9, "text": "शांती नगर"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/01/02", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 8, "text": "मिल्वेटा"}, {"label": "DURATION", "start": 33, "end": 45, "text": "पंधरा मिनिटे"}]}
+{"id": "hi/MEDICATION_SKIP/test/01/01", "intent": "MEDICATION_SKIP", "intent_score": 0.9998981952667236, "entities": [{"label": "MEDICINE", "start": 0, "end": 17, "text": "डोरिनेक्स की गोली"}]}
+{"id": "mr/LOCATION_SHARE/test/01/02", "intent": "LOCATION_SHARE", "intent_score": 0.9646784067153931, "entities": [{"label": "CAREGIVER", "start": 18, "end": 22, "text": "मीना"}]}
+{"id": "mr/MEDICATION_TAKEN/test/02/01", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 19, "end": 28, "text": "डोरिनेक्स"}]}
+{"id": "hi/MEDICATION_TAKEN/test/02/02", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 22, "end": 30, "text": "मिल्वेटा"}]}
+{"id": "en/MEDICATION_SNOOZE/test/02/00", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 31, "end": 49, "text": "quarter of an hour"}]}
+{"id": "en/SOS_REQUEST/test/00/00", "intent": "SOS_REQUEST", "intent_score": 0.9999994039535522, "entities": [{"label": "DATE", "start": 24, "end": 28, "text": "this"}]}
+{"id": "mr-en/MEDICATION_SKIP/test/00/01", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 12, "end": 19, "text": "Belvora"}]}
+{"id": "hi/MEDICATION_LOOKUP/test/01/01", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999929666519165, "entities": [{"label": "MEDICINE", "start": 17, "end": 26, "text": "डोरिनेक्स"}]}
+{"id": "hi-en/MEDICATION_LOOKUP/test/00/02", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9994263648986816, "entities": [{"label": "DATE", "start": 0, "end": 11, "text": "next Monday"}]}
+{"id": "hi/CLARIFY/test/01/00", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 6, "end": 13, "text": "बेलवोरा"}]}
+{"id": "hi-en/CLARIFY/test/02/01", "intent": "CLARIFY", "intent_score": 1.0, "entities": []}
+{"id": "mr-en/MEDICATION_LOOKUP/test/02/00", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "बेलवोरा"}]}
+{"id": "mr/MEDICATION_SNOOZE/test/02/01", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 16, "end": 22, "text": "एक तास"}]}
+{"id": "hi-en/LOCATION_SHARE/test/02/00", "intent": "LOCATION_SHARE", "intent_score": 1.0, "entities": [{"label": "CAREGIVER", "start": 34, "end": 38, "text": "मीना"}]}
+{"id": "en/LOCATION_SHARE/test/02/01", "intent": "LOCATION_SHARE", "intent_score": 0.9999958276748657, "entities": [{"label": "CAREGIVER", "start": 33, "end": 39, "text": "Joseph"}]}
+{"id": "hi-en/APPOINTMENT_LOOKUP/test/00/00", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.99989914894104, "entities": []}
+{"id": "mr-en/MEDICATION_TAKEN/test/00/00", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 11, "end": 18, "text": "Belvora"}]}

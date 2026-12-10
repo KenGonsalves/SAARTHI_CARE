@@ -1,0 +1,31 @@
+{
+  "train": [
+    {
+      "split": "train_additions",
+      "id": "supp-d6347a3f34797f85",
+      "text": "The skipped entry belongs to Kelvani. Keep Norevia on the list.",
+      "family": "v4/supplement/family_02",
+      "kind": "near_duplicate",
+      "other_id": "v3/validation/01/exception_target/en/000",
+      "other_family": "v3/validation/01/exception_target",
+      "ratio": 0.6086956521739131,
+      "longest_shared_token_run": 6,
+      "channel": "template_signature"
+    },
+    {
+      "split": "train_additions",
+      "id": "supp-07b621501c3963c2",
+      "text": "नोरेविया की घंटी समय पर बजने दो। केलवानी की याद दस मिनट बाद दिलाना।",
+      "family": "v4/supplement/family_04",
+      "kind": "near_duplicate",
+      "other_id": "release-036",
+      "other_family": "release-036",
+      "ratio": 0.6666666666666666,
+      "longest_shared_token_run": 6,
+      "channel": "template_signature"
+    }
+  ],
+  "validation": [],
+  "fresh_before_freeze": [],
+  "legacy_train_validation_witnesses": []
+}

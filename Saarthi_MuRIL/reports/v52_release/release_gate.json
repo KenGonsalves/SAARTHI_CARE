@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "failures": [
+    "regression_100: unexpected medicine without reference 5/74",
+    "regression_100: exact entity F1 0.8284 must exceed .90",
+    "v5_fresh_200: intent macro F1 0.8195 below .85",
+    "v51_previous_285: exact entity F1 0.8914 must exceed .90",
+    "v52_previous_400: unexpected medicine without reference 8/240",
+    "v52_final_untouched_200: immediate hard-negative SOS false positives 4/20",
+    "v52_final_untouched_200: exact entity F1 0.8830 must exceed .90"
+  ],
+  "production_ready_claim": false,
+  "policy": "Unchanged strict v5.2 gates: zero hybrid/normal-flow SOS misses, zero wrong/unexpected medicine and immediate hard-negative FPs; intent >=.85, entity >.90 on every set",
+  "scope": "Synthetic text only; all proposals require applicable confirmation and execute nothing"
+}

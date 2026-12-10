@@ -1,0 +1,51 @@
+{
+  "version": 5,
+  "fit_split": "validation",
+  "fit_rows": 2308,
+  "temperatures": {
+    "intent": 2.50777316094681,
+    "token": 1.8110068138876592,
+    "verification": 1.0515872238117747
+  },
+  "diagnostics": {
+    "intent": {
+      "labeled_positions": 2308,
+      "nll_before": 0.4484099784329499,
+      "nll_after": 0.28851514305004305
+    },
+    "token": {
+      "labeled_positions": 47709,
+      "nll_before": 0.24118751962900292,
+      "nll_after": 0.17000679039604755
+    },
+    "verification": {
+      "labeled_positions": 16416,
+      "nll_before": 0.6364901934304841,
+      "nll_after": 0.6349138985837198
+    }
+  },
+  "checkpoint_sha256": "8d8df0fd096ad79d1203a73b7d0770cf917bf6476a783b2d186f289a4aad2466",
+  "validation_sha256": "dbadcb3c2a95179f265fc0ab44a140b29454a865e01adfc4e3c7426d43023423",
+  "selection_frozen_sha256": "d6329b5ceb9cf5cb65e8d0a92c4f1d7be4281c81340749f104d3d29930845215",
+  "config_sha256": "17d3cca6ffb1285171437bfca5c2aaa2d809a85ca6239b69ab8e98612011194a",
+  "dataset_manifest_sha256": "c16e1688f081f813d47b27fbc4d295ab2b9c3b075429a67b88be96f6f350d42a",
+  "method": "independent positive scalar temperatures minimizing unweighted validation NLL",
+  "temperature_bounds": [
+    0.05,
+    100.0
+  ],
+  "test_or_regression_fit": false,
+  "limitations": "Token probabilities are local calibrated emissions, not CRF marginals or guarantees of semantic correctness."
+}
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module v5_decoding was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module predict_v5 was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module safety_router was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module medication_normalizer was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module evaluate_v5 was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")
+/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/coverage/inorout.py:577: CoverageWarning: Module release_gate_v5 was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported
+  self.warn(f"Module {pkg} was never imported.", slug="module-not-imported")

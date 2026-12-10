@@ -1,0 +1,124 @@
+{
+  "version": "5.2",
+  "splits": {
+    "train": {
+      "rows": 12366,
+      "sha256": "ecd4a2d15348ada450cd053fdad6eb45625eaa284dcfff10bc3e40dcf9e80b89",
+      "by_language": {
+        "en": 2526,
+        "mr": 2345,
+        "hi-en": 2613,
+        "hi": 2421,
+        "mr-en": 2461
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 1989,
+        "OUT_OF_SCOPE": 1198,
+        "CLARIFY": 1150,
+        "WELLNESS_REPORT": 1049,
+        "SOS_REQUEST": 886,
+        "MEDICATION_SKIP": 1623,
+        "LOCATION_SHARE": 611,
+        "MEDICATION_LOOKUP": 1733,
+        "APPOINTMENT_LOOKUP": 432,
+        "MEDICATION_SNOOZE": 1695
+      },
+      "wording_families": 782,
+      "critical_denominators": {
+        "sos_negative": 800,
+        "medication_target": 3396,
+        "sos_positive": 627
+      }
+    },
+    "validation": {
+      "rows": 2718,
+      "sha256": "ea11d9882fc4d8e48397568b691838ec3072a0d915d99ff99f42edd7cde37742",
+      "by_language": {
+        "hi-en": 565,
+        "mr": 529,
+        "en": 558,
+        "hi": 532,
+        "mr-en": 534
+      },
+      "by_intent": {
+        "WELLNESS_REPORT": 267,
+        "MEDICATION_TAKEN": 384,
+        "LOCATION_SHARE": 162,
+        "MEDICATION_SKIP": 168,
+        "MEDICATION_SNOOZE": 278,
+        "CLARIFY": 298,
+        "OUT_OF_SCOPE": 406,
+        "SOS_REQUEST": 276,
+        "MEDICATION_LOOKUP": 301,
+        "APPOINTMENT_LOOKUP": 178
+      },
+      "wording_families": 281,
+      "critical_denominators": {
+        "medication_target": 395,
+        "sos_positive": 200,
+        "sos_negative": 313
+      }
+    },
+    "fresh_holdout": {
+      "rows": 400,
+      "sha256": "e6793749d23eb0d5dad63cd113db5a17c9516e5f7647368302bfcdd6fc461a8c",
+      "by_language": {
+        "en": 80,
+        "hi": 80,
+        "mr": 80,
+        "hi-en": 80,
+        "mr-en": 80
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 40,
+        "MEDICATION_SKIP": 40,
+        "MEDICATION_SNOOZE": 40,
+        "APPOINTMENT_LOOKUP": 40,
+        "WELLNESS_REPORT": 40,
+        "LOCATION_SHARE": 40,
+        "SOS_REQUEST": 40,
+        "MEDICATION_LOOKUP": 40,
+        "CLARIFY": 40,
+        "OUT_OF_SCOPE": 40
+      },
+      "wording_families": 20,
+      "critical_denominators": {
+        "medication_target": 120,
+        "sos_positive": 40,
+        "sos_negative": 40
+      }
+    }
+  },
+  "sources": {
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "data_v51/fresh_holdout.jsonl": "e0adc119db3c126205f69a710b2993837f30c12de23fa6cd879a6aea1d4a7177",
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "data_v3/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v3/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "data_v3/novel_test.jsonl": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db",
+    "data_v2/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v51/train.jsonl": "0352810da6bd45370cc9ee884f889a3b149649a158b8b718f22c95889e007687",
+    "data_v51/validation.jsonl": "4df2bb648e8a5a40f19b0fa190d0241bd192ca91bf44ba0b0fc5a0917e5a1cac",
+    "model_v51/tuned.safetensors": "8d6bc5caa14d0aaf03d48aa0d4408879d46ade008018671f5c3f3ef66303a38e",
+    "safety_router.py": "77a3d6ed60764fe7cf882f4667ff45748c7d2f2c988aedf225eb1c4a37b71bd5"
+  },
+  "holdout_freeze_sha256": "913987ac2821085dcf3b1c19eb5c8993ce25f22e6659fe315da818353ef77a6d",
+  "generator_sha256": "9de7c17b5a75a9d9e6b90d925f093c2f9b67c9fccdabea3ef4294d9dfdd5e632",
+  "catalog_sha256": "23802bca9f59ee22c30d2a2104aef1feecfa6be8f831188c47385370d21e6abd",
+  "lexicon_sha256": "f7725c44409b1bbbc40f311ffbcd47cf3d81b701200fc202cec2c5cfe12cb453",
+  "legacy_prefix_unchanged": true,
+  "additions": {
+    "train": 1000,
+    "validation": 210
+  },
+  "leakage_checks": {
+    "normalized_exact_cross_split_duplicates": 0,
+    "normalized_exact_reserved_overlaps": 0,
+    "cross_split_wording_families": 0
+  },
+  "near_duplicate_policy": "v4 lexical/slot-masked quarantine; heuristic, not semantic proof",
+  "sampling": "inverse-sqrt intent counts with replacement; reported realized counts each epoch",
+  "augmentation": "25% of eligible medicine-bearing training rows per epoch; random mask or synthetic swap, same family; no augmentation of validation/holdout",
+  "benchmark_roles": "All prior100/280/200/285 sets are exposed regressions; only data_v52/fresh_holdout is newly reserved"
+}

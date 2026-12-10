@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.cache/
+.DS_Store
+*.py[cod]
+*.safetensors
+*.zip
+.env
+.env.*
+!.env.example

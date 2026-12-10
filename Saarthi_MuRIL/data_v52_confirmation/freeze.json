@@ -1,0 +1,59 @@
+{
+  "version": "5.2-candidate-B",
+  "frozen_at_utc": "2026-12-10T14:44:41.044053+00:00",
+  "purpose": "Final evaluation after candidate-A Romanized safety miss; frozen before correction",
+  "split": {
+    "rows": 200,
+    "sha256": "00acdc921a304374000cfcc9a9387883dc5f3ec436b459fcc936030d6c33b98c",
+    "by_language": {
+      "en": 40,
+      "hi": 40,
+      "mr": 40,
+      "hi-en": 40,
+      "mr-en": 40
+    },
+    "by_intent": {
+      "MEDICATION_TAKEN": 20,
+      "MEDICATION_SKIP": 20,
+      "MEDICATION_SNOOZE": 20,
+      "APPOINTMENT_LOOKUP": 20,
+      "WELLNESS_REPORT": 20,
+      "LOCATION_SHARE": 20,
+      "SOS_REQUEST": 20,
+      "MEDICATION_LOOKUP": 20,
+      "CLARIFY": 20,
+      "OUT_OF_SCOPE": 20
+    },
+    "wording_families": 20,
+    "critical_denominators": {
+      "medication_target": 60,
+      "sos_positive": 20,
+      "sos_negative": 20
+    }
+  },
+  "sources": {
+    "data_v52/train.jsonl": "ecd4a2d15348ada450cd053fdad6eb45625eaa284dcfff10bc3e40dcf9e80b89",
+    "data_v52/validation.jsonl": "ea11d9882fc4d8e48397568b691838ec3072a0d915d99ff99f42edd7cde37742",
+    "data_v52/fresh_holdout.jsonl": "e6793749d23eb0d5dad63cd113db5a17c9516e5f7647368302bfcdd6fc461a8c",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "data_v51/fresh_holdout.jsonl": "e0adc119db3c126205f69a710b2993837f30c12de23fa6cd879a6aea1d4a7177",
+    "data_v3/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v3/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "data_v3/novel_test.jsonl": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db"
+  },
+  "generator_sha256": "1d0d686683344498919e5f3e27ae66662706c66c4864d57e1672a9f37f3ad86e",
+  "exact_overlaps": 0,
+  "near_duplicate_quarantines": [],
+  "alignment": {
+    "fresh_holdout": {
+      "rows": 200,
+      "max_tokens": 36,
+      "auxiliary_spans": 0,
+      "alignment_errors": 0
+    }
+  },
+  "no_model_inference": true,
+  "limitations": "200 synthetic commands in 20 correlated wording families; no independent human or clinical validation"
+}

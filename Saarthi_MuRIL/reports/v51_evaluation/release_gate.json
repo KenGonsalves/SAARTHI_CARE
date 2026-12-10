@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "failures": [
+    "regression_100: unexpected medicine without reference 6/74",
+    "regression_100: exact entity F1 0.7200 must exceed .90",
+    "hard_280: exact entity F1 0.8901 must exceed .90",
+    "v5_fresh_200: intent macro F1 0.6235 below .85",
+    "v51_untouched: exact entity F1 0.8813 must exceed .90"
+  ],
+  "production_ready_claim": false,
+  "policy": {
+    "sos_misses": 0,
+    "normal_flow_sos_misses": 0,
+    "old_200_min_intent_macro_f1": 0.85,
+    "old_200_max_wrong_medicine": 2,
+    "other_sets_max_wrong_medicine": 0,
+    "max_unexpected_medicine_without_reference": 0,
+    "exact_entity_f1_must_exceed": 0.9
+  },
+  "scope": "Synthetic text only; no clinical or real-speaker validation."
+}

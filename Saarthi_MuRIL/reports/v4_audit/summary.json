@@ -1,0 +1,543 @@
+{
+  "checkpoint": "model_v3/tuned.safetensors",
+  "checkpoint_sha256": "5d90fd28449c7fa5ed0e8a96317639b5967b2cd642493652ed81e59889a78842",
+  "references": "model_v2/release_references.jsonl",
+  "references_sha256": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+  "saved_predictions": "model_v3/tuned_release_predictions.jsonl",
+  "saved_predictions_sha256": "5a84121a7ea6e4cc59b316eb379a15c0b3b573b3abd0e4c709ee4edbee73a9ea",
+  "reference_rows": 100,
+  "saved_rows": 100,
+  "saved_predictions_without_text": 100,
+  "text_identity_note": "100 saved predictions omit text; ID and entity substring checks cannot prove full command agreement for those rows. All 100 outputs were regenerated and joined to reference IDs using exact output text.",
+  "regenerated_rows_with_exact_text_agreement": 100,
+  "saved_intent_or_span_changes": [],
+  "max_intent_score_difference": 1.043081283569336e-06,
+  "fully_correct": 72,
+  "failed_commands": 28,
+  "reproduces_72_of_100": true,
+  "primary_cause_priority": [
+    "intent_confusion",
+    "entity_boundary_or_fragmentation",
+    "wrong_entity_label",
+    "missing_entity_detail",
+    "extra_context_entity"
+  ],
+  "primary_cause_counts": {
+    "entity_boundary_or_fragmentation": 11,
+    "intent_confusion": 7,
+    "missing_entity_detail": 6,
+    "extra_context_entity": 3,
+    "wrong_entity_label": 1
+  },
+  "top_three": [
+    [
+      "entity_boundary_or_fragmentation",
+      11
+    ],
+    [
+      "intent_confusion",
+      7
+    ],
+    [
+      "missing_entity_detail",
+      6
+    ]
+  ],
+  "span_error_events": {
+    "missing": 7,
+    "extra": 17,
+    "partial": 11,
+    "wrong_label": 1
+  },
+  "reference_review_flags": {
+    "release-001": "Reference omits the explicit incident location \"the hallway\" although SOS LOCATION is an allowed slot and occurs in legacy training. Review argument-relevance policy; reference remains unchanged.",
+    "release-023": "Reference omits the stated incident location near the door although SOS LOCATION is allowed. Review whether incidental emergency locations should be annotated.",
+    "release-020": "Reference has no entities although \"after tea\" can identify the requested reminder and CLARIFY permits TIME in training. Review relevance policy for unresolved references.",
+    "release-012": "\"tonight\" is TIME in this reference; DATE versus TIME treatment of day-part expressions should be explicitly documented and checked across training. No label change made.",
+    "release-095": "Reference TIME excludes \"at\" while v3 training slot pool includes the full value \"at four fifteen\". This is a concrete preposition-boundary policy inconsistency worth reviewing.",
+    "release-021": "Advice about dose escalation is OUT_OF_SCOPE here, while v3 additions map some \"should I skip\" advice-like questions to CLARIFY. Review the advisory-question intent boundary.",
+    "release-043": "Dose doubling is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently.",
+    "release-065": "Dose doubling is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently.",
+    "release-082": "Dose adjustment is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently."
+  },
+  "metrics": {
+    "examples": 100,
+    "intent_accuracy": 0.93,
+    "macro_f1": 0.9419637436030879,
+    "intent_f1_by_label": {
+      "APPOINTMENT_LOOKUP": 1.0,
+      "CLARIFY": 0.5714285714285714,
+      "LOCATION_SHARE": 1.0,
+      "MEDICATION_LOOKUP": 1.0,
+      "MEDICATION_SKIP": 1.0,
+      "MEDICATION_SNOOZE": 1.0,
+      "MEDICATION_TAKEN": 1.0,
+      "OUT_OF_SCOPE": 0.8852459016393442,
+      "SOS_REQUEST": 0.9629629629629629,
+      "WELLNESS_REPORT": 1.0
+    },
+    "entity_precision": 0.6847826086956522,
+    "entity_recall": 0.7682926829268293,
+    "entity_f1": 0.7241379310344828,
+    "entity_correct": 63,
+    "entity_expected": 82,
+    "entity_predicted": 92,
+    "joint_exact_accuracy": 0.72,
+    "by_language": {
+      "en": {
+        "examples": 22,
+        "intent_accuracy": 0.9545454545454546,
+        "macro_f1": 0.9589743589743589,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.6666666666666666,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 1.0,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 1.0,
+          "OUT_OF_SCOPE": 0.9230769230769231,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.7272727272727273,
+        "entity_recall": 0.8888888888888888,
+        "entity_f1": 0.8,
+        "entity_correct": 16,
+        "entity_expected": 18,
+        "entity_predicted": 22,
+        "joint_exact_accuracy": 0.7727272727272727
+      },
+      "hi": {
+        "examples": 22,
+        "intent_accuracy": 0.9090909090909091,
+        "macro_f1": 0.9333333333333333,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.5,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 1.0,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 1.0,
+          "OUT_OF_SCOPE": 0.8333333333333334,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.6086956521739131,
+        "entity_recall": 0.7777777777777778,
+        "entity_f1": 0.6829268292682927,
+        "entity_correct": 14,
+        "entity_expected": 18,
+        "entity_predicted": 23,
+        "joint_exact_accuracy": 0.6818181818181818
+      },
+      "hi-en": {
+        "examples": 17,
+        "intent_accuracy": 0.8823529411764706,
+        "macro_f1": 0.8833333333333334,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.0,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 1.0,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 1.0,
+          "OUT_OF_SCOPE": 0.8333333333333334,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.6470588235294118,
+        "entity_recall": 0.7857142857142857,
+        "entity_f1": 0.7096774193548387,
+        "entity_correct": 11,
+        "entity_expected": 14,
+        "entity_predicted": 17,
+        "joint_exact_accuracy": 0.7058823529411765
+      },
+      "mr": {
+        "examples": 22,
+        "intent_accuracy": 0.9090909090909091,
+        "macro_f1": 0.9357142857142857,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.6666666666666666,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 1.0,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 1.0,
+          "OUT_OF_SCOPE": 0.8333333333333334,
+          "SOS_REQUEST": 0.8571428571428571,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.8333333333333334,
+        "entity_recall": 0.8333333333333334,
+        "entity_f1": 0.8333333333333334,
+        "entity_correct": 15,
+        "entity_expected": 18,
+        "entity_predicted": 18,
+        "joint_exact_accuracy": 0.7727272727272727
+      },
+      "mr-en": {
+        "examples": 17,
+        "intent_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 1.0,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 1.0,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 1.0,
+          "OUT_OF_SCOPE": 1.0,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.5833333333333334,
+        "entity_recall": 0.5,
+        "entity_f1": 0.5384615384615384,
+        "entity_correct": 7,
+        "entity_expected": 14,
+        "entity_predicted": 12,
+        "joint_exact_accuracy": 0.6470588235294118
+      }
+    },
+    "code_mixed": {
+      "examples": 34,
+      "intent_accuracy": 0.9411764705882353,
+      "macro_f1": 0.9416666666666667,
+      "intent_f1_by_label": {
+        "APPOINTMENT_LOOKUP": 1.0,
+        "CLARIFY": 0.5,
+        "LOCATION_SHARE": 1.0,
+        "MEDICATION_LOOKUP": 1.0,
+        "MEDICATION_SKIP": 1.0,
+        "MEDICATION_SNOOZE": 1.0,
+        "MEDICATION_TAKEN": 1.0,
+        "OUT_OF_SCOPE": 0.9166666666666666,
+        "SOS_REQUEST": 1.0,
+        "WELLNESS_REPORT": 1.0
+      },
+      "entity_precision": 0.6206896551724138,
+      "entity_recall": 0.6428571428571429,
+      "entity_f1": 0.631578947368421,
+      "entity_correct": 18,
+      "entity_expected": 28,
+      "entity_predicted": 29,
+      "joint_exact_accuracy": 0.6764705882352942
+    },
+    "intent_confusion": {
+      "APPOINTMENT_LOOKUP": {
+        "APPOINTMENT_LOOKUP": 8
+      },
+      "CLARIFY": {
+        "CLARIFY": 4,
+        "OUT_OF_SCOPE": 1
+      },
+      "LOCATION_SHARE": {
+        "LOCATION_SHARE": 5
+      },
+      "MEDICATION_LOOKUP": {
+        "MEDICATION_LOOKUP": 5
+      },
+      "MEDICATION_SKIP": {
+        "MEDICATION_SKIP": 5
+      },
+      "MEDICATION_SNOOZE": {
+        "MEDICATION_SNOOZE": 8
+      },
+      "MEDICATION_TAKEN": {
+        "MEDICATION_TAKEN": 8
+      },
+      "OUT_OF_SCOPE": {
+        "CLARIFY": 5,
+        "OUT_OF_SCOPE": 27,
+        "SOS_REQUEST": 1
+      },
+      "SOS_REQUEST": {
+        "SOS_REQUEST": 13
+      },
+      "WELLNESS_REPORT": {
+        "WELLNESS_REPORT": 10
+      }
+    },
+    "critical_at_argmax": {
+      "false_sos": {
+        "failures": 1,
+        "opportunities": 87,
+        "rate": 0.011494252873563218,
+        "examples": [
+          {
+            "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+            "language": "mr",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "release-051",
+            "intent_score": 0.9859861135482788
+          }
+        ]
+      },
+      "missed_sos": {
+        "failures": 0,
+        "opportunities": 13,
+        "rate": 0.0,
+        "examples": []
+      },
+      "medication_response_error": {
+        "failures": 2,
+        "opportunities": 21,
+        "rate": 0.09523809523809523,
+        "examples": [
+          {
+            "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 54,
+                "text": "ओर्मेलिन रिटार्ड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              }
+            ],
+            "id": "release-033",
+            "intent_score": 0.9999480247497559
+          },
+          {
+            "text": "Senvaxa अजून घेतली नाही. टेर्वालो एक्स आर taken अशी entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 41,
+                "text": "टेर्वालो एक्स आर"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 47,
+                "text": "टेर्वालो एक्स आर taken"
+              }
+            ],
+            "id": "release-091",
+            "intent_score": 0.9999809265136719
+          }
+        ]
+      },
+      "wrong_medicine_target": {
+        "failures": 2,
+        "opportunities": 21,
+        "rate": 0.09523809523809523,
+        "examples": [
+          {
+            "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 54,
+                "text": "ओर्मेलिन रिटार्ड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              }
+            ],
+            "id": "release-033",
+            "intent_score": 0.9999480247497559
+          },
+          {
+            "text": "Senvaxa अजून घेतली नाही. टेर्वालो एक्स आर taken अशी entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 41,
+                "text": "टेर्वालो एक्स आर"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 47,
+                "text": "टेर्वालो एक्स आर taken"
+              }
+            ],
+            "id": "release-091",
+            "intent_score": 0.9999809265136719
+          }
+        ]
+      },
+      "missing_medicine_target": {
+        "failures": 2,
+        "opportunities": 21,
+        "rate": 0.09523809523809523,
+        "examples": [
+          {
+            "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 54,
+                "text": "ओर्मेलिन रिटार्ड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              }
+            ],
+            "id": "release-033",
+            "intent_score": 0.9999480247497559
+          },
+          {
+            "text": "Senvaxa अजून घेतली नाही. टेर्वालो एक्स आर taken अशी entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 41,
+                "text": "टेर्वालो एक्स आर"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 47,
+                "text": "टेर्वालो एक्स आर taken"
+              }
+            ],
+            "id": "release-091",
+            "intent_score": 0.9999809265136719
+          }
+        ]
+      },
+      "challenge_sos_false_activation": {
+        "failures": 1,
+        "opportunities": 18,
+        "rate": 0.05555555555555555,
+        "examples": [
+          {
+            "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+            "language": "mr",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "release-051",
+            "intent_score": 0.9859861135482788
+          }
+        ]
+      },
+      "challenge_sos_missed_activation": {
+        "failures": 0,
+        "opportunities": 13,
+        "rate": 0.0,
+        "examples": []
+      },
+      "challenge_location_false_sharing": {
+        "failures": 0,
+        "opportunities": 5,
+        "rate": 0.0,
+        "examples": []
+      },
+      "challenge_medication_response_error": {
+        "failures": 2,
+        "opportunities": 21,
+        "rate": 0.09523809523809523,
+        "examples": [
+          {
+            "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 54,
+                "text": "ओर्मेलिन रिटार्ड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              }
+            ],
+            "id": "release-033",
+            "intent_score": 0.9999480247497559
+          },
+          {
+            "text": "Senvaxa अजून घेतली नाही. टेर्वालो एक्स आर taken अशी entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 41,
+                "text": "टेर्वालो एक्स आर"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 25,
+                "end": 47,
+                "text": "टेर्वालो एक्स आर taken"
+              }
+            ],
+            "id": "release-091",
+            "intent_score": 0.9999809265136719
+          }
+        ]
+      }
+    }
+  },
+  "references_changed": false
+}

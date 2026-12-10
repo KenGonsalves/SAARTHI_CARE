@@ -1,0 +1,106 @@
+{
+  "seed": 311,
+  "annotation_policy": "action-relevant spans; OUT_OF_SCOPE has no action slots; target medicines only; whole condition aliases include strength/form; no medication advice",
+  "profile_note": "Synthetic profiles are not speakers. Legacy profile IDs derive from source template groups; real speaker generalization remains untested.",
+  "release_use": "Audited v2 errors; release is a regression benchmark, not an unseen estimate. No release predictions used for v3 selection.",
+  "frozen_sha256": {
+    "data_v2/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v2/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195"
+  },
+  "leakage_checks": {
+    "exact_text_overlap": 0,
+    "template_group_overlap": 0,
+    "synthetic_profile_overlap": 0,
+    "real_speaker_separation": "not measurable: archive contains no recordings or speaker IDs",
+    "groups": 964,
+    "synthetic_profiles": 967
+  },
+  "augmentation_rows": {
+    "train": 2245,
+    "validation": 514,
+    "novel_test": 321
+  },
+  "deduplicated_attempts": 41441,
+  "splits": {
+    "train": {
+      "rows": 6404,
+      "sha256": "1e7ec2435ab9e0d231910a1a2f0031933651fa5f41841048ed5f61ff564fd3ed",
+      "language": {
+        "en": 1393,
+        "mr": 1180,
+        "hi-en": 1338,
+        "hi": 1244,
+        "mr-en": 1249
+      },
+      "intent": {
+        "MEDICATION_TAKEN": 901,
+        "OUT_OF_SCOPE": 483,
+        "CLARIFY": 562,
+        "WELLNESS_REPORT": 649,
+        "SOS_REQUEST": 465,
+        "MEDICATION_SKIP": 885,
+        "LOCATION_SHARE": 571,
+        "MEDICATION_LOOKUP": 591,
+        "APPOINTMENT_LOOKUP": 332,
+        "MEDICATION_SNOOZE": 965
+      },
+      "templates": 708,
+      "distractor_examples": 1421
+    },
+    "validation": {
+      "rows": 1486,
+      "sha256": "6c5c5120960b8e42bb8cbf8b8dbd446eb2ed912ae13a7620f54f2d15a306c291",
+      "language": {
+        "hi-en": 294,
+        "mr": 277,
+        "en": 346,
+        "hi": 295,
+        "mr-en": 274
+      },
+      "intent": {
+        "WELLNESS_REPORT": 157,
+        "MEDICATION_TAKEN": 204,
+        "LOCATION_SHARE": 122,
+        "MEDICATION_SKIP": 148,
+        "MEDICATION_SNOOZE": 188,
+        "CLARIFY": 130,
+        "OUT_OF_SCOPE": 173,
+        "SOS_REQUEST": 143,
+        "MEDICATION_LOOKUP": 123,
+        "APPOINTMENT_LOOKUP": 98
+      },
+      "templates": 246,
+      "distractor_examples": 189
+    },
+    "novel_test": {
+      "rows": 321,
+      "sha256": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db",
+      "language": {
+        "hi-en": 66,
+        "mr": 63,
+        "mr-en": 66,
+        "en": 63,
+        "hi": 63
+      },
+      "intent": {
+        "OUT_OF_SCOPE": 50,
+        "CLARIFY": 29,
+        "MEDICATION_TAKEN": 35,
+        "APPOINTMENT_LOOKUP": 35,
+        "SOS_REQUEST": 32,
+        "WELLNESS_REPORT": 35,
+        "MEDICATION_SNOOZE": 35,
+        "MEDICATION_LOOKUP": 35,
+        "MEDICATION_SKIP": 35
+      },
+      "templates": 10,
+      "distractor_examples": 105
+    }
+  },
+  "source_template_checks": {
+    "structures_checked": 1343,
+    "cross_split_structures": 0,
+    "scope": "all legacy template rows including original test, plus all v3 templates; hand-authored holdouts checked by normalized text"
+  }
+}

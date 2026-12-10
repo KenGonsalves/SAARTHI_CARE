@@ -1,0 +1,11 @@
+{
+  "stage": "before_first_holdout_freeze",
+  "family": "fresh_permitted_map_pin",
+  "excluded_english_template": "You may give {CAREGIVER} a map pin for where I am, {LOCATION}.",
+  "near_existing_id": "en/LOCATION_SHARE/validation/02/01",
+  "near_existing_text": "give Vikram the map pin for where I am now",
+  "masked_ratio": 0.7272727272727273,
+  "longest_shared_token_run": 6,
+  "action": "Replaced all five translations before holdout freeze with coordinates/consent wording; no prediction was generated or inspected.",
+  "later_rule_change": "Strengthened shared-clause matching before training, preserving frozen holdout bytes; this removed two full supplement families, including a benchmark-near family."
+}

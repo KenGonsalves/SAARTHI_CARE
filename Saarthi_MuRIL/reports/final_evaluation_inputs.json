@@ -1,0 +1,121 @@
+{
+  "selection": {
+    "selected": {
+      "version": 3,
+      "architecture": "JointMuRILV3",
+      "base_model": "google/muril-base-cased",
+      "base_revision": "afd9f36c7923d54e97903922ff1b260d091d202f",
+      "tail_layers": 4,
+      "max_length": 128,
+      "intents": [
+        "MEDICATION_TAKEN",
+        "MEDICATION_SKIP",
+        "MEDICATION_SNOOZE",
+        "APPOINTMENT_LOOKUP",
+        "WELLNESS_REPORT",
+        "LOCATION_SHARE",
+        "SOS_REQUEST",
+        "MEDICATION_LOOKUP",
+        "CLARIFY",
+        "OUT_OF_SCOPE"
+      ],
+      "bio_labels": [
+        "O",
+        "B-MEDICINE",
+        "I-MEDICINE",
+        "B-DATE",
+        "I-DATE",
+        "B-TIME",
+        "I-TIME",
+        "B-DURATION",
+        "I-DURATION",
+        "B-WELLNESS",
+        "I-WELLNESS",
+        "B-CAREGIVER",
+        "I-CAREGIVER",
+        "B-LOCATION",
+        "I-LOCATION"
+      ],
+      "deploy_default": "tuned.safetensors",
+      "sos_threshold": 0.3,
+      "target_margin": 0.5,
+      "selected_trial": {
+        "name": "entity_focused",
+        "encoder_lr": 1.6e-05,
+        "epochs": 6,
+        "token_weight": 1.8,
+        "frequency_power": 0.2,
+        "role_weight": 0.8
+      },
+      "selected_epoch": 6,
+      "seed": 311,
+      "batch_size": 32,
+      "selection_score": 0.8376741659267956,
+      "selection_split": "validation_only",
+      "sos_miss_cost": 5,
+      "sos_false_positive_cost": 1,
+      "warm_start_sha256": "132d228af165db6e84355a88ee106bc7a45d70a2f543e9144b23b4d1e7f67414",
+      "preview_only": true,
+      "confirmation_required": true,
+      "torch_version": "2.7.1"
+    },
+    "trials": [
+      {
+        "name": "conservative",
+        "encoder_lr": 8e-06,
+        "epochs": 4,
+        "token_weight": 1.3,
+        "frequency_power": 0.1,
+        "role_weight": 0.6
+      },
+      {
+        "name": "entity_focused",
+        "encoder_lr": 1.6e-05,
+        "epochs": 6,
+        "token_weight": 1.8,
+        "frequency_power": 0.2,
+        "role_weight": 0.8
+      }
+    ],
+    "sha256": {
+      "model_v3/tuned.safetensors": "5d90fd28449c7fa5ed0e8a96317639b5967b2cd642493652ed81e59889a78842",
+      "model_v3/config.json": "14e7f168e40aa3f241b225336a6094819e89d73f82426a41a8734eb9df763509",
+      "data_v3/train.jsonl": "1e7ec2435ab9e0d231910a1a2f0031933651fa5f41841048ed5f61ff564fd3ed",
+      "data_v3/validation.jsonl": "6c5c5120960b8e42bb8cbf8b8dbd446eb2ed912ae13a7620f54f2d15a306c291"
+    },
+    "duration_seconds": 381.4,
+    "test_access_during_training": false,
+    "selection_formula": ".25 intent F1 + .40 entity F1 + .25 joint + .10 medicine accuracy - .5 * (5 SOS misses + SOS false positives) / validation rows",
+    "candidate_policies": {
+      "sos_thresholds": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        1.0
+      ],
+      "target_margins": [
+        0.0,
+        0.5,
+        1.0,
+        1000.0
+      ]
+    }
+  },
+  "code_sha256": {
+    "train_v3.py": "d7dcee74f2ee8e73debdef50a0da42831288032eb1e5f72514b1443c6f03b353",
+    "v3_model.py": "9bb2516d411cde6307d27957cef510f08cdcdef03ba080f2d671c9053522b96d",
+    "v3_decoding.py": "f6b8fb8d3e1b7ed1aae7f9003c90e3906b4d245bd70fce93193afc2f7ef23caa",
+    "predict.py": "01765fef140d8fb01aa81abd5f7d456d614b476f6d8a668a2a7a59e1a8397132",
+    "build_v3_data.py": "b843ae97412c6727546d448d0090b35ac6f8d17627281b85ecb16dd5acd40ea5",
+    "v3_catalog.py": "a43cbda94613f169ce3c21d155fea6e19cc56d15f235599a08c28570f0349bfd",
+    "evaluate_v3.py": "128825d279cf535990f5f49409dc3b2fd1a5cb2811e5fe21ec03e47322e49828"
+  },
+  "holdouts": {
+    "data_v2/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v2/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v3/novel_test.jsonl": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db"
+  }
+}

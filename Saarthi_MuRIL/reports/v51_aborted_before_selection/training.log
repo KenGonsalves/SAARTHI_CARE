@@ -1,0 +1,44 @@
+{"phase": "cache", "batches": 50, "total": 652}
+{"phase": "cache", "batches": 100, "total": 652}
+{"phase": "cache", "batches": 150, "total": 652}
+{"phase": "cache", "batches": 200, "total": 652}
+{"phase": "cache", "batches": 250, "total": 652}
+{"phase": "cache", "batches": 300, "total": 652}
+{"phase": "cache", "batches": 350, "total": 652}
+{"phase": "cache", "batches": 400, "total": 652}
+{"phase": "cache", "batches": 450, "total": 652}
+{"phase": "cache", "batches": 500, "total": 652}
+{"phase": "cache", "batches": 550, "total": 652}
+{"phase": "cache", "batches": 600, "total": 652}
+{"phase": "cache", "batches": 650, "total": 652}
+{"phase": "cache", "batches": 652, "total": 652}
+{"phase": "sampling", "epoch": 1, "augmented_eligible": 1742, "eligible": 6968, "realized_augmented": 1506, "intent_counts": {"LOCATION_SHARE": 886, "MEDICATION_LOOKUP": 1255, "WELLNESS_REPORT": 1065, "MEDICATION_TAKEN": 1401, "CLARIFY": 1192, "OUT_OF_SCOPE": 1126, "SOS_REQUEST": 992, "APPOINTMENT_LOOKUP": 715, "MEDICATION_SKIP": 1361, "MEDICATION_SNOOZE": 1373}}
+{"trial": "retention", "epoch": 1, "batch": 100, "total_batches": 356}
+{"trial": "retention", "epoch": 1, "batch": 200, "total_batches": 356}
+Traceback (most recent call last):
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL_v3/train_v51.py", line 314, in <module>
+    main()
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL_v3/train_v51.py", line 310, in main
+    train(parser.parse_args())
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL_v3/train_v51.py", line 258, in train
+    optimizer.step()
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/lr_scheduler.py", line 124, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py", line 485, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py", line 79, in _use_grad
+    ret = func(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/adam.py", line 246, in step
+    adam(
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/optimizer.py", line 147, in maybe_fallback
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/adam.py", line 933, in adam
+    func(
+  File "/Users/kengonsalves/Documents/Codex/2026-12-09/run-saarthi-muril-on-and-show/work/Saarthi_MuRIL/.venv/lib/python3.12/site-packages/torch/optim/adam.py", line 525, in _single_tensor_adam
+    denom = (exp_avg_sq.sqrt() / bias_correction2_sqrt).add_(eps)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

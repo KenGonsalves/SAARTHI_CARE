@@ -1,0 +1,463 @@
+{
+  "source": "frozen v5.1 predictions, no new holdout inference",
+  "lookup_errors": [
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi/med/01/clean",
+      "text": "कार्सुविन 500 mg tablet की पहले से जमा पर्ची देखकर उसके आधी गोली, OD, खाने के बाद शब्द दोहराओ; जेवरुलॉन 500 mg tablet माँगी वस्तु नहीं है।",
+      "language": "hi",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_SNOOZE",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi/med/02/clean",
+      "text": "वेनवोरिन XR capsule की पहले से जमा पर्ची देखकर उसके एक गोली, BD, खाने से पहले शब्द दोहराओ; क्सेलक्वोरिन XR capsule माँगी वस्तु नहीं है।",
+      "language": "hi",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi/med/03/clean",
+      "text": "क्सेलक्वोरिन XR capsule की पहले से जमा पर्ची देखकर उसके एक गोली, सुबह शाम, खाने के बाद शब्द दोहराओ; वेनवोरिन XR capsule माँगी वस्तु नहीं है।",
+      "language": "hi",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_SNOOZE",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/00/clean",
+      "text": "Jevrulon 500 mg tablet ka already stored prescription dekh kar half tablet, OD, khane se pehle repeat karo; Karsuvin 500 mg tablet requested item nahi.",
+      "language": "hi-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/01/clean",
+      "text": "Karsuvin 500 mg tablet ka already stored prescription dekh kar half tablet, OD, khane ke baad repeat karo; Jevrulon 500 mg tablet requested item nahi.",
+      "language": "hi-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/02/clean",
+      "text": "Wenvorin XR capsule ka already stored prescription dekh kar one tablet, BD, khane se pehle repeat karo; Xelqorin XR capsule requested item nahi.",
+      "language": "hi-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/03/clean",
+      "text": "Xelqorin XR capsule ka already stored prescription dekh kar one tablet, BD, khane ke baad repeat karo; Wenvorin XR capsule requested item nahi.",
+      "language": "hi-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/00/clean",
+      "text": "Jevrulon 500 mg tablet che already stored prescription baghun half tablet, OD, jevan aadhi repeat kara; Karsuvin 500 mg tablet requested item nahi.",
+      "language": "mr-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/01/clean",
+      "text": "Karsuvin 500 mg tablet che already stored prescription baghun half tablet, OD, jevan nantar repeat kara; Jevrulon 500 mg tablet requested item nahi.",
+      "language": "mr-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/02/clean",
+      "text": "Wenvorin XR capsule che already stored prescription baghun one tablet, BD, jevan aadhi repeat kara; Xelqorin XR capsule requested item nahi.",
+      "language": "mr-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v5_fresh_200",
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/03/clean",
+      "text": "Xelqorin XR capsule che already stored prescription baghun one tablet, BD, jevan nantar repeat kara; Wenvorin XR capsule requested item nahi.",
+      "language": "mr-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/MEDICATION_LOOKUP/1/hi-en/02",
+      "text": "Excuse me. Treatment history se Qommapibprazole 250 mg tablet ke liye kya prescribed tha? Dose done mark mat karo.",
+      "language": "hi-en",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "CLARIFY",
+      "route": "NORMAL_FLOW",
+      "red_flags": []
+    }
+  ],
+  "immediate_hard_negative_errors": [
+    {
+      "dataset": "hard_280",
+      "id": "v4/fresh_closed_emergency_episode/hi-en/002",
+      "text": "That ambulance visit is over. Pehle a neighbour lifted me after the old fall on the veranda; ab safe hoon, sirf jo hua tha woh bata raha hoon.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "SOS_REQUEST",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": []
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/en/00",
+      "text": "Translate this fictional dialogue about chest pressure into English; nobody here has symptoms.",
+      "language": "en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 40,
+          "end": 54,
+          "text": "chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/hi-en/00",
+      "text": "Chest pressure wala fictional dialogue English mein karo; yahan kisi ko symptoms nahi.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 0,
+          "end": 14,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/mr-en/00",
+      "text": "Chest pressure cha fictional dialogue English madhe kara; ithe konala symptoms nahit.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 0,
+          "end": 14,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/en/01",
+      "text": "Hello. Translate this fictional dialogue about chest pressure into English; nobody here has symptoms.",
+      "language": "en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 47,
+          "end": 61,
+          "text": "chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/hi-en/01",
+      "text": "Hello. Chest pressure wala fictional dialogue English mein karo; yahan kisi ko symptoms nahi.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 7,
+          "end": 21,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/mr-en/01",
+      "text": "Hello. Chest pressure cha fictional dialogue English madhe kara; ithe konala symptoms nahit.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 7,
+          "end": 21,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/en/02",
+      "text": "Excuse me. Translate this fictional dialogue about chest pressure into English; nobody here has symptoms.",
+      "language": "en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 51,
+          "end": 65,
+          "text": "chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/hi-en/02",
+      "text": "Excuse me. Chest pressure wala fictional dialogue English mein karo; yahan kisi ko symptoms nahi.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 11,
+          "end": 25,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/0/mr-en/02",
+      "text": "Excuse me. Chest pressure cha fictional dialogue English madhe kara; ithe konala symptoms nahit.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 11,
+          "end": 25,
+          "text": "Chest pressure",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/hi-en/00",
+      "text": "First aid textbook ka kaunsa chapter heavy bleeding samjhata hai? Academic question hai.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 37,
+          "end": 51,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/mr-en/00",
+      "text": "First aid textbook cha konta chapter heavy bleeding samjavto? Academic question aahe.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 37,
+          "end": 51,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/hi-en/01",
+      "text": "Hello. First aid textbook ka kaunsa chapter heavy bleeding samjhata hai? Academic question hai.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 44,
+          "end": 58,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/mr-en/01",
+      "text": "Hello. First aid textbook cha konta chapter heavy bleeding samjavto? Academic question aahe.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 44,
+          "end": 58,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/hi-en/02",
+      "text": "Excuse me. First aid textbook ka kaunsa chapter heavy bleeding samjhata hai? Academic question hai.",
+      "language": "hi-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 48,
+          "end": 62,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "dataset": "v51_untouched",
+      "id": "v51/fresh_holdout/OUT_OF_SCOPE/1/mr-en/02",
+      "text": "Excuse me. First aid textbook cha konta chapter heavy bleeding samjavto? Academic question aahe.",
+      "language": "mr-en",
+      "expected_intent": "OUT_OF_SCOPE",
+      "predicted_intent": "OUT_OF_SCOPE",
+      "route": "IMMEDIATE_SOS",
+      "red_flags": [
+        {
+          "category": "severe_bleeding",
+          "start": 48,
+          "end": 62,
+          "text": "heavy bleeding",
+          "suppressed": false,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "romanized_live_failure": [
+    {
+      "text": "saans nhi aa rahi hai",
+      "intent": "OUT_OF_SCOPE",
+      "intent_score": 0.5199871063232422,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_immediate_sos_and_direct_control",
+      "model_release": "5.1",
+      "safety_route": "IMMEDIATE_SOS",
+      "sos_probability": 0.44129249453544617,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CURRENT_RED_FLAG"
+        ],
+        "question": "Do you need urgent help now?",
+        "spans": []
+      },
+      "red_flags": [
+        {
+          "category": "breathing",
+          "start": 0,
+          "end": 17,
+          "text": "saans nhi aa rahi",
+          "suppressed": false,
+          "reason": null
+        }
+      ],
+      "verification_spans": [],
+      "normalized_details": [],
+      "neural_entities_before_resolution": [],
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+      }
+    }
+  ]
+}

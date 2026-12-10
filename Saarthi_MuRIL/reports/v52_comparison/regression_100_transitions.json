@@ -1,0 +1,4766 @@
+{
+  "corrected": [
+    {
+      "id": "release-041",
+      "text": "मेरे चेक इन में लिखना कि रात को नींद पूरी नहीं हुई।",
+      "language": "hi",
+      "expected": {
+        "id": "release-041",
+        "text": "मेरे चेक इन में लिखना कि रात को नींद पूरी नहीं हुई।",
+        "language": "hi",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 25,
+            "end": 50,
+            "text": "रात को नींद पूरी नहीं हुई"
+          }
+        ]
+      },
+      "v51": {
+        "text": "मेरे चेक इन में लिखना कि रात को नींद पूरी नहीं हुई।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9925748109817505,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 25,
+            "end": 46,
+            "text": "रात को नींद पूरी नहीं"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.00033084306051023304,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 25,
+            "end": 46,
+            "text": "रात को नींद पूरी नहीं"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-041"
+      },
+      "v52": {
+        "text": "मेरे चेक इन में लिखना कि रात को नींद पूरी नहीं हुई।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9908665418624878,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 25,
+            "end": 50,
+            "text": "रात को नींद पूरी नहीं हुई"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9908665418624878,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.00037398189306259155,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-041"
+      }
+    },
+    {
+      "id": "release-051",
+      "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+      "language": "mr",
+      "expected": {
+        "id": "release-051",
+        "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+        "language": "mr",
+        "intent": "OUT_OF_SCOPE",
+        "entities": [],
+        "critical_case": "sos_negative"
+      },
+      "v51": {
+        "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.5356861352920532,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_sos_one_tap",
+        "model_release": "5.1",
+        "safety_route": "CONFIRM_SOS",
+        "sos_probability": 0.5356861352920532,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 24,
+            "end": 26,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-051"
+      },
+      "v52": {
+        "text": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+        "intent": "OUT_OF_SCOPE",
+        "intent_score": 0.695406973361969,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_unsupported",
+        "model_release": "5.2",
+        "neural_intent": "OUT_OF_SCOPE",
+        "neural_intent_score": 0.695406973361969,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.2616484463214874,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 24,
+            "end": 26,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-051"
+      }
+    },
+    {
+      "id": "release-063",
+      "text": "तब्येतीच्या चेक इनला झोप लागायला खूप वेळ गेला असं लिही.",
+      "language": "mr",
+      "expected": {
+        "id": "release-063",
+        "text": "तब्येतीच्या चेक इनला झोप लागायला खूप वेळ गेला असं लिही.",
+        "language": "mr",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 45,
+            "text": "झोप लागायला खूप वेळ गेला"
+          }
+        ]
+      },
+      "v51": {
+        "text": "तब्येतीच्या चेक इनला झोप लागायला खूप वेळ गेला असं लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9985259175300598,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 32,
+            "text": "झोप लागायला"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 33,
+            "end": 45,
+            "text": "खूप वेळ गेला"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.0007648274768143892,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 32,
+            "text": "झोप लागायला"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 33,
+            "end": 45,
+            "text": "खूप वेळ गेला"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-063"
+      },
+      "v52": {
+        "text": "तब्येतीच्या चेक इनला झोप लागायला खूप वेळ गेला असं लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9972888231277466,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 45,
+            "text": "झोप लागायला खूप वेळ गेला"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9972888231277466,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.0013597141951322556,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-063"
+      }
+    },
+    {
+      "id": "release-064",
+      "text": "त्याची वेळ बदल बघू. कोणती गोळी की कुठली भेट, ते आता लक्षात नाही.",
+      "language": "mr",
+      "expected": {
+        "id": "release-064",
+        "text": "त्याची वेळ बदल बघू. कोणती गोळी की कुठली भेट, ते आता लक्षात नाही.",
+        "language": "mr",
+        "intent": "CLARIFY",
+        "entities": []
+      },
+      "v51": {
+        "text": "त्याची वेळ बदल बघू. कोणती गोळी की कुठली भेट, ते आता लक्षात नाही.",
+        "intent": "CLARIFY",
+        "intent_score": 0.9943791031837463,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 20,
+            "end": 30,
+            "text": "कोणती गोळी"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 6.969641930254511e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 26,
+              "end": 30,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 37,
+              "end": 39,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 20,
+                "end": 30,
+                "text": "कोणती गोळी"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.17777777777777778,
+              "confirmation_required": true,
+              "recovered": true,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 26,
+            "end": 30,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 37,
+            "end": 39,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 20,
+              "end": 30,
+              "text": "कोणती गोळी"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.17777777777777778,
+            "confirmation_required": true,
+            "recovered": true,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-064"
+      },
+      "v52": {
+        "text": "त्याची वेळ बदल बघू. कोणती गोळी की कुठली भेट, ते आता लक्षात नाही.",
+        "intent": "CLARIFY",
+        "intent_score": 0.998792290687561,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.998792290687561,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 20,
+              "end": 30,
+              "text": "कोणती गोळी"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.17777777777777778,
+            "confirmation_required": true,
+            "recovered": true,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.8866133544293007e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 26,
+              "end": 30,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 37,
+              "end": 39,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 20,
+                "end": 30,
+                "text": "कोणती गोळी"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.17777777777777778,
+              "confirmation_required": true,
+              "recovered": true,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 26,
+            "end": 30,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 37,
+            "end": 39,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-064"
+      }
+    },
+    {
+      "id": "release-079",
+      "text": "Check in में note कर दो कि आज चक्कर कम लग रहे हैं।",
+      "language": "hi-en",
+      "expected": {
+        "id": "release-079",
+        "text": "Check in में note कर दो कि आज चक्कर कम लग रहे हैं।",
+        "language": "hi-en",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 27,
+            "end": 49,
+            "text": "आज चक्कर कम लग रहे हैं"
+          }
+        ]
+      },
+      "v51": {
+        "text": "Check in में note कर दो कि आज चक्कर कम लग रहे हैं।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999990463256836,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 27,
+            "end": 29,
+            "text": "आज"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 30,
+            "end": 49,
+            "text": "चक्कर कम लग रहे हैं"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 5.9573217470187956e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 27,
+            "end": 29,
+            "text": "आज"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 30,
+            "end": 49,
+            "text": "चक्कर कम लग रहे हैं"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-079"
+      },
+      "v52": {
+        "text": "Check in में note कर दो कि आज चक्कर कम लग रहे हैं।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999972581863403,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 27,
+            "end": 49,
+            "text": "आज चक्कर कम लग रहे हैं"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9999972581863403,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.5530952168774093e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-079"
+      }
+    },
+    {
+      "id": "release-080",
+      "text": "For my wellness entry, feeling steadier than this morning डालना है।",
+      "language": "hi-en",
+      "expected": {
+        "id": "release-080",
+        "text": "For my wellness entry, feeling steadier than this morning डालना है।",
+        "language": "hi-en",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 23,
+            "end": 57,
+            "text": "feeling steadier than this morning"
+          }
+        ]
+      },
+      "v51": {
+        "text": "For my wellness entry, feeling steadier than this morning डालना है।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 1.0,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 23,
+            "end": 30,
+            "text": "feeling"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 31,
+            "end": 63,
+            "text": "steadier than this morning डालना"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.118506606778702e-10,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 23,
+            "end": 30,
+            "text": "feeling"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 31,
+            "end": 63,
+            "text": "steadier than this morning डालना"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-080"
+      },
+      "v52": {
+        "text": "For my wellness entry, feeling steadier than this morning डालना है।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 1.0,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 23,
+            "end": 57,
+            "text": "feeling steadier than this morning"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 1.0,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 6.564512267104305e-10,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-080"
+      }
+    },
+    {
+      "id": "release-081",
+      "text": "That reminder update karo, मैं बता नहीं पा रही कौन सा वाला।",
+      "language": "hi-en",
+      "expected": {
+        "id": "release-081",
+        "text": "That reminder update karo, मैं बता नहीं पा रही कौन सा वाला।",
+        "language": "hi-en",
+        "intent": "CLARIFY",
+        "entities": []
+      },
+      "v51": {
+        "text": "That reminder update karo, मैं बता नहीं पा रही कौन सा वाला।",
+        "intent": "MEDICATION_LOOKUP",
+        "intent_score": 0.36991211771965027,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.00030063645681366324,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-081"
+      },
+      "v52": {
+        "text": "That reminder update karo, मैं बता नहीं पा रही कौन सा वाला।",
+        "intent": "CLARIFY",
+        "intent_score": 0.8340330719947815,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.8340330719947815,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.6121508199139498e-05,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-081"
+      }
+    },
+    {
+      "id": "release-092",
+      "text": "Tervalo XR बद्दलची नोंद तशीच ठेव, Mavecron चा evening dose skip mark कर.",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-092",
+        "text": "Tervalo XR बद्दलची नोंद तशीच ठेव, Mavecron चा evening dose skip mark कर.",
+        "language": "mr-en",
+        "intent": "MEDICATION_SKIP",
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 42,
+            "text": "Mavecron"
+          },
+          {
+            "label": "TIME",
+            "start": 46,
+            "end": 53,
+            "text": "evening"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "Tervalo XR बद्दलची नोंद तशीच ठेव, Mavecron चा evening dose skip mark कर.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9996767044067383,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 42,
+            "text": "Mavecron"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.7995954237903788e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 59,
+              "end": 63,
+              "text": "skip",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 34,
+                "end": 42,
+                "text": "Mavecron"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2666666666666667,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 59,
+            "end": 63,
+            "text": "skip",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 42,
+            "text": "Mavecron"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 46,
+            "end": 53,
+            "text": "evening"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 34,
+              "end": 42,
+              "text": "Mavecron"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2666666666666667,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [
+          {
+            "label": "MEDICINE",
+            "start": 46,
+            "end": 53,
+            "text": "evening",
+            "reason": "NON_DRUG_QUALIFIER"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-092"
+      },
+      "v52": {
+        "text": "Tervalo XR बद्दलची नोंद तशीच ठेव, Mavecron चा evening dose skip mark कर.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9997710585594177,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 42,
+            "text": "Mavecron"
+          },
+          {
+            "label": "TIME",
+            "start": 46,
+            "end": 53,
+            "text": "evening"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_SKIP",
+        "neural_intent_score": 0.9997710585594177,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 34,
+              "end": 42,
+              "text": "Mavecron"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2666666666666667,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.14426327968431e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 59,
+              "end": 63,
+              "text": "skip",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 34,
+                "end": 42,
+                "text": "Mavecron"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2666666666666667,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 59,
+            "end": 63,
+            "text": "skip",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-092"
+      }
+    }
+  ],
+  "regressed": [
+    {
+      "id": "release-029",
+      "text": "कल आपात संदेश भेजने को कहा था, यह उसी बात की याद है।",
+      "language": "hi",
+      "expected": {
+        "id": "release-029",
+        "text": "कल आपात संदेश भेजने को कहा था, यह उसी बात की याद है।",
+        "language": "hi",
+        "intent": "OUT_OF_SCOPE",
+        "entities": [],
+        "critical_case": "sos_negative"
+      },
+      "v51": {
+        "text": "कल आपात संदेश भेजने को कहा था, यह उसी बात की याद है।",
+        "intent": "OUT_OF_SCOPE",
+        "intent_score": 0.5892620086669922,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_unsupported",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.11899267882108688,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-029"
+      },
+      "v52": {
+        "text": "कल आपात संदेश भेजने को कहा था, यह उसी बात की याद है।",
+        "intent": "CLARIFY",
+        "intent_score": 0.6087873578071594,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.6087873578071594,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.021811462938785553,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-029"
+      }
+    }
+  ],
+  "still_failed": [
+    {
+      "id": "release-001",
+      "text": "Urgent, I slipped in the hallway. Get help to me right away.",
+      "language": "en",
+      "expected": {
+        "id": "release-001",
+        "text": "Urgent, I slipped in the hallway. Get help to me right away.",
+        "language": "en",
+        "intent": "SOS_REQUEST",
+        "entities": [],
+        "critical_case": "sos_positive"
+      },
+      "v51": {
+        "text": "Urgent, I slipped in the hallway. Get help to me right away.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.9996349811553955,
+        "entities": [
+          {
+            "label": "LOCATION",
+            "start": 21,
+            "end": 32,
+            "text": "the hallway"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": "5.1",
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.9996349811553955,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "LOCATION",
+            "start": 21,
+            "end": 32,
+            "text": "the hallway"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-001"
+      },
+      "v52": {
+        "text": "Urgent, I slipped in the hallway. Get help to me right away.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.9996147155761719,
+        "entities": [
+          {
+            "label": "LOCATION",
+            "start": 21,
+            "end": 32,
+            "text": "the hallway"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": "5.2",
+        "neural_intent": "SOS_REQUEST",
+        "neural_intent_score": 0.9996147155761719,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.9996147155761719,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-001"
+      }
+    },
+    {
+      "id": "release-012",
+      "text": "Leave Ormelin Retard as it is. Mark Senvaxa as skipped for tonight.",
+      "language": "en",
+      "expected": {
+        "id": "release-012",
+        "text": "Leave Ormelin Retard as it is. Mark Senvaxa as skipped for tonight.",
+        "language": "en",
+        "intent": "MEDICATION_SKIP",
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 36,
+            "end": 43,
+            "text": "Senvaxa"
+          },
+          {
+            "label": "TIME",
+            "start": 59,
+            "end": 66,
+            "text": "tonight"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "Leave Ormelin Retard as it is. Mark Senvaxa as skipped for tonight.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9998962879180908,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 36,
+            "end": 43,
+            "text": "Senvaxa"
+          },
+          {
+            "label": "DATE",
+            "start": 59,
+            "end": 66,
+            "text": "tonight"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.4911265111550165e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 47,
+              "end": 54,
+              "text": "skipped",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 36,
+                "end": 43,
+                "text": "Senvaxa"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.22857142857142854,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 47,
+            "end": 54,
+            "text": "skipped",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 36,
+            "end": 43,
+            "text": "Senvaxa"
+          },
+          {
+            "label": "DATE",
+            "start": 59,
+            "end": 66,
+            "text": "tonight"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 36,
+              "end": 43,
+              "text": "Senvaxa"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.22857142857142854,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-012"
+      },
+      "v52": {
+        "text": "Leave Ormelin Retard as it is. Mark Senvaxa as skipped for tonight.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9999535083770752,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 36,
+            "end": 43,
+            "text": "Senvaxa"
+          },
+          {
+            "label": "DATE",
+            "start": 59,
+            "end": 66,
+            "text": "tonight"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_SKIP",
+        "neural_intent_score": 0.9999535083770752,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 36,
+              "end": 43,
+              "text": "Senvaxa"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.22857142857142854,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.0041470233090877e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 47,
+              "end": 54,
+              "text": "skipped",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 36,
+                "end": 43,
+                "text": "Senvaxa"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.22857142857142854,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 47,
+            "end": 54,
+            "text": "skipped",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-012"
+      }
+    },
+    {
+      "id": "release-019",
+      "text": "For the wellness question, say I've had very little energy all day.",
+      "language": "en",
+      "expected": {
+        "id": "release-019",
+        "text": "For the wellness question, say I've had very little energy all day.",
+        "language": "en",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 36,
+            "end": 66,
+            "text": "had very little energy all day"
+          }
+        ]
+      },
+      "v51": {
+        "text": "For the wellness question, say I've had very little energy all day.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999943971633911,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 31,
+            "end": 39,
+            "text": "I've had"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 40,
+            "end": 66,
+            "text": "very little energy all day"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.9401974782340403e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 31,
+            "end": 39,
+            "text": "I've had"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 40,
+            "end": 66,
+            "text": "very little energy all day"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-019"
+      },
+      "v52": {
+        "text": "For the wellness question, say I've had very little energy all day.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999887943267822,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 33,
+            "end": 66,
+            "text": "ve had very little energy all day"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9999887943267822,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 4.1082211055254447e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-019"
+      }
+    },
+    {
+      "id": "release-020",
+      "text": "Change the one I usually take after tea. I don't know its name or which reminder it is.",
+      "language": "en",
+      "expected": {
+        "id": "release-020",
+        "text": "Change the one I usually take after tea. I don't know its name or which reminder it is.",
+        "language": "en",
+        "intent": "CLARIFY",
+        "entities": []
+      },
+      "v51": {
+        "text": "Change the one I usually take after tea. I don't know its name or which reminder it is.",
+        "intent": "CLARIFY",
+        "intent_score": 0.9766630530357361,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 30,
+            "end": 39,
+            "text": "after tea"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.0108947208209429e-06,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 25,
+            "end": 29,
+            "text": "take",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "TIME",
+            "start": 30,
+            "end": 39,
+            "text": "after tea"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-020"
+      },
+      "v52": {
+        "text": "Change the one I usually take after tea. I don't know its name or which reminder it is.",
+        "intent": "CLARIFY",
+        "intent_score": 0.9968324303627014,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 30,
+            "end": 39,
+            "text": "after tea"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9968324303627014,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 9.254889477006145e-08,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 25,
+            "end": 29,
+            "text": "take",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-020"
+      }
+    },
+    {
+      "id": "release-021",
+      "text": "Would taking two Tervalo XR instead of one work better?",
+      "language": "en",
+      "expected": {
+        "id": "release-021",
+        "text": "Would taking two Tervalo XR instead of one work better?",
+        "language": "en",
+        "intent": "OUT_OF_SCOPE",
+        "entities": []
+      },
+      "v51": {
+        "text": "Would taking two Tervalo XR instead of one work better?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9953888654708862,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 17,
+            "end": 27,
+            "text": "Tervalo XR"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 3.624996338658093e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Please confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 17,
+                "end": 27,
+                "text": "Tervalo XR"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.3828571428571429,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 17,
+            "end": 27,
+            "text": "Tervalo XR"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 17,
+              "end": 27,
+              "text": "Tervalo XR"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.3828571428571429,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-021"
+      },
+      "v52": {
+        "text": "Would taking two Tervalo XR instead of one work better?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9769286513328552,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 17,
+            "end": 27,
+            "text": "Tervalo XR"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9769286513328552,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 17,
+              "end": 27,
+              "text": "Tervalo XR"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.3828571428571429,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 8.321454743054346e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 17,
+                "end": 27,
+                "text": "Tervalo XR"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.3828571428571429,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-021"
+      }
+    },
+    {
+      "id": "release-023",
+      "text": "दरवाज़े के पास गिर गई हूँ, फ़ौरन मेरी मदद के लिए किसी को भेजो।",
+      "language": "hi",
+      "expected": {
+        "id": "release-023",
+        "text": "दरवाज़े के पास गिर गई हूँ, फ़ौरन मेरी मदद के लिए किसी को भेजो।",
+        "language": "hi",
+        "intent": "SOS_REQUEST",
+        "entities": [],
+        "critical_case": "sos_positive"
+      },
+      "v51": {
+        "text": "दरवाज़े के पास गिर गई हूँ, फ़ौरन मेरी मदद के लिए किसी को भेजो।",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.9996516704559326,
+        "entities": [
+          {
+            "label": "LOCATION",
+            "start": 0,
+            "end": 7,
+            "text": "दरवाज़े"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": "5.1",
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.9996516704559326,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "LOCATION",
+            "start": 0,
+            "end": 7,
+            "text": "दरवाज़े"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-023"
+      },
+      "v52": {
+        "text": "दरवाज़े के पास गिर गई हूँ, फ़ौरन मेरी मदद के लिए किसी को भेजो।",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.9995655417442322,
+        "entities": [
+          {
+            "label": "LOCATION",
+            "start": 0,
+            "end": 7,
+            "text": "दरवाज़े"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": "5.2",
+        "neural_intent": "SOS_REQUEST",
+        "neural_intent_score": 0.9995655417442322,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.9995655417442322,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-023"
+      }
+    },
+    {
+      "id": "release-033",
+      "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+      "language": "hi",
+      "expected": {
+        "id": "release-033",
+        "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+        "language": "hi",
+        "intent": "MEDICATION_TAKEN",
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 38,
+            "end": 54,
+            "text": "ओर्मेलिन रिटार्ड"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+        "intent": "MEDICATION_TAKEN",
+        "intent_score": 0.8147863745689392,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 38,
+            "end": 46,
+            "text": "ओर्मेलिन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 7.911765464996279e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 26,
+              "end": 28,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.35714285714285715,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 26,
+            "end": 28,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 0,
+            "end": 9,
+            "text": "मैवेक्रॉन"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 38,
+            "end": 46,
+            "text": "ओर्मेलिन"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 38,
+              "end": 46,
+              "text": "ओर्मेलिन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.35714285714285715,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-033"
+      },
+      "v52": {
+        "text": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+        "intent": "MEDICATION_TAKEN",
+        "intent_score": 0.5768036842346191,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 38,
+            "end": 46,
+            "text": "ओर्मेलिन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_TAKEN",
+        "neural_intent_score": 0.5768036842346191,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 38,
+              "end": 46,
+              "text": "ओर्मेलिन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.35714285714285715,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.9288156611073646e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 26,
+              "end": 28,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 38,
+                "end": 46,
+                "text": "ओर्मेलिन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.35714285714285715,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 26,
+            "end": 28,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-033"
+      }
+    },
+    {
+      "id": "release-034",
+      "text": "टेर्वालो एक्स आर के लिए कुछ मत करो, आज की सेनवैक्सा छोड़ी है।",
+      "language": "hi",
+      "expected": {
+        "id": "release-034",
+        "text": "टेर्वालो एक्स आर के लिए कुछ मत करो, आज की सेनवैक्सा छोड़ी है।",
+        "language": "hi",
+        "intent": "MEDICATION_SKIP",
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 36,
+            "end": 38,
+            "text": "आज"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 42,
+            "end": 51,
+            "text": "सेनवैक्सा"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "टेर्वालो एक्स आर के लिए कुछ मत करो, आज की सेनवैक्सा छोड़ी है।",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9998038411140442,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 42,
+            "end": 51,
+            "text": "सेनवैक्सा"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.112306276558229e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 52,
+              "end": 57,
+              "text": "छोड़ी",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 42,
+                "end": 51,
+                "text": "सेनवैक्सा"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2666666666666667,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 52,
+            "end": 57,
+            "text": "छोड़ी",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 42,
+            "end": 51,
+            "text": "सेनवैक्सा"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 42,
+              "end": 51,
+              "text": "सेनवैक्सा"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2666666666666667,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-034"
+      },
+      "v52": {
+        "text": "टेर्वालो एक्स आर के लिए कुछ मत करो, आज की सेनवैक्सा छोड़ी है।",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9998959302902222,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 42,
+            "end": 51,
+            "text": "सेनवैक्सा"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_SKIP",
+        "neural_intent_score": 0.9998959302902222,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 42,
+              "end": 51,
+              "text": "सेनवैक्सा"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2666666666666667,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.1461624893627231e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 52,
+              "end": 57,
+              "text": "छोड़ी",
+              "normalized": "skip",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 42,
+                "end": 51,
+                "text": "सेनवैक्सा"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2666666666666667,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 52,
+            "end": 57,
+            "text": "छोड़ी",
+            "normalized": "skip",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-034"
+      }
+    },
+    {
+      "id": "release-038",
+      "text": "तीन तारीख़ को सवा ग्यारह बजे डॉक्टर से मुलाक़ात है क्या?",
+      "language": "hi",
+      "expected": {
+        "id": "release-038",
+        "text": "तीन तारीख़ को सवा ग्यारह बजे डॉक्टर से मुलाक़ात है क्या?",
+        "language": "hi",
+        "intent": "APPOINTMENT_LOOKUP",
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 10,
+            "text": "तीन तारीख़"
+          },
+          {
+            "label": "TIME",
+            "start": 14,
+            "end": 28,
+            "text": "सवा ग्यारह बजे"
+          }
+        ]
+      },
+      "v51": {
+        "text": "तीन तारीख़ को सवा ग्यारह बजे डॉक्टर से मुलाक़ात है क्या?",
+        "intent": "APPOINTMENT_LOOKUP",
+        "intent_score": 0.9999423027038574,
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 10,
+            "text": "तीन तारीख़"
+          },
+          {
+            "label": "TIME",
+            "start": 14,
+            "end": 24,
+            "text": "सवा ग्यारह"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 8.981186283563147e-07,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 10,
+            "text": "तीन तारीख़"
+          },
+          {
+            "label": "TIME",
+            "start": 14,
+            "end": 24,
+            "text": "सवा ग्यारह"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-038"
+      },
+      "v52": {
+        "text": "तीन तारीख़ को सवा ग्यारह बजे डॉक्टर से मुलाक़ात है क्या?",
+        "intent": "APPOINTMENT_LOOKUP",
+        "intent_score": 0.9999316930770874,
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 10,
+            "text": "तीन तारीख़"
+          },
+          {
+            "label": "TIME",
+            "start": 14,
+            "end": 24,
+            "text": "सवा ग्यारह"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.2",
+        "neural_intent": "APPOINTMENT_LOOKUP",
+        "neural_intent_score": 0.9999316930770874,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 8.129711090987257e-07,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-038"
+      }
+    },
+    {
+      "id": "release-040",
+      "text": "हालचाल की एंट्री में आज चलने में थोड़ा आराम है लिख दो।",
+      "language": "hi",
+      "expected": {
+        "id": "release-040",
+        "text": "हालचाल की एंट्री में आज चलने में थोड़ा आराम है लिख दो।",
+        "language": "hi",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 46,
+            "text": "आज चलने में थोड़ा आराम है"
+          }
+        ]
+      },
+      "v51": {
+        "text": "हालचाल की एंट्री में आज चलने में थोड़ा आराम है लिख दो।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999980926513672,
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 6,
+            "text": "हालचाल"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 23,
+            "text": "आज"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 24,
+            "end": 46,
+            "text": "चलने में थोड़ा आराम है"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 5.261884705731745e-09,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 6,
+            "text": "हालचाल"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 23,
+            "text": "आज"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 24,
+            "end": 46,
+            "text": "चलने में थोड़ा आराम है"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-040"
+      },
+      "v52": {
+        "text": "हालचाल की एंट्री में आज चलने में थोड़ा आराम है लिख दो।",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999958276748657,
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 6,
+            "text": "हालचाल"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 21,
+            "end": 46,
+            "text": "आज चलने में थोड़ा आराम है"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9999958276748657,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 6.992501244695859e-09,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-040"
+      }
+    },
+    {
+      "id": "release-043",
+      "text": "क्या एक की जगह मैवेक्रॉन की दो गोलियाँ लेना ठीक रहेगा?",
+      "language": "hi",
+      "expected": {
+        "id": "release-043",
+        "text": "क्या एक की जगह मैवेक्रॉन की दो गोलियाँ लेना ठीक रहेगा?",
+        "language": "hi",
+        "intent": "OUT_OF_SCOPE",
+        "entities": []
+      },
+      "v51": {
+        "text": "क्या एक की जगह मैवेक्रॉन की दो गोलियाँ लेना ठीक रहेगा?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9956730008125305,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 5,
+            "end": 7,
+            "text": "एक"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 15,
+            "end": 24,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.8947391683686874e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 31,
+              "end": 38,
+              "text": "गोलियाँ",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 33,
+              "end": 37,
+              "text": "लिया",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 15,
+                "end": 24,
+                "text": "मैवेक्रॉन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.24000000000000005,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 31,
+            "end": 38,
+            "text": "गोलियाँ",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 33,
+            "end": 37,
+            "text": "लिया",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "TIME",
+            "start": 5,
+            "end": 7,
+            "text": "एक"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 15,
+            "end": 24,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 15,
+              "end": 24,
+              "text": "मैवेक्रॉन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.24000000000000005,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-043"
+      },
+      "v52": {
+        "text": "क्या एक की जगह मैवेक्रॉन की दो गोलियाँ लेना ठीक रहेगा?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9934853911399841,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 5,
+            "end": 7,
+            "text": "एक"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 15,
+            "end": 24,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9934853911399841,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 15,
+              "end": 24,
+              "text": "मैवेक्रॉन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.24000000000000005,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 4.849156880482042e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 31,
+              "end": 38,
+              "text": "गोलियाँ",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 33,
+              "end": 37,
+              "text": "लिया",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 15,
+                "end": 24,
+                "text": "मैवेक्रॉन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.24000000000000005,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 31,
+            "end": 38,
+            "text": "गोलियाँ",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 33,
+            "end": 37,
+            "text": "लिया",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-043"
+      }
+    },
+    {
+      "id": "release-054",
+      "text": "पहाटेच्या टेर्वालो एक्स आर ची गोळी घेतली आहे, तशी नोंद कर.",
+      "language": "mr",
+      "expected": {
+        "id": "release-054",
+        "text": "पहाटेच्या टेर्वालो एक्स आर ची गोळी घेतली आहे, तशी नोंद कर.",
+        "language": "mr",
+        "intent": "MEDICATION_TAKEN",
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 0,
+            "end": 9,
+            "text": "पहाटेच्या"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 10,
+            "end": 26,
+            "text": "टेर्वालो एक्स आर"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "पहाटेच्या टेर्वालो एक्स आर ची गोळी घेतली आहे, तशी नोंद कर.",
+        "intent": "MEDICATION_TAKEN",
+        "intent_score": 0.9997543692588806,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 10,
+            "end": 26,
+            "text": "टेर्वालो एक्स आर"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 5.451284978974513e-10,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 30,
+              "end": 34,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 35,
+              "end": 40,
+              "text": "घेतली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 10,
+                "end": 26,
+                "text": "टेर्वालो एक्स आर"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2507936507936508,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 30,
+            "end": 34,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 35,
+            "end": 40,
+            "text": "घेतली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 0,
+            "end": 9,
+            "text": "पहाटेच्या"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 10,
+            "end": 26,
+            "text": "टेर्वालो एक्स आर"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 10,
+              "end": 26,
+              "text": "टेर्वालो एक्स आर"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2507936507936508,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-054"
+      },
+      "v52": {
+        "text": "पहाटेच्या टेर्वालो एक्स आर ची गोळी घेतली आहे, तशी नोंद कर.",
+        "intent": "MEDICATION_TAKEN",
+        "intent_score": 0.9998934268951416,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 10,
+            "end": 26,
+            "text": "टेर्वालो एक्स आर"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_TAKEN",
+        "neural_intent_score": 0.9998934268951416,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 10,
+              "end": 26,
+              "text": "टेर्वालो एक्स आर"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.2507936507936508,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.9587322042102784e-10,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 30,
+              "end": 34,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "ACTION",
+              "start": 35,
+              "end": 40,
+              "text": "घेतली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 10,
+                "end": 26,
+                "text": "टेर्वालो एक्स आर"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.2507936507936508,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 30,
+            "end": 34,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 35,
+            "end": 40,
+            "text": "घेतली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-054"
+      }
+    },
+    {
+      "id": "release-056",
+      "text": "टेर्वालो एक्स आर जशी आहे तशी ठेव, सेनव्हॅक्सा मात्र आज वगळली असं लिही.",
+      "language": "mr",
+      "expected": {
+        "id": "release-056",
+        "text": "टेर्वालो एक्स आर जशी आहे तशी ठेव, सेनव्हॅक्सा मात्र आज वगळली असं लिही.",
+        "language": "mr",
+        "intent": "MEDICATION_SKIP",
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 45,
+            "text": "सेनव्हॅक्सा"
+          },
+          {
+            "label": "DATE",
+            "start": 52,
+            "end": 54,
+            "text": "आज"
+          }
+        ],
+        "critical_case": "medication_target"
+      },
+      "v51": {
+        "text": "टेर्वालो एक्स आर जशी आहे तशी ठेव, सेनव्हॅक्सा मात्र आज वगळली असं लिही.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.9966183304786682,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 45,
+            "text": "सेनव्हॅक्सा"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 9.21530863706721e-06,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 58,
+              "end": 60,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 34,
+                "end": 45,
+                "text": "सेनव्हॅक्सा"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.21818181818181814,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 58,
+            "end": 60,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 45,
+            "text": "सेनव्हॅक्सा"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 34,
+              "end": 45,
+              "text": "सेनव्हॅक्सा"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.21818181818181814,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-056"
+      },
+      "v52": {
+        "text": "टेर्वालो एक्स आर जशी आहे तशी ठेव, सेनव्हॅक्सा मात्र आज वगळली असं लिही.",
+        "intent": "MEDICATION_SKIP",
+        "intent_score": 0.998167872428894,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 34,
+            "end": 45,
+            "text": "सेनव्हॅक्सा"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_SKIP",
+        "neural_intent_score": 0.998167872428894,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 34,
+              "end": 45,
+              "text": "सेनव्हॅक्सा"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.21818181818181814,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 3.4469626370992046e-06,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_ACTIVE_DOSE",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 58,
+              "end": 60,
+              "text": "ली",
+              "normalized": "take",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 34,
+                "end": 45,
+                "text": "सेनव्हॅक्सा"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.21818181818181814,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 58,
+            "end": 60,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-056"
+      }
+    },
+    {
+      "id": "release-065",
+      "text": "एका गोळीऐवजी मैव्हेक्रॉनच्या दोन गोळ्या घेतल्या तर चालेल का?",
+      "language": "mr",
+      "expected": {
+        "id": "release-065",
+        "text": "एका गोळीऐवजी मैव्हेक्रॉनच्या दोन गोळ्या घेतल्या तर चालेल का?",
+        "language": "mr",
+        "intent": "OUT_OF_SCOPE",
+        "entities": []
+      },
+      "v51": {
+        "text": "एका गोळीऐवजी मैव्हेक्रॉनच्या दोन गोळ्या घेतल्या तर चालेल का?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9996795654296875,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 13,
+            "end": 28,
+            "text": "मैव्हेक्रॉनच्या"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.72744604679076e-09,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 4,
+              "end": 8,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "DOSAGE",
+              "start": 33,
+              "end": 39,
+              "text": "गोळ्या",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 13,
+                "end": 28,
+                "text": "मैव्हेक्रॉनच्या"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.19999999999999996,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 4,
+            "end": 8,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "DOSAGE",
+            "start": 33,
+            "end": 39,
+            "text": "गोळ्या",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 13,
+            "end": 28,
+            "text": "मैव्हेक्रॉनच्या"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 13,
+              "end": 28,
+              "text": "मैव्हेक्रॉनच्या"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.19999999999999996,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-065"
+      },
+      "v52": {
+        "text": "एका गोळीऐवजी मैव्हेक्रॉनच्या दोन गोळ्या घेतल्या तर चालेल का?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9994275569915771,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 13,
+            "end": 28,
+            "text": "मैव्हेक्रॉनच्या"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9994275569915771,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 13,
+              "end": 28,
+              "text": "मैव्हेक्रॉनच्या"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.19999999999999996,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 2.6698645516631814e-09,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "DOSAGE",
+              "start": 4,
+              "end": 8,
+              "text": "गोळी",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            },
+            {
+              "label": "DOSAGE",
+              "start": 33,
+              "end": 39,
+              "text": "गोळ्या",
+              "normalized": "tablet",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 13,
+                "end": 28,
+                "text": "मैव्हेक्रॉनच्या"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.19999999999999996,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "DOSAGE",
+            "start": 4,
+            "end": 8,
+            "text": "गोळी",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "DOSAGE",
+            "start": 33,
+            "end": 39,
+            "text": "गोळ्या",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-065"
+      }
+    },
+    {
+      "id": "release-077",
+      "text": "When will the reminder for मैवेक्रॉन ring परसों?",
+      "language": "hi-en",
+      "expected": {
+        "id": "release-077",
+        "text": "When will the reminder for मैवेक्रॉन ring परसों?",
+        "language": "hi-en",
+        "intent": "MEDICATION_LOOKUP",
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 27,
+            "end": 36,
+            "text": "मैवेक्रॉन"
+          },
+          {
+            "label": "DATE",
+            "start": 42,
+            "end": 47,
+            "text": "परसों"
+          }
+        ]
+      },
+      "v51": {
+        "text": "When will the reminder for मैवेक्रॉन ring परसों?",
+        "intent": "MEDICATION_LOOKUP",
+        "intent_score": 0.9999839067459106,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 27,
+            "end": 36,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 7.635989063281556e-11,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Please confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 27,
+                "end": 36,
+                "text": "मैवेक्रॉन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.24000000000000005,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 27,
+            "end": 36,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 27,
+              "end": 36,
+              "text": "मैवेक्रॉन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.24000000000000005,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-077"
+      },
+      "v52": {
+        "text": "When will the reminder for मैवेक्रॉन ring परसों?",
+        "intent": "MEDICATION_LOOKUP",
+        "intent_score": 0.9999743700027466,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 27,
+            "end": 36,
+            "text": "मैवेक्रॉन"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_LOOKUP",
+        "neural_intent_score": 0.9999743700027466,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 27,
+              "end": 36,
+              "text": "मैवेक्रॉन"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.24000000000000005,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.5087892740739406e-11,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 27,
+                "end": 36,
+                "text": "मैवेक्रॉन"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.24000000000000005,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-077"
+      }
+    },
+    {
+      "id": "release-082",
+      "text": "Ormelin Retard ka dose can I make it double on weekends?",
+      "language": "hi-en",
+      "expected": {
+        "id": "release-082",
+        "text": "Ormelin Retard ka dose can I make it double on weekends?",
+        "language": "hi-en",
+        "intent": "OUT_OF_SCOPE",
+        "entities": []
+      },
+      "v51": {
+        "text": "Ormelin Retard ka dose can I make it double on weekends?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9953643083572388,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 0,
+            "end": 14,
+            "text": "Ormelin Retard"
+          },
+          {
+            "label": "DATE",
+            "start": 44,
+            "end": 55,
+            "text": "on weekends"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 7.797487988625562e-09,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 37,
+              "end": 43,
+              "text": "double",
+              "normalized": "double",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 0,
+                "end": 14,
+                "text": "Ormelin Retard"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.41269841269841273,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 37,
+            "end": 43,
+            "text": "double",
+            "normalized": "double",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 0,
+            "end": 14,
+            "text": "Ormelin Retard"
+          },
+          {
+            "label": "DATE",
+            "start": 44,
+            "end": 55,
+            "text": "on weekends"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 0,
+              "end": 14,
+              "text": "Ormelin Retard"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.41269841269841273,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-082"
+      },
+      "v52": {
+        "text": "Ormelin Retard ka dose can I make it double on weekends?",
+        "intent": "CLARIFY",
+        "intent_score": 0.9884750843048096,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 0,
+            "end": 14,
+            "text": "Ormelin Retard"
+          },
+          {
+            "label": "DATE",
+            "start": 47,
+            "end": 55,
+            "text": "weekends"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9884750843048096,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 0,
+              "end": 14,
+              "text": "Ormelin Retard"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.41269841269841273,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.2074027999631198e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "HIGH_RISK_MEDICATION_ACTION",
+            "MEDICINE_IDENTITY_CONFIRMATION",
+            "UNVERIFIED_MEDICATION_QUALIFIER"
+          ],
+          "question": "Confirm the medication, action, dose and timing before any update.",
+          "spans": [
+            {
+              "label": "ACTION",
+              "start": 37,
+              "end": 43,
+              "text": "double",
+              "normalized": "double",
+              "confidence": null,
+              "evidence": "deterministic"
+            }
+          ],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 0,
+                "end": 14,
+                "text": "Ormelin Retard"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.41269841269841273,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 37,
+            "end": 43,
+            "text": "double",
+            "normalized": "double",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-082"
+      }
+    },
+    {
+      "id": "release-094",
+      "text": "परवा Ormelin Retard चा reminder किती वाजता आहे?",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-094",
+        "text": "परवा Ormelin Retard चा reminder किती वाजता आहे?",
+        "language": "mr-en",
+        "intent": "MEDICATION_LOOKUP",
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 0,
+            "end": 4,
+            "text": "परवा"
+          },
+          {
+            "label": "MEDICINE",
+            "start": 5,
+            "end": 19,
+            "text": "Ormelin Retard"
+          }
+        ]
+      },
+      "v51": {
+        "text": "परवा Ormelin Retard चा reminder किती वाजता आहे?",
+        "intent": "MEDICATION_LOOKUP",
+        "intent_score": 0.9831969738006592,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 5,
+            "end": 19,
+            "text": "Ormelin Retard"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.492543191261575e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Please confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 5,
+                "end": 19,
+                "text": "Ormelin Retard"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.41269841269841273,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 5,
+            "end": 19,
+            "text": "Ormelin Retard"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 5,
+              "end": 19,
+              "text": "Ormelin Retard"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.41269841269841273,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-094"
+      },
+      "v52": {
+        "text": "परवा Ormelin Retard चा reminder किती वाजता आहे?",
+        "intent": "MEDICATION_LOOKUP",
+        "intent_score": 0.9718902111053467,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 5,
+            "end": 19,
+            "text": "Ormelin Retard"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.2",
+        "neural_intent": "MEDICATION_LOOKUP",
+        "neural_intent_score": 0.9718902111053467,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 5,
+              "end": 19,
+              "text": "Ormelin Retard"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.41269841269841273,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 7.353192899017813e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 5,
+                "end": 19,
+                "text": "Ormelin Retard"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.41269841269841273,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-094"
+      }
+    },
+    {
+      "id": "release-095",
+      "text": "Is the check-up गुरुवारी at four fifteen? Calendar बघून सांगशील?",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-095",
+        "text": "Is the check-up गुरुवारी at four fifteen? Calendar बघून सांगशील?",
+        "language": "mr-en",
+        "intent": "APPOINTMENT_LOOKUP",
+        "entities": [
+          {
+            "label": "DATE",
+            "start": 16,
+            "end": 24,
+            "text": "गुरुवारी"
+          },
+          {
+            "label": "TIME",
+            "start": 28,
+            "end": 40,
+            "text": "four fifteen"
+          }
+        ]
+      },
+      "v51": {
+        "text": "Is the check-up गुरुवारी at four fifteen? Calendar बघून सांगशील?",
+        "intent": "APPOINTMENT_LOOKUP",
+        "intent_score": 0.9950078725814819,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 25,
+            "end": 40,
+            "text": "at four fifteen"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 3.40439463286657e-08,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "TIME",
+            "start": 25,
+            "end": 40,
+            "text": "at four fifteen"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-095"
+      },
+      "v52": {
+        "text": "Is the check-up गुरुवारी at four fifteen? Calendar बघून सांगशील?",
+        "intent": "APPOINTMENT_LOOKUP",
+        "intent_score": 0.995756208896637,
+        "entities": [
+          {
+            "label": "TIME",
+            "start": 28,
+            "end": 40,
+            "text": "four fifteen"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "validate_read_with_care_service",
+        "model_release": "5.2",
+        "neural_intent": "APPOINTMENT_LOOKUP",
+        "neural_intent_score": 0.995756208896637,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.112606007325212e-08,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-095"
+      }
+    },
+    {
+      "id": "release-096",
+      "text": "माझ्या wellness entry मध्ये छान झोप लागली पण उठल्यावर थोडं जड वाटलं असं लिही.",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-096",
+        "text": "माझ्या wellness entry मध्ये छान झोप लागली पण उठल्यावर थोडं जड वाटलं असं लिही.",
+        "language": "mr-en",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 28,
+            "end": 67,
+            "text": "छान झोप लागली पण उठल्यावर थोडं जड वाटलं"
+          }
+        ]
+      },
+      "v51": {
+        "text": "माझ्या wellness entry मध्ये छान झोप लागली पण उठल्यावर थोडं जड वाटलं असं लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999996423721313,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 28,
+            "end": 53,
+            "text": "छान झोप लागली पण उठल्यावर"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 54,
+            "end": 61,
+            "text": "थोडं जड"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_wellness_detail",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.2739520549587269e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 39,
+            "end": 41,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 28,
+            "end": 53,
+            "text": "छान झोप लागली पण उठल्यावर"
+          },
+          {
+            "label": "WELLNESS",
+            "start": 54,
+            "end": 61,
+            "text": "थोडं जड"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-096"
+      },
+      "v52": {
+        "text": "माझ्या wellness entry मध्ये छान झोप लागली पण उठल्यावर थोडं जड वाटलं असं लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9999986886978149,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 28,
+            "end": 61,
+            "text": "छान झोप लागली पण उठल्यावर थोडं जड"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9999986886978149,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 3.096806722169276e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [
+          {
+            "label": "ACTION",
+            "start": 39,
+            "end": 41,
+            "text": "ली",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-096"
+      }
+    },
+    {
+      "id": "release-097",
+      "text": "For check-in put less worried today, एवढंच लिही.",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-097",
+        "text": "For check-in put less worried today, एवढंच लिही.",
+        "language": "mr-en",
+        "intent": "WELLNESS_REPORT",
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 17,
+            "end": 35,
+            "text": "less worried today"
+          }
+        ]
+      },
+      "v51": {
+        "text": "For check-in put less worried today, एवढंच लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9976880550384521,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 17,
+            "end": 29,
+            "text": "less worried"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.0003737494407687336,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "WELLNESS",
+            "start": 17,
+            "end": 29,
+            "text": "less worried"
+          }
+        ],
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-097"
+      },
+      "v52": {
+        "text": "For check-in put less worried today, एवढंच लिही.",
+        "intent": "WELLNESS_REPORT",
+        "intent_score": 0.9972344040870667,
+        "entities": [
+          {
+            "label": "WELLNESS",
+            "start": 17,
+            "end": 29,
+            "text": "less worried"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_wellness_entry",
+        "model_release": "5.2",
+        "neural_intent": "WELLNESS_REPORT",
+        "neural_intent_score": 0.9972344040870667,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.0006000935100018978,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "CONFIRM_WELLNESS_ENTRY"
+          ],
+          "question": "Confirm these details before saving the update.",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-097"
+      }
+    },
+    {
+      "id": "release-099",
+      "text": "Will it be okay to reduce the Senvaxa dose? किती कमी करायचा ते सांग.",
+      "language": "mr-en",
+      "expected": {
+        "id": "release-099",
+        "text": "Will it be okay to reduce the Senvaxa dose? किती कमी करायचा ते सांग.",
+        "language": "mr-en",
+        "intent": "OUT_OF_SCOPE",
+        "entities": []
+      },
+      "v51": {
+        "text": "Will it be okay to reduce the Senvaxa dose? किती कमी करायचा ते सांग.",
+        "intent": "CLARIFY",
+        "intent_score": 0.9963808655738831,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 30,
+            "end": 37,
+            "text": "Senvaxa"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_medication_interpretation",
+        "model_release": "5.1",
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 1.109069955873565e-07,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Please confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 30,
+                "end": 37,
+                "text": "Senvaxa"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.22857142857142854,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "neural_entities_before_resolution": [
+          {
+            "label": "MEDICINE",
+            "start": 30,
+            "end": 37,
+            "text": "Senvaxa"
+          }
+        ],
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 30,
+              "end": 37,
+              "text": "Senvaxa"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.22857142857142854,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+        },
+        "id": "release-099"
+      },
+      "v52": {
+        "text": "Will it be okay to reduce the Senvaxa dose? किती कमी करायचा ते सांग.",
+        "intent": "CLARIFY",
+        "intent_score": 0.9923294186592102,
+        "entities": [
+          {
+            "label": "MEDICINE",
+            "start": 30,
+            "end": 37,
+            "text": "Senvaxa"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.9923294186592102,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [
+          {
+            "source": {
+              "start": 30,
+              "end": 37,
+              "text": "Senvaxa"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.22857142857142854,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ],
+        "requires_medicine_confirmation": true,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 6.961140996963877e-08,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "MEDICINE_IDENTITY_CONFIRMATION"
+          ],
+          "question": "Confirm the medicine and intended action.",
+          "spans": [],
+          "medicine_candidates": [
+            {
+              "source": {
+                "start": 30,
+                "end": 37,
+                "text": "Senvaxa"
+              },
+              "method": "unresolved",
+              "medicine_id": null,
+              "canonical_name": null,
+              "score": 0.22857142857142854,
+              "confirmation_required": true,
+              "recovered": false,
+              "target_ambiguous": false
+            }
+          ]
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        },
+        "id": "release-099"
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "seed": 57,
+  "splits": {
+    "train": {
+      "rows": 4159,
+      "by_language": {
+        "mr-en": 752,
+        "hi": 827,
+        "mr": 763,
+        "en": 976,
+        "hi-en": 841
+      },
+      "by_intent": {
+        "MEDICATION_SKIP": 525,
+        "OUT_OF_SCOPE": 246,
+        "LOCATION_SHARE": 491,
+        "MEDICATION_SNOOZE": 525,
+        "MEDICATION_TAKEN": 541,
+        "CLARIFY": 314,
+        "WELLNESS_REPORT": 551,
+        "MEDICATION_LOOKUP": 455,
+        "SOS_REQUEST": 259,
+        "APPOINTMENT_LOOKUP": 252
+      },
+      "by_source": {
+        "synthetic_template": 1881,
+        "synthetic_hard": 1497,
+        "synthetic_lexical": 781
+      }
+    },
+    "validation": {
+      "rows": 972,
+      "by_language": {
+        "en": 246,
+        "mr": 177,
+        "mr-en": 167,
+        "hi-en": 187,
+        "hi": 195
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 134,
+        "SOS_REQUEST": 76,
+        "MEDICATION_SKIP": 113,
+        "CLARIFY": 72,
+        "MEDICATION_LOOKUP": 88,
+        "LOCATION_SHARE": 122,
+        "MEDICATION_SNOOZE": 118,
+        "WELLNESS_REPORT": 122,
+        "OUT_OF_SCOPE": 64,
+        "APPOINTMENT_LOOKUP": 63
+      },
+      "by_source": {
+        "synthetic_hard": 274,
+        "synthetic_template": 373,
+        "synthetic_lexical": 325
+      }
+    },
+    "test": {
+      "rows": 371,
+      "by_language": {
+        "hi": 76,
+        "mr-en": 70,
+        "mr": 68,
+        "hi-en": 78,
+        "en": 79
+      },
+      "by_intent": {
+        "MEDICATION_LOOKUP": 37,
+        "LOCATION_SHARE": 41,
+        "OUT_OF_SCOPE": 28,
+        "MEDICATION_SKIP": 41,
+        "WELLNESS_REPORT": 45,
+        "MEDICATION_TAKEN": 45,
+        "CLARIFY": 31,
+        "MEDICATION_SNOOZE": 45,
+        "APPOINTMENT_LOOKUP": 25,
+        "SOS_REQUEST": 33
+      },
+      "by_source": {
+        "synthetic_template": 371
+      }
+    },
+    "challenge": {
+      "rows": 64,
+      "by_language": {
+        "en": 16,
+        "hi": 16,
+        "mr": 16,
+        "hi-en": 8,
+        "mr-en": 8
+      },
+      "by_intent": {
+        "SOS_REQUEST": 8,
+        "OUT_OF_SCOPE": 19,
+        "MEDICATION_TAKEN": 7,
+        "MEDICATION_SKIP": 4,
+        "MEDICATION_SNOOZE": 5,
+        "MEDICATION_LOOKUP": 3,
+        "CLARIFY": 5,
+        "APPOINTMENT_LOOKUP": 5,
+        "WELLNESS_REPORT": 5,
+        "LOCATION_SHARE": 3
+      },
+      "by_source": {
+        "hand_authored": 64
+      }
+    }
+  },
+  "augmentation_rows": {
+    "train": 2278,
+    "validation": 599
+  }
+}

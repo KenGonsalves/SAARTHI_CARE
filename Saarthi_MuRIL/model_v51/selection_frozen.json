@@ -1,0 +1,131 @@
+{
+  "selected": {
+    "version": "5.1",
+    "model_release": "5.1",
+    "architecture": "JointMuRILV5",
+    "base_model": "google/muril-base-cased",
+    "base_revision": "afd9f36c7923d54e97903922ff1b260d091d202f",
+    "tail_layers": 4,
+    "max_length": 128,
+    "intents": [
+      "MEDICATION_TAKEN",
+      "MEDICATION_SKIP",
+      "MEDICATION_SNOOZE",
+      "APPOINTMENT_LOOKUP",
+      "WELLNESS_REPORT",
+      "LOCATION_SHARE",
+      "SOS_REQUEST",
+      "MEDICATION_LOOKUP",
+      "CLARIFY",
+      "OUT_OF_SCOPE"
+    ],
+    "bio_labels": [
+      "O",
+      "B-MEDICINE",
+      "I-MEDICINE",
+      "B-DATE",
+      "I-DATE",
+      "B-TIME",
+      "I-TIME",
+      "B-DURATION",
+      "I-DURATION",
+      "B-WELLNESS",
+      "I-WELLNESS",
+      "B-CAREGIVER",
+      "I-CAREGIVER",
+      "B-LOCATION",
+      "I-LOCATION"
+    ],
+    "verification_labels": [
+      "O",
+      "B-ACTION",
+      "I-ACTION",
+      "B-DOSAGE",
+      "I-DOSAGE",
+      "B-FREQUENCY",
+      "I-FREQUENCY"
+    ],
+    "deploy_default": "tuned.safetensors",
+    "trained_verification_head": true,
+    "target_margin": 0.5,
+    "sos_immediate_threshold": 0.85,
+    "sos_confirmation_threshold": 0.35,
+    "medication_confidence_threshold": 0.8,
+    "safety": {
+      "immediate_threshold": 0.85,
+      "confirm_threshold": 0.35,
+      "medication_token_threshold": 0.8
+    },
+    "sos_positive_loss_weight": 8.0,
+    "warm_start_sha256": "8d8df0fd096ad79d1203a73b7d0770cf917bf6476a783b2d186f289a4aad2466",
+    "selection_split": "validation_only",
+    "preview_only": true,
+    "confirmation_required": true,
+    "calibration_required": true,
+    "seed": 6151,
+    "batch_size": 32,
+    "dropout": 0.2,
+    "weight_decay": 0.05,
+    "lexicon": "medicine_lexicon.json",
+    "lexicon_sha256": "f7725c44409b1bbbc40f311ffbcd47cf3d81b701200fc202cec2c5cfe12cb453",
+    "class_sampling": "inverse_sqrt",
+    "medication_augmentation": 0.25,
+    "selected_trial": {
+      "name": "regularized",
+      "encoder_lr": 1.5e-05,
+      "epochs": 5,
+      "token_weight": 2.5
+    },
+    "selected_epoch": 5,
+    "selection_score": 0.840004202209162,
+    "torch_version": "2.7.1"
+  },
+  "trials": [
+    {
+      "name": "retention",
+      "encoder_lr": 7.5e-06,
+      "epochs": 4,
+      "token_weight": 2.5
+    },
+    {
+      "name": "regularized",
+      "encoder_lr": 1.5e-05,
+      "epochs": 5,
+      "token_weight": 2.5
+    }
+  ],
+  "sha256": {
+    "model_v51/tuned.safetensors": "8d6bc5caa14d0aaf03d48aa0d4408879d46ade008018671f5c3f3ef66303a38e",
+    "model_v51/config.json": "2b2da6b31c12a1ec51365d00bda266563d5fdd15ee84d07438a0de69991d71f9",
+    "data_v51/train.jsonl": "0352810da6bd45370cc9ee884f889a3b149649a158b8b718f22c95889e007687",
+    "data_v51/validation.jsonl": "4df2bb648e8a5a40f19b0fa190d0241bd192ca91bf44ba0b0fc5a0917e5a1cac"
+  },
+  "pretraining_verified_inputs": {
+    "data_v51/train.jsonl": "0352810da6bd45370cc9ee884f889a3b149649a158b8b718f22c95889e007687",
+    "data_v51/validation.jsonl": "4df2bb648e8a5a40f19b0fa190d0241bd192ca91bf44ba0b0fc5a0917e5a1cac",
+    "data_v51/fresh_holdout.jsonl": "e0adc119db3c126205f69a710b2993837f30c12de23fa6cd879a6aea1d4a7177",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "data_v3/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v3/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "data_v3/novel_test.jsonl": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db",
+    "data_v2/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v5/train.jsonl": "4eb32f011244126d3ad7c3319e56763942944e8275f3f587e2948c8da336274a",
+    "data_v5/validation.jsonl": "dbadcb3c2a95179f265fc0ab44a140b29454a865e01adfc4e3c7426d43023423",
+    "model_v5/tuned.safetensors": "8d8df0fd096ad79d1203a73b7d0770cf917bf6476a783b2d186f289a4aad2466",
+    "safety_router.py": "77a3d6ed60764fe7cf882f4667ff45748c7d2f2c988aedf225eb1c4a37b71bd5",
+    "data_v51/manifest.json": "d8e9ac793ce4522ba9d6877e72e6817d6cd7be1853558057b77a00ac68a009e7",
+    "data_v51/fresh_holdout_frozen.json": "940a194dfa17f6923cce0fc858d5c32af0fef1cf47ebe1f72a8a8558eb1c0690",
+    "train_v51.py": "a0e6420bf0f5bd4d870d4cb5b2f0b5fbba269d1b24e1f65ab067cfa73947348b",
+    "v51_training_utils.py": "b1b1fe4b2b6850c736fa0493cb365cce1eaaa482f1d5515339c7c80587dff31c",
+    "predict_v51.py": "ce30fa53de0a905792fdb8cffb301ebd46a86b96803b20b367cfbfea95a7690d",
+    "medicine_resolver.py": "531426dc9199c4d0c71da31e1efe06e79f6be9613393526717a88673026c32a0",
+    "resources/medicine_lexicon.json": "f7725c44409b1bbbc40f311ffbcd47cf3d81b701200fc202cec2c5cfe12cb453"
+  },
+  "holdout_inference_during_training": false,
+  "holdout_integrity_checked": true,
+  "duration_seconds": 771.3,
+  "selection_formula": ".25 intent F1 + .40 entity F1 + .25 joint + .10 medicine accuracy - .5*(8 SOS misses + false positives)/validation rows",
+  "calibration_status": "not_yet_fitted; validation-only calibration required before release"
+}

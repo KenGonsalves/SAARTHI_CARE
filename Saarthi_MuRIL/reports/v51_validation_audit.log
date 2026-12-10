@@ -1,0 +1,2 @@
+neural {"intent": 0.9205310372361991, "entity": 0.8587864167749119, "joint": 1950, "wrong": {"errors": 33, "eligible": 1204, "rate": 0.027408637873754152}, "sos": {"errors": 10, "eligible": 256, "rate": 0.0390625}}
+hybrid {"intent": 0.9205310372361991, "entity": 0.864169927333706, "joint": 1979, "wrong": {"errors": 8, "eligible": 1204, "rate": 0.006644518272425249}, "sos": {"errors": 10, "eligible": 256, "rate": 0.0390625}}

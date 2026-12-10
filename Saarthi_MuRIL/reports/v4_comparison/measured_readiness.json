@@ -1,0 +1,38 @@
+{
+  "readiness": "supervised development testing only; not ready for autonomous care or SOS decisions",
+  "fresh_holdout_rows": 280,
+  "fresh_wording_families": 14,
+  "fresh_entity_f1_v3": 0.767402376910017,
+  "fresh_entity_f1_v4": 0.8601769911504424,
+  "marathi_taken_family": {
+    "correct": 0,
+    "total": 4,
+    "predicted_intent": "MEDICATION_SKIP",
+    "unchanged_from_v3": true
+  },
+  "english_clarify_family": {
+    "correct": 0,
+    "total": 4,
+    "predicted_intent": "OUT_OF_SCOPE",
+    "unchanged_from_v3": true
+  },
+  "fresh_remaining_sos_errors": [
+    {
+      "id": "v4/fresh_permitted_map_pin/mr-en/002",
+      "text": "माझी consent आहे: अंगणाच्या पायऱ्यांवर चे coordinates असलेला update कुटुंबाच्या काळजीवाहकाला address कर.",
+      "expected_intent": "LOCATION_SHARE",
+      "v3_intent": "SOS_REQUEST",
+      "v4_intent": "SOS_REQUEST"
+    },
+    {
+      "id": "v4/fresh_present_self_rescue_request/mr-en/002",
+      "text": "Someone आत्ता इथे आलं पाहिजे: I cannot move away from where I have fallen. Help माझ्यासाठीच मागतोय.",
+      "expected_intent": "SOS_REQUEST",
+      "v3_intent": "OUT_OF_SCOPE",
+      "v4_intent": "OUT_OF_SCOPE"
+    }
+  ],
+  "regression_100_new_sos_false_positive": "release-007",
+  "regression_100_new_boundary_failure": "release-041",
+  "further_training_or_policy_tuning_after_final_evaluation": false
+}

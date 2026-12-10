@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "checkpoint": "model_v3/tuned.safetensors",
+  "examples_tested": 4,
+  "actual_checkpoint_used": true,
+  "intent_entity_and_preview_routes_verified": true,
+  "raw_json_visible": true,
+  "no_care_actions": true,
+  "ui_test_cases": 17,
+  "total_tests_passed": 59
+}

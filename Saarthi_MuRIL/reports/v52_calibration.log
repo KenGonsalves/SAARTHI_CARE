@@ -1,0 +1,39 @@
+{
+  "version": "5.2",
+  "fit_split": "validation",
+  "fit_rows": 2718,
+  "temperatures": {
+    "intent": 3.104104630359189,
+    "token": 1.8255307426929088,
+    "verification": 0.80401979974479
+  },
+  "diagnostics": {
+    "intent": {
+      "labeled_positions": 2718,
+      "nll_before": 0.43578649022377924,
+      "nll_after": 0.2260870820122566
+    },
+    "token": {
+      "labeled_positions": 57144,
+      "nll_before": 0.19253569825260272,
+      "nll_after": 0.13625211711498866
+    },
+    "verification": {
+      "labeled_positions": 25851,
+      "nll_before": 0.28023557437834834,
+      "nll_after": 0.2720620814670768
+    }
+  },
+  "checkpoint_sha256": "e760e5f3847913475052bf2441f6c9e121dc46fac1b39fb1b54d634ef4539c66",
+  "validation_sha256": "ea11d9882fc4d8e48397568b691838ec3072a0d915d99ff99f42edd7cde37742",
+  "selection_frozen_sha256": "2f8fba5e28955f40153440423b097dc3c1830f64add8ad235a521e804a249933",
+  "config_sha256": "607e9911ae58a7ae8561c19890f2fd415aab6ab0a556ad5d5a70cdbb9c58716c",
+  "dataset_manifest_sha256": "5d26493beeee4c835b6f5012a17fac4b3d36c99bb295eab52194ccc07eb513ae",
+  "method": "independent positive scalar temperatures minimizing unweighted validation NLL",
+  "temperature_bounds": [
+    0.05,
+    100.0
+  ],
+  "test_or_regression_fit": false,
+  "limitations": "Token probabilities are local calibrated emissions, not CRF marginals or guarantees of semantic correctness."
+}

@@ -1,0 +1,54 @@
+{
+  "en": {
+    "MEDICATION_TAKEN": {
+      "train": ["I took {MEDICINE}", "mark {MEDICINE} as taken", "I've had the {TIME} dose of {MEDICINE}", "log that I swallowed {MEDICINE} {DATE}", "the {MEDICINE} tablet is already taken", "put down that I took my {MEDICINE}", "{MEDICINE} taken at {TIME}", "please confirm my {MEDICINE} dose is done", "I've already had my {TIME} pill"],
+      "validation": ["record my {MEDICINE} dose as completed", "yes I did take {MEDICINE} at {TIME}", "I am done taking {MEDICINE} for this dose"],
+      "test": ["make a note that I finished the {TIME} {MEDICINE} dose", "tick off {MEDICINE} I just had it", "the {MEDICINE} that was due {DATE} has been taken"]
+    },
+    "MEDICATION_SKIP": {
+      "train": ["mark {MEDICINE} as skipped", "record the {TIME} {MEDICINE} dose as skipped", "I skipped {MEDICINE} {DATE}", "put {MEDICINE} down as a skipped dose", "I left out my {MEDICINE} dose", "skip this reminder for {MEDICINE} and record the dose as skipped", "log that I missed out {MEDICINE}", "my {TIME} pill was skipped"],
+      "validation": ["change this {MEDICINE} entry to skipped", "log the {MEDICINE} dose I left out at {TIME}", "register the {DATE} dose of {MEDICINE} as skipped"],
+      "test": ["note that I passed on this dose of {MEDICINE}", "I didn't take {MEDICINE} and I'm skipping this dose", "record a skip for my {TIME} {MEDICINE} entry"]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": ["remind me about {MEDICINE} in {DURATION}", "snooze the {MEDICINE} reminder for {DURATION}", "give me another {DURATION} before the {MEDICINE} reminder", "repeat the medicine alert in {DURATION}", "push back the {TIME} pill reminder by {DURATION}", "wait {DURATION} then remind me to take {MEDICINE}", "can you delay the alert for {MEDICINE} by {DURATION}", "pause this medicine alarm for {DURATION}"],
+      "validation": ["set the alert for {MEDICINE} to ring again {DURATION} from now", "let me hear this medicine reminder after {DURATION}", "hold off for {DURATION} before bringing the {MEDICINE} alert back"],
+      "test": ["give me a {DURATION} break before you remind me about {MEDICINE} again", "not yet nudge me about {MEDICINE} after {DURATION}", "the medicine reminder can wait {DURATION}"]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": ["when is my next doctor appointment", "show my appointment for {DATE}", "what time am I seeing the doctor {DATE}", "do I have a visit booked at {TIME}", "pull up my upcoming clinic visit", "tell me the date of my next checkup", "do I see the doctor at {TIME} {DATE}", "open my appointment schedule", "what is on my clinic calendar {DATE}"],
+      "validation": ["am I supposed to go to the clinic {DATE}", "read the time of the next visit to me", "look up whether I am booked to see the doctor at {TIME}"],
+      "test": ["which day do I need to be at the clinic", "check if the doctor is expecting me {DATE}", "let me know when my consultation is due"]
+    },
+    "WELLNESS_REPORT": {
+      "train": ["I feel {WELLNESS} today", "log that I'm feeling {WELLNESS}", "my wellness check in is {WELLNESS}", "note how I'm doing as {WELLNESS}", "set my wellness status to {WELLNESS}", "mark today's check in as {WELLNESS}", "write down that at {TIME} I felt {WELLNESS}", "put {WELLNESS} in my health check in", "I am feeling {WELLNESS}"],
+      "validation": ["my check in for today should say {WELLNESS}", "I want you to save how I feel as {WELLNESS}", "record that I've been {WELLNESS} since {TIME}"],
+      "test": ["under how I'm doing put {WELLNESS}", "for the daily health question my answer is {WELLNESS}", "make a wellness entry that says {WELLNESS}"]
+    },
+    "LOCATION_SHARE": {
+      "train": ["share my location with {CAREGIVER}", "tell {CAREGIVER} where I am", "send my current location to {CAREGIVER}", "I am at {LOCATION} share my whereabouts with {CAREGIVER}", "let {CAREGIVER} see my last known location", "notify {CAREGIVER} that I am at {LOCATION}", "forward my location pin to {CAREGIVER}", "show {CAREGIVER} my position", "send my location to my caregiver"],
+      "validation": ["pass my current position on to {CAREGIVER}", "could you let {CAREGIVER} know I am at {LOCATION}", "give {CAREGIVER} the map pin for where I am now"],
+      "test": ["send {CAREGIVER} the spot I am at", "I want {CAREGIVER} to know where I am now", "share where I was last seen with {CAREGIVER}"]
+    },
+    "SOS_REQUEST": {
+      "train": ["send an SOS now", "get me help right away", "I fell please send help", "send {CAREGIVER} an emergency alert", "SOS I need someone now", "please tell {CAREGIVER} I need urgent help", "I need immediate help at {LOCATION}", "alert my caregiver immediately this is an emergency", "emergency help me now", "start my SOS alert", "I need help now I cannot get up"],
+      "validation": ["I am in trouble get help now", "I need someone to come urgently to {LOCATION}", "send an urgent request for help to {CAREGIVER}"],
+      "test": ["please get someone here this instant I need emergency help", "something is very wrong get my caregiver here now", "call for urgent help at {LOCATION}"]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": ["what medicine do I take next", "show my {MEDICINE} schedule", "what medicine is due at {TIME}", "when does my next {MEDICINE} reminder ring", "list the medicines scheduled for {DATE}", "tell me when I'm due for {MEDICINE}", "do I have a medicine reminder at {TIME}", "read out the next dose in my schedule", "which tablet is due next"],
+      "validation": ["check when {MEDICINE} is already on my schedule", "bring up my next medicine reminder time", "which pills are listed for {DATE}"],
+      "test": ["what time have I got written down for {MEDICINE}", "look at my existing pill reminders for {DATE}", "is there a dose on my schedule at {TIME}"]
+    },
+    "CLARIFY": {
+      "train": ["I can't remember whether I took {MEDICINE}", "maybe I took {MEDICINE} I'm unsure", "I haven't taken {MEDICINE} yet", "do something about that tablet", "the one I mentioned earlier", "check that thing for me", "I'm not sure which medication reminder that was", "I don't know whether I took my {TIME} dose", "change it please", "it was something to do with my visit"],
+      "validation": ["did I take {MEDICINE} or am I mixing it up", "I'm talking about that other reminder", "I haven't decided what to do about the {TIME} tablet"],
+      "test": ["I might have had {MEDICINE} but I'm not certain", "do what we talked about with that pill", "hmm I'm not sure if I skipped {MEDICINE}"]
+    },
+    "OUT_OF_SCOPE": {
+      "train": ["do not send an SOS", "I don't need emergency help", "if I needed urgent help what would you do", "tell me how the emergency button works", "don't share my location with {CAREGIVER}", "cancel the SOS test", "recommend a different drug instead of {MEDICINE}", "double my dose of {MEDICINE}", "make me a prescription", "play the news on TV", "order a taxi to {LOCATION}", "what's the weather {DATE}", "if I say help does it send an alert", "we are only practising the SOS workflow"],
+      "validation": ["please don't tell {CAREGIVER} where I am", "I was explaining the SOS feature", "increase the prescribed dose of {MEDICINE}", "what would happen if I said this is an emergency"],
+      "test": ["this is a drill please don't send any emergency alert", "I said what is SOS don't activate it", "keep my current position private from {CAREGIVER}", "buy {MEDICINE} for me"]
+    }
+  }
+}

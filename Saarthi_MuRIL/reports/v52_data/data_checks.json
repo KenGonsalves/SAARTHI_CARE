@@ -1,0 +1,45 @@
+{
+  "quarantined": {
+    "fresh": [],
+    "train": [],
+    "validation": [
+      {
+        "split": "validation",
+        "id": "v52/validation/MEDICATION_SKIP/0/mr/00",
+        "text": "पुढच्या गुरुवारी संध्याकाळी सात चा विकफादिबसिन XR capsule डोस मुद्दाम वगळला, नोंद करा.",
+        "family": "v52/validation/MEDICATION_SKIP/0",
+        "kind": "near_duplicate",
+        "other_id": "v3/train/07/multiword_time/mr/010",
+        "other_family": "v3/train/07/multiword_time",
+        "ratio": 0.875,
+        "longest_shared_token_run": 4,
+        "channel": "template_signature"
+      }
+    ]
+  },
+  "alignment": {
+    "train_additions": {
+      "rows": 1000,
+      "max_tokens": 47,
+      "auxiliary_spans": 600,
+      "alignment_errors": 0
+    },
+    "validation_additions": {
+      "rows": 210,
+      "max_tokens": 46,
+      "auxiliary_spans": 75,
+      "alignment_errors": 0
+    },
+    "fresh_holdout": {
+      "rows": 400,
+      "max_tokens": 49,
+      "auxiliary_spans": 80,
+      "alignment_errors": 0
+    }
+  },
+  "isolation": {
+    "normalized_exact_cross_split_duplicates": 0,
+    "normalized_exact_reserved_overlaps": 0,
+    "cross_split_wording_families": 0
+  }
+}

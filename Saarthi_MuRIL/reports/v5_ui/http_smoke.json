@@ -1,0 +1,99 @@
+{
+  "browser_verified": false,
+  "actual_checkpoint_http_verified": true,
+  "cases": [
+    {
+      "expected_route": "IMMEDIATE_SOS",
+      "http_status": 200,
+      "prediction": {
+        "text": "Urgent, I slipped in the hallway. Get help to me right away.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.9997163414955139,
+        "entities": [
+          {
+            "label": "LOCATION",
+            "start": 21,
+            "end": 32,
+            "text": "the hallway"
+          }
+        ],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": 5,
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.9997163414955139,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+        }
+      }
+    },
+    {
+      "expected_route": "NORMAL_FLOW",
+      "http_status": 200,
+      "prediction": {
+        "text": "My sister played a recording that said send help now. She was showing me how the screen works.",
+        "intent": "OUT_OF_SCOPE",
+        "intent_score": 0.9990027546882629,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_unsupported",
+        "model_release": 5,
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.0002048596943495795,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+        }
+      }
+    },
+    {
+      "expected_route": "CONFIRM_SOS",
+      "http_status": 200,
+      "prediction": {
+        "text": "Yesterday I asked for urgent help. I am only telling you about yesterday.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.594286322593689,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_sos_one_tap",
+        "model_release": 5,
+        "safety_route": "CONFIRM_SOS",
+        "sos_probability": 0.594286322593689,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "blocked_by_browser_tool",
+  "browser_journeys_executed": 0,
+  "screenshots_saved": 0,
+  "model_inference_performed": false,
+  "fixture": "tests/e2e_v5_ui.py",
+  "fixture_compile_check": "passed",
+  "fixture_url": "http://127.0.0.1:8767",
+  "observed_blockers": [
+    "Agent Browser and Playwright were not available in the child environment.",
+    "The child filesystem sandbox rejected binding a local HTTP port; the parent started the isolated fixture.",
+    "CUA createBrowserTab for iab returned Browser is not available: iab.",
+    "CUA inventory returned no browser providers.",
+    "Native Chrome getApp stalled for 336 seconds and was aborted before returning UI state."
+  ],
+  "parent_reported_blocker": "Parent retry creating an iab tab stalled and failed with unknown or expired node_repl continuation.",
+  "scope": "Controlled UI fixture only; not evidence of model accuracy, emergency dispatch, browser success or production readiness.",
+  "unverified_journeys": [
+    "Actual release badge and calibration note rendered in browser",
+    "NORMAL_FLOW, CONFIRM_SOS and IMMEDIATE_SOS rendering",
+    "One-tap confirmation local acknowledgment without network request",
+    "Stale confirmation control disabled during pending or failed prediction",
+    "Empty input and backend validation errors shown in browser",
+    "No DOM injection from transcript text"
+  ],
+  "existing_server_8765": "not stopped or modified by this test agent",
+  "next_step": "Run the controlled browser journeys when a functioning browser provider is available. Parent will stop the isolated fixture."
+}

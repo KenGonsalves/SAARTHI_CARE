@@ -1,0 +1,116 @@
+{
+  "selected": {
+    "version": 5,
+    "model_release": 5,
+    "architecture": "JointMuRILV5",
+    "base_model": "google/muril-base-cased",
+    "base_revision": "afd9f36c7923d54e97903922ff1b260d091d202f",
+    "tail_layers": 4,
+    "max_length": 128,
+    "intents": [
+      "MEDICATION_TAKEN",
+      "MEDICATION_SKIP",
+      "MEDICATION_SNOOZE",
+      "APPOINTMENT_LOOKUP",
+      "WELLNESS_REPORT",
+      "LOCATION_SHARE",
+      "SOS_REQUEST",
+      "MEDICATION_LOOKUP",
+      "CLARIFY",
+      "OUT_OF_SCOPE"
+    ],
+    "bio_labels": [
+      "O",
+      "B-MEDICINE",
+      "I-MEDICINE",
+      "B-DATE",
+      "I-DATE",
+      "B-TIME",
+      "I-TIME",
+      "B-DURATION",
+      "I-DURATION",
+      "B-WELLNESS",
+      "I-WELLNESS",
+      "B-CAREGIVER",
+      "I-CAREGIVER",
+      "B-LOCATION",
+      "I-LOCATION"
+    ],
+    "verification_labels": [
+      "O",
+      "B-ACTION",
+      "I-ACTION",
+      "B-DOSAGE",
+      "I-DOSAGE",
+      "B-FREQUENCY",
+      "I-FREQUENCY"
+    ],
+    "deploy_default": "tuned.safetensors",
+    "trained_verification_head": true,
+    "target_margin": 0.5,
+    "sos_immediate_threshold": 0.85,
+    "sos_confirmation_threshold": 0.35,
+    "medication_confidence_threshold": 0.8,
+    "safety": {
+      "immediate_threshold": 0.85,
+      "confirm_threshold": 0.35,
+      "medication_token_threshold": 0.8
+    },
+    "sos_positive_loss_weight": 8.0,
+    "warm_start_sha256": "bf262c768977034fa9f1fd3a90bf594a2c501bf62988076523cd167f42969f57",
+    "selection_split": "validation_only",
+    "preview_only": true,
+    "confirmation_required": true,
+    "calibration_required": true,
+    "seed": 523,
+    "batch_size": 32,
+    "selected_trial": {
+      "name": "targeted",
+      "encoder_lr": 7e-06,
+      "epochs": 4,
+      "token_weight": 2.0
+    },
+    "selected_epoch": 3,
+    "selection_score": 0.8064700026033189,
+    "torch_version": "2.7.1"
+  },
+  "trials": [
+    {
+      "name": "gentle",
+      "encoder_lr": 3e-06,
+      "epochs": 3,
+      "token_weight": 1.8
+    },
+    {
+      "name": "targeted",
+      "encoder_lr": 7e-06,
+      "epochs": 4,
+      "token_weight": 2.0
+    }
+  ],
+  "sha256": {
+    "model_v5/tuned.safetensors": "8d8df0fd096ad79d1203a73b7d0770cf917bf6476a783b2d186f289a4aad2466",
+    "model_v5/config.json": "17d3cca6ffb1285171437bfca5c2aaa2d809a85ca6239b69ab8e98612011194a",
+    "data_v5/train.jsonl": "4eb32f011244126d3ad7c3319e56763942944e8275f3f587e2948c8da336274a",
+    "data_v5/validation.jsonl": "dbadcb3c2a95179f265fc0ab44a140b29454a865e01adfc4e3c7426d43023423"
+  },
+  "pretraining_verified_inputs": {
+    "data_v5/train.jsonl": "4eb32f011244126d3ad7c3319e56763942944e8275f3f587e2948c8da336274a",
+    "data_v5/validation.jsonl": "dbadcb3c2a95179f265fc0ab44a140b29454a865e01adfc4e3c7426d43023423",
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "data_v4/train.jsonl": "2286d399b016663a55ebdcc736033ed8b764965d0700e8a3766b24fb0ce90a38",
+    "data_v4/validation.jsonl": "fc27ed15383565f212ad50d1778c602e7fb15d5672ac36290f76d358d39f014a",
+    "model_v4/tuned.safetensors": "bf262c768977034fa9f1fd3a90bf594a2c501bf62988076523cd167f42969f57",
+    "data_v5/manifest.json": "c16e1688f081f813d47b27fbc4d295ab2b9c3b075429a67b88be96f6f350d42a",
+    "data_v5/fresh_holdout_frozen.json": "171ac9fe1f4d6955932ce51d8b7d323c31579d3af96825c2771ae5a6b916ee20",
+    "model_v4/selection_frozen.json": "4375af5f468b6fbcce4cf20ff06fc00d3a85d8bad1486bd4383e46066a15fa8d",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "train_v5.py": "3fc6730bbd98dcf40bc030a21a59243aca657c3373ef78466a014df18e19fbdb"
+  },
+  "holdout_inference_during_training": false,
+  "holdout_integrity_checked": true,
+  "duration_seconds": 466.6,
+  "selection_formula": ".25 intent F1 + .40 entity F1 + .25 joint + .10 medicine accuracy - .5*(8 SOS misses + false positives)/validation rows",
+  "calibration_status": "not_yet_fitted; validation-only calibration required before release"
+}

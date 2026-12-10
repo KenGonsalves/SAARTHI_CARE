@@ -1,0 +1,174 @@
+{
+  "version": 5,
+  "source_checkpoint_sha256": "bf262c768977034fa9f1fd3a90bf594a2c501bf62988076523cd167f42969f57",
+  "sources": {
+    "data_v4/train.jsonl": "2286d399b016663a55ebdcc736033ed8b764965d0700e8a3766b24fb0ce90a38",
+    "data_v4/validation.jsonl": "fc27ed15383565f212ad50d1778c602e7fb15d5672ac36290f76d358d39f014a",
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "data_v3/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414",
+    "data_v3/challenge.jsonl": "f7a0b283da881e494026a4ae52ccca6eda45cb82d7a4d235e972972b589c0e44",
+    "data_v3/novel_test.jsonl": "71041bfb6d1690fbbe2a0fccf616fcc105614643354a41902f8a3fd36d0961db",
+    "data_v2/test.jsonl": "ee885d2c5c0933071dc61a3e65158268b99d21590ba402eb158abf5ca9aee414"
+  },
+  "splits": {
+    "train": {
+      "rows": 10206,
+      "sha256": "4eb32f011244126d3ad7c3319e56763942944e8275f3f587e2948c8da336274a",
+      "by_language": {
+        "en": 2094,
+        "mr": 1913,
+        "hi-en": 2181,
+        "hi": 1989,
+        "mr-en": 2029
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 1709,
+        "OUT_OF_SCOPE": 1078,
+        "CLARIFY": 970,
+        "WELLNESS_REPORT": 889,
+        "SOS_REQUEST": 806,
+        "MEDICATION_SKIP": 1343,
+        "LOCATION_SHARE": 571,
+        "MEDICATION_LOOKUP": 1053,
+        "APPOINTMENT_LOOKUP": 372,
+        "MEDICATION_SNOOZE": 1415
+      },
+      "wording_families": 744,
+      "critical_denominators": {
+        "sos_negative": 680,
+        "medication_target": 2556,
+        "sos_positive": 547
+      }
+    },
+    "validation": {
+      "rows": 2308,
+      "sha256": "dbadcb3c2a95179f265fc0ab44a140b29454a865e01adfc4e3c7426d43023423",
+      "by_language": {
+        "hi-en": 483,
+        "mr": 447,
+        "en": 476,
+        "hi": 450,
+        "mr-en": 452
+      },
+      "by_intent": {
+        "WELLNESS_REPORT": 227,
+        "MEDICATION_TAKEN": 334,
+        "LOCATION_SHARE": 122,
+        "MEDICATION_SKIP": 148,
+        "MEDICATION_SNOOZE": 228,
+        "CLARIFY": 258,
+        "OUT_OF_SCOPE": 366,
+        "SOS_REQUEST": 236,
+        "MEDICATION_LOOKUP": 251,
+        "APPOINTMENT_LOOKUP": 138
+      },
+      "wording_families": 262,
+      "critical_denominators": {
+        "medication_target": 275,
+        "sos_positive": 160,
+        "sos_negative": 273
+      }
+    },
+    "fresh_holdout": {
+      "rows": 200,
+      "sha256": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+      "by_language": {
+        "en": 40,
+        "hi": 40,
+        "mr": 40,
+        "hi-en": 40,
+        "mr-en": 40
+      },
+      "by_intent": {
+        "SOS_REQUEST": 40,
+        "OUT_OF_SCOPE": 100,
+        "MEDICATION_TAKEN": 20,
+        "CLARIFY": 20,
+        "MEDICATION_LOOKUP": 20
+      },
+      "wording_families": 7,
+      "critical_denominators": {
+        "sos_positive": 40,
+        "sos_negative": 100,
+        "medication_target": 20
+      }
+    }
+  },
+  "fresh_holdout_frozen": {
+    "path": "data_v5/fresh_holdout.jsonl",
+    "sha256": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "rows": 200,
+    "families": 7,
+    "frozen_at_utc": "2026-12-10T11:14:24.933731+00:00",
+    "catalog_sha256": "0a6aea3779e608e630232500a00f8ecb1edf741786fa672b291e94465efc83e0",
+    "selection_use": "final evaluation only; no checkpoint or threshold selection",
+    "authoring_limit": "synthetic developer-authored examples; no real speakers or independent clinical annotation",
+    "source": "separate split-owned wording families, not mutations of the 100/280 regressions"
+  },
+  "fresh_holdout_frozen_sidecar_sha256": "171ac9fe1f4d6955932ce51d8b7d323c31579d3af96825c2771ae5a6b916ee20",
+  "legacy_prefix_bytes_unchanged": true,
+  "additions": {
+    "train": {
+      "proposed": 1457,
+      "accepted": 1457,
+      "families": 16,
+      "by_phenomenon": {
+        "emergency_contrast": 831,
+        "dose_confirmation": 128,
+        "dose_skip_confirmation": 98,
+        "medication_change_query": 208,
+        "stored_regimen_lookup": 102,
+        "qualified_snooze": 90
+      },
+      "by_noise": {
+        "clean": 590,
+        "phonetic": 339,
+        "spacing": 270,
+        "dropped_postpositions": 258
+      }
+    },
+    "validation": {
+      "proposed": 512,
+      "accepted": 512,
+      "families": 7,
+      "by_phenomenon": {
+        "emergency_contrast": 246,
+        "dose_confirmation": 90,
+        "medication_change_query": 88,
+        "stored_regimen_lookup": 88
+      },
+      "by_noise": {
+        "clean": 260,
+        "phonetic": 82,
+        "dropped_postpositions": 170
+      }
+    },
+    "fresh_holdout": {
+      "proposed": 200,
+      "accepted": 200,
+      "families": 7,
+      "by_phenomenon": {
+        "emergency_contrast": 140,
+        "dose_confirmation": 20,
+        "medication_change_query": 20,
+        "stored_regimen_lookup": 20
+      },
+      "by_noise": {
+        "clean": 200
+      }
+    }
+  },
+  "leakage_checks": {
+    "normalized_exact_cross_split_duplicates": 0,
+    "normalized_exact_reserved_overlaps": 0,
+    "cross_split_wording_families": 0,
+    "new_family_near_duplicate_witnesses_after_quarantine": 0,
+    "near_rule": "v4 NearIndex lexical/slot-masked indexed heuristic; up to30 distinct candidates/channel; not proof of semantic independence",
+    "all_translations_contrasts_noise_and_reversed_pairs_grouped": true
+  },
+  "annotation_policy": "Existing7 NER labels unchanged; requested drug target only. All new regimen-change advice is CLARIFY, never dose confirmation. ACTION/DOSAGE/FREQUENCY are separate verification_entities with source offsets; food timing is FREQUENCY. Empty auxiliary lists mean labeled O; missing legacy lists mean no auxiliary supervision.",
+  "benchmarks": "Original100 and v4hard280 are exposed regression sets; never training/validation rows. Separate v5 holdout frozen before optimization.",
+  "speaker_limit": "Synthetic wording-family grouping only; no actual speakers, real ASR transcripts or clinical review.",
+  "created_at_utc": "2026-12-10T11:14:28.247939+00:00"
+}

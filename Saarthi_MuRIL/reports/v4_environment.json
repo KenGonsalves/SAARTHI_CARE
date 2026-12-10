@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "torch": "2.7.1",
+    "transformers": "4.53.3",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.8.0",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0"
+  },
+  "training_device": "cpu",
+  "training_threads": 6,
+  "training_seed": 419
+}

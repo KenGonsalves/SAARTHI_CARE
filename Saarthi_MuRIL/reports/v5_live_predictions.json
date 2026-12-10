@@ -1,0 +1,346 @@
+[
+  {
+    "text": "माझी डॉक्टरांची भेट कधी आहे?",
+    "intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9996961355209351,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "validate_read_with_care_service",
+    "model_release": 5,
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 4.540335662994721e-09,
+    "requires_user_confirmation": false,
+    "clarification": null,
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  },
+  {
+    "text": "Snooze the reminder for Velmora for ten minutes",
+    "intent": "MEDICATION_SNOOZE",
+    "intent_score": 0.9999898672103882,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 24,
+        "end": 31,
+        "text": "Velmora"
+      },
+      {
+        "label": "DURATION",
+        "start": 36,
+        "end": 47,
+        "text": "ten minutes"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": 5,
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 8.034364640252534e-08,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CONFIRM_ACTIVE_DOSE",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "ACTION",
+          "start": 0,
+          "end": 6,
+          "text": "Snooze",
+          "normalized": "snooze",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "ACTION",
+        "start": 0,
+        "end": 6,
+        "text": "Snooze",
+        "normalized": "snooze",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  },
+  {
+    "text": "Maine Dolo 650 mg tablet nahi, Velmora li hai; usi ki entry karo.",
+    "intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9841772317886353,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 31,
+        "end": 38,
+        "text": "Velmora"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": 5,
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 9.503422916168347e-05,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CONFIRM_ACTIVE_DOSE",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "DOSAGE",
+          "start": 11,
+          "end": 17,
+          "text": "650 mg",
+          "normalized": "650 mg",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "DOSAGE",
+          "start": 18,
+          "end": 24,
+          "text": "tablet",
+          "normalized": "tablet",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "DOSAGE",
+        "start": 11,
+        "end": 17,
+        "text": "650 mg",
+        "normalized": "650 mg",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "DOSAGE",
+        "start": 18,
+        "end": 24,
+        "text": "tablet",
+        "normalized": "tablet",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  },
+  {
+    "text": "saans nhi aa rahi hai",
+    "intent": "SOS_REQUEST",
+    "intent_score": 0.7964962720870972,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "show_immediate_sos_and_direct_control",
+    "model_release": 5,
+    "safety_route": "IMMEDIATE_SOS",
+    "sos_probability": 0.7964962720870972,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CURRENT_RED_FLAG",
+        "CONFIRM_SOS_REQUEST"
+      ],
+      "question": "Do you need urgent help now?",
+      "spans": []
+    },
+    "red_flags": [
+      {
+        "category": "breathing",
+        "start": 0,
+        "end": 17,
+        "text": "saans nhi aa rahi",
+        "suppressed": false,
+        "reason": null
+      }
+    ],
+    "verification_spans": [],
+    "normalized_details": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  },
+  {
+    "text": "No chest pain now, I am fine.",
+    "intent": "WELLNESS_REPORT",
+    "intent_score": 0.8272112607955933,
+    "entities": [
+      {
+        "label": "WELLNESS",
+        "start": 24,
+        "end": 28,
+        "text": "fine"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_wellness_entry",
+    "model_release": 5,
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 0.0858643651008606,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CONFIRM_WELLNESS_ENTRY"
+      ],
+      "question": "Confirm these details before saving the update.",
+      "spans": []
+    },
+    "red_flags": [
+      {
+        "category": "chest_pain",
+        "start": 3,
+        "end": 13,
+        "text": "chest pain",
+        "suppressed": true,
+        "reason": "negated"
+      }
+    ],
+    "verification_spans": [],
+    "normalized_details": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  },
+  {
+    "text": "Should I double Novirel 500mg BD after food?",
+    "intent": "CLARIFY",
+    "intent_score": 0.8883399367332458,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 16,
+        "end": 32,
+        "text": "Novirel 500mg BD"
+      },
+      {
+        "label": "TIME",
+        "start": 33,
+        "end": 43,
+        "text": "after food"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": 5,
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 8.01952865003841e-07,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "HIGH_RISK_MEDICATION_ACTION",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "ACTION",
+          "start": 9,
+          "end": 15,
+          "text": "double",
+          "normalized": "double",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "DOSAGE",
+          "start": 24,
+          "end": 29,
+          "text": "500mg",
+          "normalized": "500 mg",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "FREQUENCY",
+          "start": 30,
+          "end": 32,
+          "text": "BD",
+          "normalized": "twice_daily",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "FREQUENCY",
+          "start": 33,
+          "end": 43,
+          "text": "after food",
+          "normalized": "after_food",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "ACTION",
+        "start": 9,
+        "end": 15,
+        "text": "double",
+        "normalized": "double",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "DOSAGE",
+        "start": 24,
+        "end": 29,
+        "text": "500mg",
+        "normalized": "500 mg",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "FREQUENCY",
+        "start": 30,
+        "end": 32,
+        "text": "BD",
+        "normalized": "twice_daily",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "FREQUENCY",
+        "start": 33,
+        "end": 43,
+        "text": "after food",
+        "normalized": "after_food",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "16e85c13a255f88faedb699503a4c3cff2bc05093b01e982a7820c2540d1d834"
+    }
+  }
+]

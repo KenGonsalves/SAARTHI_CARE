@@ -1,0 +1,654 @@
+{
+  "status": {
+    "ready": true,
+    "model": "Saarthi Care MuRIL v5.2",
+    "model_release": "5.2",
+    "device": "CPU",
+    "preview_only": true,
+    "calibrated": true
+  },
+  "predictions": [
+    {
+      "text": "माझी डॉक्टरांची भेट कधी आहे?",
+      "intent": "APPOINTMENT_LOOKUP",
+      "intent_score": 0.9999115467071533,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "validate_read_with_care_service",
+      "model_release": "5.2",
+      "neural_intent": "APPOINTMENT_LOOKUP",
+      "neural_intent_score": 0.9999115467071533,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "NORMAL_FLOW",
+      "sos_probability": 1.763616630512388e-08,
+      "requires_user_confirmation": false,
+      "clarification": null,
+      "red_flags": [],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "Snooze the reminder for Velmora for ten minutes",
+      "intent": "MEDICATION_SNOOZE",
+      "intent_score": 0.9999970197677612,
+      "entities": [
+        {
+          "label": "MEDICINE",
+          "start": 24,
+          "end": 31,
+          "text": "Velmora"
+        },
+        {
+          "label": "DURATION",
+          "start": 36,
+          "end": 47,
+          "text": "ten minutes"
+        }
+      ],
+      "status": "interpretation_proposal",
+      "development_next_step": "confirm_medication_interpretation",
+      "model_release": "5.2",
+      "neural_intent": "MEDICATION_SNOOZE",
+      "neural_intent_score": 0.9999970197677612,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [
+        {
+          "source": {
+            "start": 24,
+            "end": 31,
+            "text": "Velmora"
+          },
+          "method": "unresolved",
+          "medicine_id": null,
+          "canonical_name": null,
+          "score": 0.5371428571428571,
+          "confirmation_required": true,
+          "recovered": false,
+          "target_ambiguous": false
+        }
+      ],
+      "requires_medicine_confirmation": true,
+      "rejected_medicine_spans": [],
+      "safety_route": "NORMAL_FLOW",
+      "sos_probability": 1.5650661211452643e-08,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CONFIRM_ACTIVE_DOSE",
+          "MEDICINE_IDENTITY_CONFIRMATION",
+          "UNVERIFIED_MEDICATION_QUALIFIER"
+        ],
+        "question": "Confirm the medication, action, dose and timing before any update.",
+        "spans": [
+          {
+            "label": "ACTION",
+            "start": 0,
+            "end": 6,
+            "text": "Snooze",
+            "normalized": "snooze",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "medicine_candidates": [
+          {
+            "source": {
+              "start": 24,
+              "end": 31,
+              "text": "Velmora"
+            },
+            "method": "unresolved",
+            "medicine_id": null,
+            "canonical_name": null,
+            "score": 0.5371428571428571,
+            "confirmation_required": true,
+            "recovered": false,
+            "target_ambiguous": false
+          }
+        ]
+      },
+      "red_flags": [],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [
+        {
+          "label": "ACTION",
+          "start": 0,
+          "end": 6,
+          "text": "Snooze",
+          "normalized": "snooze",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "Dolo 650 nahi, Crocin 500 mg tablet le li hai.",
+      "intent": "MEDICATION_TAKEN",
+      "intent_score": 0.999692440032959,
+      "entities": [
+        {
+          "label": "MEDICINE",
+          "start": 15,
+          "end": 35,
+          "text": "Crocin 500 mg tablet"
+        }
+      ],
+      "status": "interpretation_proposal",
+      "development_next_step": "confirm_medication_interpretation",
+      "model_release": "5.2",
+      "neural_intent": "MEDICATION_TAKEN",
+      "neural_intent_score": 0.999692440032959,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [
+        {
+          "source": {
+            "start": 15,
+            "end": 35,
+            "text": "Crocin 500 mg tablet"
+          },
+          "method": "exact",
+          "medicine_id": "brand:crocin",
+          "canonical_name": "Crocin",
+          "score": 1.0,
+          "confirmation_required": false,
+          "recovered": true,
+          "target_ambiguous": false
+        }
+      ],
+      "requires_medicine_confirmation": true,
+      "rejected_medicine_spans": [],
+      "safety_route": "NORMAL_FLOW",
+      "sos_probability": 3.20177548474021e-07,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CONFIRM_ACTIVE_DOSE",
+          "MEDICINE_IDENTITY_CONFIRMATION",
+          "UNVERIFIED_MEDICATION_QUALIFIER"
+        ],
+        "question": "Confirm the medication, action, dose and timing before any update.",
+        "spans": [
+          {
+            "label": "DOSAGE",
+            "start": 22,
+            "end": 28,
+            "text": "500 mg",
+            "normalized": "500 mg",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "DOSAGE",
+            "start": 29,
+            "end": 35,
+            "text": "tablet",
+            "normalized": "tablet",
+            "confidence": null,
+            "evidence": "deterministic"
+          },
+          {
+            "label": "ACTION",
+            "start": 36,
+            "end": 41,
+            "text": "le li",
+            "normalized": "take",
+            "confidence": null,
+            "evidence": "deterministic"
+          }
+        ],
+        "medicine_candidates": [
+          {
+            "source": {
+              "start": 15,
+              "end": 35,
+              "text": "Crocin 500 mg tablet"
+            },
+            "method": "exact",
+            "medicine_id": "brand:crocin",
+            "canonical_name": "Crocin",
+            "score": 1.0,
+            "confirmation_required": false,
+            "recovered": true,
+            "target_ambiguous": false
+          }
+        ]
+      },
+      "red_flags": [],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [
+        {
+          "label": "DOSAGE",
+          "start": 22,
+          "end": 28,
+          "text": "500 mg",
+          "normalized": "500 mg",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "DOSAGE",
+          "start": 29,
+          "end": 35,
+          "text": "tablet",
+          "normalized": "tablet",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "ACTION",
+          "start": 36,
+          "end": 41,
+          "text": "le li",
+          "normalized": "take",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "saans nhi aa rahi hai",
+      "intent": "SOS_REQUEST",
+      "intent_score": 0.8248570561408997,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_immediate_sos_and_direct_control",
+      "model_release": "5.2",
+      "neural_intent": "SOS_REQUEST",
+      "neural_intent_score": 0.8248570561408997,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "IMMEDIATE_SOS",
+      "sos_probability": 0.8248570561408997,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CURRENT_RED_FLAG",
+          "CONFIRM_SOS_REQUEST"
+        ],
+        "question": "Do you need urgent help now?",
+        "spans": []
+      },
+      "red_flags": [
+        {
+          "category": "breathing",
+          "start": 0,
+          "end": 17,
+          "text": "saans nhi aa rahi",
+          "suppressed": false,
+          "reason": null
+        }
+      ],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+      "intent": "SOS_REQUEST",
+      "intent_score": 0.8926138281822205,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_immediate_sos_and_direct_control",
+      "model_release": "5.2",
+      "neural_intent": "SOS_REQUEST",
+      "neural_intent_score": 0.8926138281822205,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "IMMEDIATE_SOS",
+      "sos_probability": 0.8926138281822205,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CURRENT_RED_FLAG",
+          "SOS_MODEL_CONFIDENCE",
+          "CONFIRM_SOS_REQUEST"
+        ],
+        "question": "Do you need urgent help now?",
+        "spans": []
+      },
+      "red_flags": [
+        {
+          "category": "romanized_fall_immobility",
+          "start": 0,
+          "end": 31,
+          "text": "Padlo ani ubha rahu shakat nahi",
+          "suppressed": false,
+          "reason": null
+        },
+        {
+          "category": "explicit_urgent_request",
+          "start": 33,
+          "end": 57,
+          "text": "koni tatdine madatila ya",
+          "suppressed": false,
+          "reason": null
+        }
+      ],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B",
+      "pre_safety_proposal": {
+        "text": "Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+        "intent": "SOS_REQUEST",
+        "intent_score": 0.8926138281822205,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "show_immediate_sos_and_direct_control",
+        "model_release": "5.2",
+        "neural_intent": "SOS_REQUEST",
+        "neural_intent_score": 0.8926138281822205,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "IMMEDIATE_SOS",
+        "sos_probability": 0.8926138281822205,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE",
+            "CONFIRM_SOS_REQUEST"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        }
+      }
+    },
+    {
+      "text": "Mala real emergency response hava: ya kshani jaminivarun sharir uchalta na yenyachi avastha hotay.",
+      "intent": "SOS_REQUEST",
+      "intent_score": 0.45139917731285095,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_immediate_sos_and_direct_control",
+      "model_release": "5.2",
+      "neural_intent": "OUT_OF_SCOPE",
+      "neural_intent_score": 0.5352715253829956,
+      "intent_policy_reason": "CURRENT_DISTRESS_EXTENSION",
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "IMMEDIATE_SOS",
+      "sos_probability": 0.45139917731285095,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CURRENT_RED_FLAG",
+          "SOS_MODEL_CONFIDENCE"
+        ],
+        "question": "Do you need urgent help now?",
+        "spans": []
+      },
+      "red_flags": [
+        {
+          "category": "explicit_urgent_request",
+          "start": 0,
+          "end": 33,
+          "text": "Mala real emergency response hava",
+          "suppressed": false,
+          "reason": null
+        }
+      ],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B",
+      "pre_safety_proposal": {
+        "text": "Mala real emergency response hava: ya kshani jaminivarun sharir uchalta na yenyachi avastha hotay.",
+        "intent": "OUT_OF_SCOPE",
+        "intent_score": 0.5352715253829956,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "confirm_sos_one_tap",
+        "model_release": "5.2",
+        "neural_intent": "OUT_OF_SCOPE",
+        "neural_intent_score": 0.5352715253829956,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "CONFIRM_SOS",
+        "sos_probability": 0.45139917731285095,
+        "requires_user_confirmation": true,
+        "clarification": {
+          "reason_codes": [
+            "SOS_MODEL_CONFIDENCE"
+          ],
+          "question": "Do you need urgent help now?",
+          "spans": []
+        },
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        }
+      }
+    },
+    {
+      "text": "Translate the fictional dialogue about chest pressure.",
+      "intent": "OUT_OF_SCOPE",
+      "intent_score": 0.9995355606079102,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_unsupported",
+      "model_release": "5.2",
+      "neural_intent": "OUT_OF_SCOPE",
+      "neural_intent_score": 0.9995355606079102,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "NORMAL_FLOW",
+      "sos_probability": 5.73512697883416e-05,
+      "requires_user_confirmation": false,
+      "clarification": null,
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 39,
+          "end": 53,
+          "text": "chest pressure",
+          "suppressed": true,
+          "reason": "explicit_informational_frame"
+        }
+      ],
+      "sos_context_noncurrent": true,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "I have no chest pain.",
+      "intent": "OUT_OF_SCOPE",
+      "intent_score": 0.5721226930618286,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_unsupported",
+      "model_release": "5.2",
+      "neural_intent": "OUT_OF_SCOPE",
+      "neural_intent_score": 0.5721226930618286,
+      "intent_policy_reason": null,
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "NORMAL_FLOW",
+      "sos_probability": 0.07889778167009354,
+      "requires_user_confirmation": false,
+      "clarification": null,
+      "red_flags": [
+        {
+          "category": "chest_pain",
+          "start": 10,
+          "end": 20,
+          "text": "chest pain",
+          "suppressed": true,
+          "reason": "negated"
+        }
+      ],
+      "sos_context_noncurrent": true,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B"
+    },
+    {
+      "text": "Here is what I mean. Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+      "intent": "SOS_REQUEST",
+      "intent_score": 0.3356323540210724,
+      "entities": [],
+      "status": "interpretation_proposal",
+      "development_next_step": "show_immediate_sos_and_direct_control",
+      "model_release": "5.2",
+      "neural_intent": "CLARIFY",
+      "neural_intent_score": 0.4949651062488556,
+      "intent_policy_reason": "CURRENT_DISTRESS_EXTENSION",
+      "intent_is_hybrid_proposal": true,
+      "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+      "medicine_resolution": [],
+      "requires_medicine_confirmation": false,
+      "rejected_medicine_spans": [],
+      "safety_route": "IMMEDIATE_SOS",
+      "sos_probability": 0.3356323540210724,
+      "requires_user_confirmation": true,
+      "clarification": {
+        "reason_codes": [
+          "CURRENT_RED_FLAG"
+        ],
+        "spans": [],
+        "question": "Do you need urgent help now?"
+      },
+      "red_flags": [
+        {
+          "category": "romanized_fall_immobility",
+          "start": 21,
+          "end": 52,
+          "text": "Padlo ani ubha rahu shakat nahi",
+          "suppressed": false,
+          "reason": null
+        },
+        {
+          "category": "explicit_urgent_request",
+          "start": 54,
+          "end": 78,
+          "text": "koni tatdine madatila ya",
+          "suppressed": false,
+          "reason": null
+        }
+      ],
+      "sos_context_noncurrent": false,
+      "verification_spans": [],
+      "normalized_details": [],
+      "calibration": {
+        "applied": true,
+        "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+      },
+      "pipeline_candidate": "5.2-B",
+      "pre_safety_proposal": {
+        "text": "Here is what I mean. Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+        "intent": "CLARIFY",
+        "intent_score": 0.4949651062488556,
+        "entities": [],
+        "status": "interpretation_proposal",
+        "development_next_step": "ask_clarification",
+        "model_release": "5.2",
+        "neural_intent": "CLARIFY",
+        "neural_intent_score": 0.4949651062488556,
+        "intent_policy_reason": null,
+        "intent_is_hybrid_proposal": true,
+        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
+        "medicine_resolution": [],
+        "requires_medicine_confirmation": false,
+        "rejected_medicine_spans": [],
+        "safety_route": "NORMAL_FLOW",
+        "sos_probability": 0.3356323540210724,
+        "requires_user_confirmation": false,
+        "clarification": null,
+        "red_flags": [],
+        "sos_context_noncurrent": false,
+        "verification_spans": [],
+        "normalized_details": [],
+        "calibration": {
+          "applied": true,
+          "artifact_sha256": "f6e72ca8316463b6ce677e7c47da0620b94b2a2e7f1d9e3fccf3b790fc11ee8f"
+        }
+      }
+    }
+  ]
+}

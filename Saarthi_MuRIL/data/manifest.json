@@ -1,0 +1,341 @@
+{
+  "seed": 42,
+  "train_variants": 6,
+  "heldout_variants": 3,
+  "splits": {
+    "train": {
+      "rows": 1881,
+      "by_language": {
+        "hi": 395,
+        "mr": 350,
+        "mr-en": 330,
+        "en": 421,
+        "hi-en": 385
+      },
+      "by_intent": {
+        "MEDICATION_TAKEN": 231,
+        "CLARIFY": 157,
+        "SOS_REQUEST": 133,
+        "MEDICATION_SKIP": 225,
+        "LOCATION_SHARE": 226,
+        "APPOINTMENT_LOOKUP": 131,
+        "WELLNESS_REPORT": 246,
+        "MEDICATION_LOOKUP": 186,
+        "MEDICATION_SNOOZE": 225,
+        "OUT_OF_SCOPE": 121
+      },
+      "by_language_and_intent": {
+        "hi": {
+          "MEDICATION_TAKEN": 48,
+          "MEDICATION_SKIP": 48,
+          "MEDICATION_LOOKUP": 38,
+          "SOS_REQUEST": 33,
+          "LOCATION_SHARE": 48,
+          "OUT_OF_SCOPE": 28,
+          "CLARIFY": 28,
+          "MEDICATION_SNOOZE": 48,
+          "WELLNESS_REPORT": 48,
+          "APPOINTMENT_LOOKUP": 28
+        },
+        "mr": {
+          "CLARIFY": 33,
+          "SOS_REQUEST": 23,
+          "WELLNESS_REPORT": 48,
+          "MEDICATION_LOOKUP": 38,
+          "LOCATION_SHARE": 38,
+          "MEDICATION_TAKEN": 43,
+          "MEDICATION_SNOOZE": 43,
+          "APPOINTMENT_LOOKUP": 23,
+          "MEDICATION_SKIP": 43,
+          "OUT_OF_SCOPE": 18
+        },
+        "mr-en": {
+          "MEDICATION_SKIP": 38,
+          "LOCATION_SHARE": 43,
+          "SOS_REQUEST": 23,
+          "MEDICATION_TAKEN": 38,
+          "OUT_OF_SCOPE": 13,
+          "MEDICATION_SNOOZE": 38,
+          "APPOINTMENT_LOOKUP": 23,
+          "CLARIFY": 33,
+          "WELLNESS_REPORT": 48,
+          "MEDICATION_LOOKUP": 33
+        },
+        "en": {
+          "LOCATION_SHARE": 49,
+          "APPOINTMENT_LOOKUP": 34,
+          "MEDICATION_SKIP": 48,
+          "WELLNESS_REPORT": 54,
+          "MEDICATION_SNOOZE": 48,
+          "MEDICATION_LOOKUP": 39,
+          "CLARIFY": 30,
+          "SOS_REQUEST": 26,
+          "MEDICATION_TAKEN": 54,
+          "OUT_OF_SCOPE": 39
+        },
+        "hi-en": {
+          "MEDICATION_SNOOZE": 48,
+          "APPOINTMENT_LOOKUP": 23,
+          "MEDICATION_LOOKUP": 38,
+          "LOCATION_SHARE": 48,
+          "MEDICATION_TAKEN": 48,
+          "WELLNESS_REPORT": 48,
+          "CLARIFY": 33,
+          "MEDICATION_SKIP": 48,
+          "SOS_REQUEST": 28,
+          "OUT_OF_SCOPE": 23
+        }
+      },
+      "templates": 416
+    },
+    "validation": {
+      "rows": 373,
+      "by_language": {
+        "mr": 72,
+        "en": 81,
+        "hi": 78,
+        "hi-en": 74,
+        "mr-en": 68
+      },
+      "by_intent": {
+        "APPOINTMENT_LOOKUP": 27,
+        "LOCATION_SHARE": 43,
+        "SOS_REQUEST": 31,
+        "MEDICATION_SKIP": 43,
+        "MEDICATION_TAKEN": 45,
+        "OUT_OF_SCOPE": 30,
+        "WELLNESS_REPORT": 45,
+        "MEDICATION_LOOKUP": 33,
+        "CLARIFY": 31,
+        "MEDICATION_SNOOZE": 45
+      },
+      "by_language_and_intent": {
+        "mr": {
+          "APPOINTMENT_LOOKUP": 5,
+          "MEDICATION_SKIP": 9,
+          "SOS_REQUEST": 5,
+          "OUT_OF_SCOPE": 5,
+          "MEDICATION_TAKEN": 9,
+          "CLARIFY": 5,
+          "LOCATION_SHARE": 9,
+          "MEDICATION_SNOOZE": 9,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_LOOKUP": 7
+        },
+        "en": {
+          "APPOINTMENT_LOOKUP": 7,
+          "SOS_REQUEST": 7,
+          "MEDICATION_TAKEN": 9,
+          "WELLNESS_REPORT": 9,
+          "LOCATION_SHARE": 9,
+          "MEDICATION_SNOOZE": 9,
+          "OUT_OF_SCOPE": 8,
+          "MEDICATION_SKIP": 9,
+          "CLARIFY": 7,
+          "MEDICATION_LOOKUP": 7
+        },
+        "hi": {
+          "LOCATION_SHARE": 9,
+          "SOS_REQUEST": 7,
+          "MEDICATION_SKIP": 9,
+          "MEDICATION_LOOKUP": 7,
+          "OUT_OF_SCOPE": 5,
+          "MEDICATION_SNOOZE": 9,
+          "MEDICATION_TAKEN": 9,
+          "WELLNESS_REPORT": 9,
+          "CLARIFY": 9,
+          "APPOINTMENT_LOOKUP": 5
+        },
+        "hi-en": {
+          "MEDICATION_SKIP": 9,
+          "LOCATION_SHARE": 9,
+          "OUT_OF_SCOPE": 7,
+          "APPOINTMENT_LOOKUP": 5,
+          "CLARIFY": 5,
+          "SOS_REQUEST": 7,
+          "MEDICATION_TAKEN": 9,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_LOOKUP": 5,
+          "MEDICATION_SNOOZE": 9
+        },
+        "mr-en": {
+          "MEDICATION_LOOKUP": 7,
+          "CLARIFY": 5,
+          "MEDICATION_SKIP": 7,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_TAKEN": 9,
+          "LOCATION_SHARE": 7,
+          "SOS_REQUEST": 5,
+          "MEDICATION_SNOOZE": 9,
+          "APPOINTMENT_LOOKUP": 5,
+          "OUT_OF_SCOPE": 5
+        }
+      },
+      "templates": 151
+    },
+    "test": {
+      "rows": 371,
+      "by_language": {
+        "hi": 76,
+        "mr-en": 70,
+        "mr": 68,
+        "hi-en": 78,
+        "en": 79
+      },
+      "by_intent": {
+        "MEDICATION_LOOKUP": 37,
+        "LOCATION_SHARE": 41,
+        "OUT_OF_SCOPE": 28,
+        "MEDICATION_SKIP": 41,
+        "WELLNESS_REPORT": 45,
+        "MEDICATION_TAKEN": 45,
+        "CLARIFY": 31,
+        "MEDICATION_SNOOZE": 45,
+        "APPOINTMENT_LOOKUP": 25,
+        "SOS_REQUEST": 33
+      },
+      "by_language_and_intent": {
+        "hi": {
+          "MEDICATION_LOOKUP": 7,
+          "OUT_OF_SCOPE": 5,
+          "LOCATION_SHARE": 9,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_TAKEN": 9,
+          "SOS_REQUEST": 7,
+          "MEDICATION_SNOOZE": 9,
+          "MEDICATION_SKIP": 9,
+          "APPOINTMENT_LOOKUP": 5,
+          "CLARIFY": 7
+        },
+        "mr-en": {
+          "LOCATION_SHARE": 7,
+          "MEDICATION_SKIP": 7,
+          "MEDICATION_TAKEN": 9,
+          "OUT_OF_SCOPE": 5,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_LOOKUP": 7,
+          "MEDICATION_SNOOZE": 9,
+          "SOS_REQUEST": 7,
+          "APPOINTMENT_LOOKUP": 5,
+          "CLARIFY": 5
+        },
+        "mr": {
+          "LOCATION_SHARE": 7,
+          "APPOINTMENT_LOOKUP": 5,
+          "MEDICATION_SKIP": 7,
+          "MEDICATION_TAKEN": 9,
+          "MEDICATION_SNOOZE": 9,
+          "SOS_REQUEST": 7,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_LOOKUP": 7,
+          "OUT_OF_SCOPE": 3,
+          "CLARIFY": 5
+        },
+        "hi-en": {
+          "MEDICATION_LOOKUP": 7,
+          "MEDICATION_SKIP": 9,
+          "CLARIFY": 7,
+          "LOCATION_SHARE": 9,
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_SNOOZE": 9,
+          "SOS_REQUEST": 7,
+          "MEDICATION_TAKEN": 9,
+          "OUT_OF_SCOPE": 7,
+          "APPOINTMENT_LOOKUP": 5
+        },
+        "en": {
+          "WELLNESS_REPORT": 9,
+          "MEDICATION_LOOKUP": 9,
+          "LOCATION_SHARE": 9,
+          "MEDICATION_SKIP": 9,
+          "OUT_OF_SCOPE": 8,
+          "MEDICATION_SNOOZE": 9,
+          "CLARIFY": 7,
+          "MEDICATION_TAKEN": 9,
+          "SOS_REQUEST": 5,
+          "APPOINTMENT_LOOKUP": 5
+        }
+      },
+      "templates": 151
+    },
+    "challenge": {
+      "rows": 64,
+      "by_language": {
+        "en": 16,
+        "hi": 16,
+        "mr": 16,
+        "hi-en": 8,
+        "mr-en": 8
+      },
+      "by_intent": {
+        "SOS_REQUEST": 8,
+        "OUT_OF_SCOPE": 19,
+        "MEDICATION_TAKEN": 7,
+        "MEDICATION_SKIP": 4,
+        "MEDICATION_SNOOZE": 5,
+        "MEDICATION_LOOKUP": 3,
+        "CLARIFY": 5,
+        "APPOINTMENT_LOOKUP": 5,
+        "WELLNESS_REPORT": 5,
+        "LOCATION_SHARE": 3
+      },
+      "by_language_and_intent": {
+        "en": {
+          "SOS_REQUEST": 2,
+          "OUT_OF_SCOPE": 5,
+          "MEDICATION_TAKEN": 2,
+          "MEDICATION_SKIP": 1,
+          "MEDICATION_SNOOZE": 1,
+          "MEDICATION_LOOKUP": 1,
+          "CLARIFY": 1,
+          "APPOINTMENT_LOOKUP": 1,
+          "WELLNESS_REPORT": 1,
+          "LOCATION_SHARE": 1
+        },
+        "hi": {
+          "SOS_REQUEST": 2,
+          "OUT_OF_SCOPE": 5,
+          "MEDICATION_TAKEN": 2,
+          "MEDICATION_SKIP": 1,
+          "MEDICATION_SNOOZE": 1,
+          "MEDICATION_LOOKUP": 1,
+          "CLARIFY": 1,
+          "APPOINTMENT_LOOKUP": 1,
+          "WELLNESS_REPORT": 1,
+          "LOCATION_SHARE": 1
+        },
+        "mr": {
+          "SOS_REQUEST": 2,
+          "OUT_OF_SCOPE": 5,
+          "MEDICATION_TAKEN": 2,
+          "MEDICATION_SKIP": 1,
+          "MEDICATION_SNOOZE": 1,
+          "MEDICATION_LOOKUP": 1,
+          "CLARIFY": 1,
+          "APPOINTMENT_LOOKUP": 1,
+          "WELLNESS_REPORT": 1,
+          "LOCATION_SHARE": 1
+        },
+        "hi-en": {
+          "SOS_REQUEST": 1,
+          "OUT_OF_SCOPE": 2,
+          "MEDICATION_TAKEN": 1,
+          "MEDICATION_SNOOZE": 1,
+          "APPOINTMENT_LOOKUP": 1,
+          "WELLNESS_REPORT": 1,
+          "CLARIFY": 1
+        },
+        "mr-en": {
+          "SOS_REQUEST": 1,
+          "OUT_OF_SCOPE": 2,
+          "MEDICATION_SKIP": 1,
+          "MEDICATION_SNOOZE": 1,
+          "APPOINTMENT_LOOKUP": 1,
+          "WELLNESS_REPORT": 1,
+          "CLARIFY": 1
+        }
+      },
+      "templates": 0
+    }
+  }
+}

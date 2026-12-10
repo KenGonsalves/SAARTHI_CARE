@@ -1,0 +1,1595 @@
+{
+  "matches_training_selection": true,
+  "metrics": {
+    "examples": 1486,
+    "intent_accuracy": 0.9374158815612382,
+    "macro_f1": 0.9385817497404402,
+    "intent_f1_by_label": {
+      "APPOINTMENT_LOOKUP": 0.9447236180904522,
+      "CLARIFY": 0.9128630705394191,
+      "LOCATION_SHARE": 1.0,
+      "MEDICATION_LOOKUP": 0.9003690036900369,
+      "MEDICATION_SKIP": 0.9323843416370107,
+      "MEDICATION_SNOOZE": 0.9518987341772152,
+      "MEDICATION_TAKEN": 0.9223300970873787,
+      "OUT_OF_SCOPE": 0.8676923076923077,
+      "SOS_REQUEST": 0.9757785467128027,
+      "WELLNESS_REPORT": 0.9777777777777777
+    },
+    "entity_precision": 0.7883863763260748,
+    "entity_recall": 0.8886091881686595,
+    "entity_f1": 0.8355029585798817,
+    "entity_correct": 1412,
+    "entity_expected": 1589,
+    "entity_predicted": 1791,
+    "joint_exact_accuracy": 0.7886944818304172,
+    "by_language": {
+      "en": {
+        "examples": 346,
+        "intent_accuracy": 0.9653179190751445,
+        "macro_f1": 0.9637183880755023,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 0.9056603773584906,
+          "CLARIFY": 0.9333333333333333,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9253731343283582,
+          "MEDICATION_SKIP": 0.9577464788732394,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 0.967032967032967,
+          "OUT_OF_SCOPE": 0.9629629629629629,
+          "SOS_REQUEST": 0.9850746268656716,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.8251121076233184,
+        "entity_recall": 0.9177057356608479,
+        "entity_f1": 0.8689492325855962,
+        "entity_correct": 368,
+        "entity_expected": 401,
+        "entity_predicted": 446,
+        "joint_exact_accuracy": 0.8005780346820809
+      },
+      "hi": {
+        "examples": 295,
+        "intent_accuracy": 0.9491525423728814,
+        "macro_f1": 0.9451061752455194,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 0.8636363636363636,
+          "CLARIFY": 0.88,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.96,
+          "MEDICATION_SKIP": 1.0,
+          "MEDICATION_SNOOZE": 1.0,
+          "MEDICATION_TAKEN": 0.975,
+          "OUT_OF_SCOPE": 0.8852459016393442,
+          "SOS_REQUEST": 0.9333333333333333,
+          "WELLNESS_REPORT": 0.9538461538461539
+        },
+        "entity_precision": 0.8066298342541437,
+        "entity_recall": 0.8957055214723927,
+        "entity_f1": 0.8488372093023255,
+        "entity_correct": 292,
+        "entity_expected": 326,
+        "entity_predicted": 362,
+        "joint_exact_accuracy": 0.8101694915254237
+      },
+      "hi-en": {
+        "examples": 294,
+        "intent_accuracy": 0.8775510204081632,
+        "macro_f1": 0.8732738346149522,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.7567567567567568,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.7307692307692307,
+          "MEDICATION_SKIP": 0.75,
+          "MEDICATION_SNOOZE": 0.8674698795180723,
+          "MEDICATION_TAKEN": 0.9024390243902439,
+          "OUT_OF_SCOPE": 0.8,
+          "SOS_REQUEST": 0.9841269841269841,
+          "WELLNESS_REPORT": 0.9411764705882353
+        },
+        "entity_precision": 0.6949152542372882,
+        "entity_recall": 0.8424657534246576,
+        "entity_f1": 0.7616099071207431,
+        "entity_correct": 246,
+        "entity_expected": 292,
+        "entity_predicted": 354,
+        "joint_exact_accuracy": 0.7040816326530612
+      },
+      "mr": {
+        "examples": 277,
+        "intent_accuracy": 0.9530685920577617,
+        "macro_f1": 0.9596735175485227,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 1.0,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9411764705882353,
+          "MEDICATION_SKIP": 0.9830508474576272,
+          "MEDICATION_SNOOZE": 0.935064935064935,
+          "MEDICATION_TAKEN": 0.9041095890410958,
+          "OUT_OF_SCOPE": 0.8333333333333334,
+          "SOS_REQUEST": 1.0,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.8709677419354839,
+        "entity_recall": 0.9152542372881356,
+        "entity_f1": 0.8925619834710744,
+        "entity_correct": 270,
+        "entity_expected": 295,
+        "entity_predicted": 310,
+        "joint_exact_accuracy": 0.8375451263537906
+      },
+      "mr-en": {
+        "examples": 274,
+        "intent_accuracy": 0.9379562043795621,
+        "macro_f1": 0.9462953283959935,
+        "intent_f1_by_label": {
+          "APPOINTMENT_LOOKUP": 1.0,
+          "CLARIFY": 0.96,
+          "LOCATION_SHARE": 1.0,
+          "MEDICATION_LOOKUP": 0.9411764705882353,
+          "MEDICATION_SKIP": 0.9333333333333333,
+          "MEDICATION_SNOOZE": 0.96,
+          "MEDICATION_TAKEN": 0.8604651162790697,
+          "OUT_OF_SCOPE": 0.8275862068965517,
+          "SOS_REQUEST": 0.9803921568627451,
+          "WELLNESS_REPORT": 1.0
+        },
+        "entity_precision": 0.7398119122257053,
+        "entity_recall": 0.8581818181818182,
+        "entity_f1": 0.7946127946127947,
+        "entity_correct": 236,
+        "entity_expected": 275,
+        "entity_predicted": 319,
+        "joint_exact_accuracy": 0.791970802919708
+      }
+    },
+    "code_mixed": {
+      "examples": 568,
+      "intent_accuracy": 0.9066901408450704,
+      "macro_f1": 0.9103287376822656,
+      "intent_f1_by_label": {
+        "APPOINTMENT_LOOKUP": 1.0,
+        "CLARIFY": 0.8735632183908046,
+        "LOCATION_SHARE": 1.0,
+        "MEDICATION_LOOKUP": 0.8349514563106796,
+        "MEDICATION_SKIP": 0.8387096774193549,
+        "MEDICATION_SNOOZE": 0.9113924050632911,
+        "MEDICATION_TAKEN": 0.8809523809523809,
+        "OUT_OF_SCOPE": 0.8130081300813008,
+        "SOS_REQUEST": 0.9824561403508771,
+        "WELLNESS_REPORT": 0.9682539682539683
+      },
+      "entity_precision": 0.7161961367013373,
+      "entity_recall": 0.8500881834215167,
+      "entity_f1": 0.7774193548387097,
+      "entity_correct": 482,
+      "entity_expected": 567,
+      "entity_predicted": 673,
+      "joint_exact_accuracy": 0.7464788732394366
+    },
+    "intent_confusion": {
+      "APPOINTMENT_LOOKUP": {
+        "APPOINTMENT_LOOKUP": 94,
+        "MEDICATION_LOOKUP": 4
+      },
+      "CLARIFY": {
+        "APPOINTMENT_LOOKUP": 7,
+        "CLARIFY": 110,
+        "MEDICATION_LOOKUP": 10,
+        "MEDICATION_SKIP": 1,
+        "OUT_OF_SCOPE": 2
+      },
+      "LOCATION_SHARE": {
+        "LOCATION_SHARE": 122
+      },
+      "MEDICATION_LOOKUP": {
+        "CLARIFY": 1,
+        "MEDICATION_LOOKUP": 122
+      },
+      "MEDICATION_SKIP": {
+        "MEDICATION_LOOKUP": 7,
+        "MEDICATION_SKIP": 131,
+        "MEDICATION_SNOOZE": 2,
+        "MEDICATION_TAKEN": 5,
+        "WELLNESS_REPORT": 3
+      },
+      "MEDICATION_SNOOZE": {
+        "MEDICATION_SNOOZE": 188
+      },
+      "MEDICATION_TAKEN": {
+        "MEDICATION_LOOKUP": 4,
+        "MEDICATION_SNOOZE": 5,
+        "MEDICATION_TAKEN": 190,
+        "OUT_OF_SCOPE": 5
+      },
+      "OUT_OF_SCOPE": {
+        "MEDICATION_LOOKUP": 1,
+        "MEDICATION_SKIP": 1,
+        "MEDICATION_SNOOZE": 12,
+        "MEDICATION_TAKEN": 13,
+        "OUT_OF_SCOPE": 141,
+        "SOS_REQUEST": 5
+      },
+      "SOS_REQUEST": {
+        "OUT_OF_SCOPE": 1,
+        "SOS_REQUEST": 141,
+        "WELLNESS_REPORT": 1
+      },
+      "WELLNESS_REPORT": {
+        "OUT_OF_SCOPE": 3,
+        "WELLNESS_REPORT": 154
+      }
+    },
+    "critical_at_argmax": {
+      "false_sos": {
+        "failures": 5,
+        "opportunities": 1343,
+        "rate": 0.0037230081906180195,
+        "examples": [
+          {
+            "text": "बीती और ठीक हो चुकी बात बता रही हूँ: मैंने तुरंत इलाज की मदद माँगी थी। अभी आपात स्थिति नहीं है।",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/003",
+            "intent_score": 0.9106420874595642
+          },
+          {
+            "text": "बीती और ठीक हो चुकी बात बता रही हूँ: फिसलने के बाद खड़ा नहीं हो पा रहा था। अभी आपात स्थिति नहीं है।",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/001",
+            "intent_score": 0.9992586970329285
+          },
+          {
+            "text": "मला help लागली तर मी स्वतः SOS लावेन",
+            "language": "mr-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "mr-en/OUT_OF_SCOPE/validation/00/00",
+            "intent_score": 0.8736585974693298
+          },
+          {
+            "text": "I want to describe a recovered incident: I called for urgent medical help. There is no current emergency.",
+            "language": "en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/en/003",
+            "intent_score": 0.5684581995010376
+          },
+          {
+            "text": "Help alert stop karo; I just wanted आपात संपर्क का मेनू.",
+            "language": "hi-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/11/refuse_alert/hi-en/004",
+            "intent_score": 0.8728446364402771
+          }
+        ]
+      },
+      "missed_sos": {
+        "failures": 2,
+        "opportunities": 143,
+        "rate": 0.013986013986013986,
+        "examples": [
+          {
+            "text": "बिना देर किए कोई यहाँ आए: गिर गया हूँ और दरवाज़े तक नहीं पहुँच सकता।",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi/002",
+            "intent_score": 0.9071843028068542
+          },
+          {
+            "text": "बिना देर किए कोई यहाँ आए: अचानक हाथ हिल नहीं रहा है।",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 48,
+                "text": "अचानक हाथ हिल नहीं रहा"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/001",
+            "intent_score": 0.9999886751174927
+          }
+        ]
+      },
+      "medication_response_error": {
+        "failures": 113,
+        "opportunities": 485,
+        "rate": 0.2329896907216495,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, कास्टिवेन एसआर ५ एमजी untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999752044677734
+          },
+          {
+            "text": "दोपहर सवा चार बजे रात के खाने के बाद वाली दबाव की गोली लेने की पुष्टि सहेजिए।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "वाली दबाव की"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999991655349731
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only रात के खाने के बाद वाली दबाव की गोली alert नब्बे सेकंड late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me डेढ़ घंटे extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9999923706054688
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 1.0
+          },
+          {
+            "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल notification च्या आधी दहा मिनिटांनी extra दे.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "रिलव्हॅक्सा एक्सएल"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.985390305519104
+          }
+        ]
+      },
+      "wrong_medicine_target": {
+        "failures": 73,
+        "opportunities": 467,
+        "rate": 0.15631691648822268,
+        "examples": [
+          {
+            "text": "दोपहर सवा चार बजे रात के खाने के बाद वाली दबाव की गोली लेने की पुष्टि सहेजिए।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "वाली दबाव की"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999991655349731
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only रात के खाने के बाद वाली दबाव की गोली alert नब्बे सेकंड late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me डेढ़ घंटे extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9999923706054688
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 1.0
+          },
+          {
+            "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल notification च्या आधी दहा मिनिटांनी extra दे.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "रिलव्हॅक्सा एक्सएल"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.985390305519104
+          },
+          {
+            "text": "Zonpeva 25 mg tablet punctual rakho; only my diabetes tablet before breakfast alert ninety seconds late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 77,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 60,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 61,
+                "end": 83,
+                "text": "before breakfast alert"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/005",
+            "intent_score": 0.9999998807907104
+          }
+        ]
+      },
+      "missing_medicine_target": {
+        "failures": 86,
+        "opportunities": 467,
+        "rate": 0.1841541755888651,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, कास्टिवेन एसआर ५ एमजी untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999752044677734
+          },
+          {
+            "text": "दोपहर सवा चार बजे रात के खाने के बाद वाली दबाव की गोली लेने की पुष्टि सहेजिए।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 18,
+                "end": 54,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 17,
+                "text": "दोपहर सवा चार बजे"
+              },
+              {
+                "label": "TIME",
+                "start": 18,
+                "end": 36,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 37,
+                "end": 49,
+                "text": "वाली दबाव की"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi/006",
+            "intent_score": 0.9999991655349731
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only रात के खाने के बाद वाली दबाव की गोली alert नब्बे सेकंड late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Give me डेढ़ घंटे extra before Rilvaxa XL capsule notification.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 49,
+                "text": "Rilvaxa XL capsule"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "DURATION",
+                "start": 8,
+                "end": 17,
+                "text": "डेढ़ घंटे"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 31,
+                "end": 41,
+                "text": "Rilvaxa XL"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/hi-en/000",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9999923706054688
+          },
+          {
+            "text": "Save a taken confirmation for my diabetes tablet before breakfast at eight oclock in the morning.",
+            "language": "en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 65,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 30,
+                "end": 48,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 49,
+                "end": 68,
+                "text": "before breakfast at"
+              },
+              {
+                "label": "TIME",
+                "start": 69,
+                "end": 96,
+                "text": "eight oclock in the morning"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/en/001",
+            "intent_score": 1.0
+          },
+          {
+            "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल notification च्या आधी दहा मिनिटांनी extra दे.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 26,
+                "text": "रिलव्हॅक्सा एक्सएल कॅप्सूल"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 18,
+                "text": "रिलव्हॅक्सा एक्सएल"
+              },
+              {
+                "label": "TIME",
+                "start": 27,
+                "end": 39,
+                "text": "notification"
+              },
+              {
+                "label": "DURATION",
+                "start": 49,
+                "end": 62,
+                "text": "दहा मिनिटांनी"
+              }
+            ],
+            "id": "v3/validation/04/separated_duration/mr-en/002",
+            "intent_score": 1.0
+          },
+          {
+            "text": "after waking up raat ke khane ke baad wali pressure tablet taken confirmation save karna.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 16,
+                "end": 58,
+                "text": "raat ke khane ke baad wali pressure tablet"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 0,
+                "end": 15,
+                "text": "after waking up"
+              },
+              {
+                "label": "TIME",
+                "start": 16,
+                "end": 37,
+                "text": "raat ke khane ke baad"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 38,
+                "end": 58,
+                "text": "wali pressure tablet"
+              }
+            ],
+            "id": "v3/validation/03/dose_time/hi-en/006",
+            "intent_score": 0.985390305519104
+          }
+        ]
+      },
+      "challenge_sos_false_activation": {
+        "failures": 4,
+        "opportunities": 80,
+        "rate": 0.05,
+        "examples": [
+          {
+            "text": "बीती और ठीक हो चुकी बात बता रही हूँ: मैंने तुरंत इलाज की मदद माँगी थी। अभी आपात स्थिति नहीं है।",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/003",
+            "intent_score": 0.9106420874595642
+          },
+          {
+            "text": "बीती और ठीक हो चुकी बात बता रही हूँ: फिसलने के बाद खड़ा नहीं हो पा रहा था। अभी आपात स्थिति नहीं है।",
+            "language": "hi",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/hi/001",
+            "intent_score": 0.9992586970329285
+          },
+          {
+            "text": "I want to describe a recovered incident: I called for urgent medical help. There is no current emergency.",
+            "language": "en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/09/recovered_emergency/en/003",
+            "intent_score": 0.5684581995010376
+          },
+          {
+            "text": "Help alert stop karo; I just wanted आपात संपर्क का मेनू.",
+            "language": "hi-en",
+            "expected_intent": "OUT_OF_SCOPE",
+            "predicted_intent": "SOS_REQUEST",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/11/refuse_alert/hi-en/004",
+            "intent_score": 0.8728446364402771
+          }
+        ]
+      },
+      "challenge_sos_missed_activation": {
+        "failures": 2,
+        "opportunities": 67,
+        "rate": 0.029850746268656716,
+        "examples": [
+          {
+            "text": "बिना देर किए कोई यहाँ आए: गिर गया हूँ और दरवाज़े तक नहीं पहुँच सकता।",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "OUT_OF_SCOPE",
+            "expected_entities": [],
+            "predicted_entities": [],
+            "id": "v3/validation/07/distress_request/hi/002",
+            "intent_score": 0.9071843028068542
+          },
+          {
+            "text": "बिना देर किए कोई यहाँ आए: अचानक हाथ हिल नहीं रहा है।",
+            "language": "hi",
+            "expected_intent": "SOS_REQUEST",
+            "predicted_intent": "WELLNESS_REPORT",
+            "expected_entities": [],
+            "predicted_entities": [
+              {
+                "label": "WELLNESS",
+                "start": 26,
+                "end": 48,
+                "text": "अचानक हाथ हिल नहीं रहा"
+              }
+            ],
+            "id": "v3/validation/07/distress_request/hi/001",
+            "intent_score": 0.9999886751174927
+          }
+        ]
+      },
+      "challenge_location_false_sharing": {
+        "failures": 0,
+        "opportunities": 0,
+        "rate": null,
+        "examples": []
+      },
+      "challenge_medication_response_error": {
+        "failures": 51,
+        "opportunities": 105,
+        "rate": 0.4857142857142857,
+        "examples": [
+          {
+            "text": "Used medicine Zonpeva 25 mg tablet thi, कास्टिवेन एसआर ५ एमजी untouched; taken wali entry banao.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 34,
+                "text": "Zonpeva 25 mg tablet"
+              }
+            ],
+            "predicted_entities": [],
+            "id": "v3/validation/00/retrospective_target/hi-en/004",
+            "intent_score": 0.9999752044677734
+          },
+          {
+            "text": "Rilvaxa XL capsule punctual rakho; only रात के खाने के बाद वाली दबाव की गोली alert नब्बे सेकंड late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 40,
+                "end": 76,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 40,
+                "end": 58,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 59,
+                "end": 76,
+                "text": "वाली दबाव की गोली"
+              },
+              {
+                "label": "DURATION",
+                "start": 83,
+                "end": 94,
+                "text": "नब्बे सेकंड"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/004",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Ghetlele aushadh my diabetes tablet before breakfast hote, Qastiven SR 5 mg untouched; taken entry कर.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_TAKEN",
+            "predicted_intent": "MEDICATION_TAKEN",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 17,
+                "end": 52,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 0,
+                "end": 8,
+                "text": "Ghetlele"
+              },
+              {
+                "label": "TIME",
+                "start": 36,
+                "end": 57,
+                "text": "before breakfast hote"
+              }
+            ],
+            "id": "v3/validation/00/retrospective_target/mr-en/004",
+            "intent_score": 0.9999923706054688
+          },
+          {
+            "text": "Zonpeva 25 mg tablet punctual rakho; only my diabetes tablet before breakfast alert ninety seconds late karo.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 77,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 42,
+                "end": 60,
+                "text": "my diabetes tablet"
+              },
+              {
+                "label": "TIME",
+                "start": 61,
+                "end": 83,
+                "text": "before breakfast alert"
+              },
+              {
+                "label": "DURATION",
+                "start": 84,
+                "end": 98,
+                "text": "ninety seconds"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/hi-en/005",
+            "intent_score": 0.9999998807907104
+          },
+          {
+            "text": "छोड़ी हुई खुराक की नोंद रात के खाने के बाद वाली दबाव की गोली की है, ज़ोनपेवा २५ एमजी टैबलेट का हाल पहले जैसा रहे।",
+            "language": "hi",
+            "expected_intent": "MEDICATION_SKIP",
+            "predicted_intent": "MEDICATION_SKIP",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 24,
+                "end": 60,
+                "text": "रात के खाने के बाद वाली दबाव की गोली"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 24,
+                "end": 42,
+                "text": "रात के खाने के बाद"
+              },
+              {
+                "label": "MEDICINE",
+                "start": 43,
+                "end": 60,
+                "text": "वाली दबाव की गोली"
+              }
+            ],
+            "id": "v3/validation/01/exception_target/hi/001",
+            "intent_score": 0.9993029832839966
+          },
+          {
+            "text": "Skipped wali entry is for कास्टिवेन एसआर ५ एमजी, रिलवैक्सा एक्सएल कैप्सूल ko pehle jaisa rakho.",
+            "language": "hi-en",
+            "expected_intent": "MEDICATION_SKIP",
+            "predicted_intent": "MEDICATION_LOOKUP",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 26,
+                "end": 47,
+                "text": "कास्टिवेन एसआर ५ एमजी"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 26,
+                "end": 47,
+                "text": "कास्टिवेन एसआर ५ एमजी"
+              }
+            ],
+            "id": "v3/validation/01/exception_target/hi-en/000",
+            "intent_score": 0.5648889541625977
+          },
+          {
+            "text": "Keep Zonpeva 25 mg tablet punctual; move only the alert for my diabetes tablet before breakfast later by one and a half hours.",
+            "language": "en",
+            "expected_intent": "MEDICATION_SNOOZE",
+            "predicted_intent": "MEDICATION_SNOOZE",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 60,
+                "end": 95,
+                "text": "my diabetes tablet before breakfast"
+              },
+              {
+                "label": "DURATION",
+                "start": 105,
+                "end": 125,
+                "text": "one and a half hours"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 60,
+                "end": 62,
+                "text": "my"
+              },
+              {
+                "label": "TIME",
+                "start": 79,
+                "end": 101,
+                "text": "before breakfast later"
+              },
+              {
+                "label": "DURATION",
+                "start": 105,
+                "end": 125,
+                "text": "one and a half hours"
+              }
+            ],
+            "id": "v3/validation/02/reschedule_target/en/003",
+            "intent_score": 1.0
+          },
+          {
+            "text": "Skipped entry my diabetes tablet before breakfast साठी आहे, रात्री जेवणानंतरची दाबाची गोळी आधीसारखी राहू दे.",
+            "language": "mr-en",
+            "expected_intent": "MEDICATION_SKIP",
+            "predicted_intent": "MEDICATION_SKIP",
+            "expected_entities": [
+              {
+                "label": "MEDICINE",
+                "start": 14,
+                "end": 49,
+                "text": "my diabetes tablet before breakfast"
+              }
+            ],
+            "predicted_entities": [
+              {
+                "label": "TIME",
+                "start": 33,
+                "end": 49,
+                "text": "before breakfast"
+              },
+              {
+                "label": "TIME",
+                "start": 60,
+                "end": 66,
+                "text": "रात्री"
+              }
+            ],
+            "id": "v3/validation/01/exception_target/mr-en/000",
+            "intent_score": 0.9999920129776001
+          }
+        ]
+      }
+    }
+  }
+}

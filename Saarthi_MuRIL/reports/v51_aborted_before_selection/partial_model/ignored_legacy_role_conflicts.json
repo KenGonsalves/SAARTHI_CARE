@@ -1,0 +1,92 @@
+[
+  {
+    "id": "v2/hard/en/MEDICATION_TAKEN/647c5a3b9ca5723a/01/05",
+    "candidate": {
+      "start": 33,
+      "end": 54,
+      "text": "thirty Briveta Junior",
+      "label": "MEDICINE",
+      "target": false
+    },
+    "conflicting_gold": [
+      {
+        "label": "TIME",
+        "start": 28,
+        "end": 39,
+        "text": "nine thirty"
+      }
+    ]
+  },
+  {
+    "id": "v2/hard/en/MEDICATION_TAKEN/647c5a3b9ca5723a/01/00",
+    "candidate": {
+      "start": 35,
+      "end": 53,
+      "text": "evening Kelmora XR",
+      "label": "MEDICINE",
+      "target": false
+    },
+    "conflicting_gold": [
+      {
+        "label": "TIME",
+        "start": 30,
+        "end": 42,
+        "text": "this evening"
+      }
+    ]
+  },
+  {
+    "id": "v2/hard/en/MEDICATION_TAKEN/647c5a3b9ca5723a/01/06",
+    "candidate": {
+      "start": 35,
+      "end": 58,
+      "text": "past seven Nelmiva Plus",
+      "label": "MEDICINE",
+      "target": false
+    },
+    "conflicting_gold": [
+      {
+        "label": "TIME",
+        "start": 30,
+        "end": 45,
+        "text": "half past seven"
+      }
+    ]
+  },
+  {
+    "id": "v2/hard/en/MEDICATION_TAKEN/647c5a3b9ca5723a/01/01",
+    "candidate": {
+      "start": 34,
+      "end": 53,
+      "text": "breakfast Fenvora-D",
+      "label": "MEDICINE",
+      "target": false
+    },
+    "conflicting_gold": [
+      {
+        "label": "TIME",
+        "start": 27,
+        "end": 43,
+        "text": "before breakfast"
+      }
+    ]
+  },
+  {
+    "id": "v2/hard/en/MEDICATION_TAKEN/647c5a3b9ca5723a/01/04",
+    "candidate": {
+      "start": 32,
+      "end": 45,
+      "text": "AM Briveta 20",
+      "label": "MEDICINE",
+      "target": false
+    },
+    "conflicting_gold": [
+      {
+        "label": "TIME",
+        "start": 30,
+        "end": 34,
+        "text": "8 AM"
+      }
+    ]
+  }
+]

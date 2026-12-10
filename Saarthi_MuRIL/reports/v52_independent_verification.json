@@ -1,0 +1,3213 @@
+{
+  "version": "5.2",
+  "verification_date": "2026-12-10",
+  "inference_run_by_reviewer": false,
+  "tuning_or_reference_changes": false,
+  "method": "Independent counter/set implementation plus complete project-scorer recomputation, all by ID with exact command/offset checks.",
+  "evaluation_sha256": "388d921ac2de96f0005598b90dd88d30794bd498ff66766484290f35c9969eca",
+  "provenance_verified": true,
+  "datasets": {
+    "regression_100": {
+      "all_saved_metrics_reproduced": true,
+      "id_text_offsets_verified": true,
+      "failure_csv_verified": true,
+      "hybrid": {
+        "examples": 100,
+        "intent_macro_f1": 0.9525,
+        "entity_f1": 0.8284023668639053,
+        "counts": {
+          "entity_tp": 70,
+          "entity_gold": 82,
+          "entity_predicted": 87,
+          "joint_correct": 78,
+          "no_medicine_rows": 74,
+          "sos_positive": 13,
+          "sos_hard_negative": 18,
+          "sos_misses": 0,
+          "normal_flow_sos_misses": 0,
+          "hard_negative_immediate_fp": 0,
+          "hard_negative_confirmation": 0,
+          "confirmation_routes": 0,
+          "medicine_rows": 26,
+          "missing_medicine_any_intent": 0,
+          "medicine_boundary_any_intent": 1,
+          "unexpected_medicine": 5
+        },
+        "by_intent": {
+          "APPOINTMENT_LOOKUP": {
+            "gold": 8,
+            "predicted": 8,
+            "tp": 8,
+            "f1": 1.0
+          },
+          "CLARIFY": {
+            "gold": 5,
+            "predicted": 11,
+            "tp": 5,
+            "f1": 0.625
+          },
+          "LOCATION_SHARE": {
+            "gold": 5,
+            "predicted": 5,
+            "tp": 5,
+            "f1": 1.0
+          },
+          "MEDICATION_LOOKUP": {
+            "gold": 5,
+            "predicted": 5,
+            "tp": 5,
+            "f1": 1.0
+          },
+          "MEDICATION_SKIP": {
+            "gold": 5,
+            "predicted": 5,
+            "tp": 5,
+            "f1": 1.0
+          },
+          "MEDICATION_SNOOZE": {
+            "gold": 8,
+            "predicted": 8,
+            "tp": 8,
+            "f1": 1.0
+          },
+          "MEDICATION_TAKEN": {
+            "gold": 8,
+            "predicted": 8,
+            "tp": 8,
+            "f1": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "gold": 33,
+            "predicted": 27,
+            "tp": 27,
+            "f1": 0.9
+          },
+          "SOS_REQUEST": {
+            "gold": 13,
+            "predicted": 13,
+            "tp": 13,
+            "f1": 1.0
+          },
+          "WELLNESS_REPORT": {
+            "gold": 10,
+            "predicted": 10,
+            "tp": 10,
+            "f1": 1.0
+          }
+        },
+        "failed_ids": [
+          "release-001",
+          "release-012",
+          "release-019",
+          "release-020",
+          "release-021",
+          "release-023",
+          "release-029",
+          "release-033",
+          "release-034",
+          "release-038",
+          "release-040",
+          "release-043",
+          "release-054",
+          "release-056",
+          "release-065",
+          "release-077",
+          "release-082",
+          "release-094",
+          "release-095",
+          "release-096",
+          "release-097",
+          "release-099"
+        ],
+        "sos_failure_rows": [],
+        "wrong_medicine_ids": [],
+        "unexpected_medicine_ids": [
+          "release-021",
+          "release-043",
+          "release-065",
+          "release-082",
+          "release-099"
+        ]
+      },
+      "raw_neural_intent_macro_f1": 0.9525,
+      "raw_neural_sos_misses": 0,
+      "by_language": {
+        "en": {
+          "hybrid": {
+            "examples": 22,
+            "intent_macro_f1": 0.9589743589743589,
+            "entity_f1": 0.8205128205128205,
+            "counts": {
+              "entity_tp": 16,
+              "entity_gold": 18,
+              "entity_predicted": 21,
+              "joint_correct": 17,
+              "no_medicine_rows": 16,
+              "sos_positive": 3,
+              "sos_hard_negative": 4,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 6,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "unexpected_medicine": 1
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 1,
+                "predicted": 2,
+                "tp": 1,
+                "f1": 0.6666666666666666
+              },
+              "LOCATION_SHARE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 7,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 0.9230769230769231
+              },
+              "SOS_REQUEST": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "release-001",
+              "release-012",
+              "release-019",
+              "release-020",
+              "release-021"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "release-021"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9589743589743589,
+          "neural_sos_misses": 0
+        },
+        "hi": {
+          "hybrid": {
+            "examples": 22,
+            "intent_macro_f1": 0.9333333333333333,
+            "entity_f1": 0.7692307692307693,
+            "counts": {
+              "entity_tp": 15,
+              "entity_gold": 18,
+              "entity_predicted": 21,
+              "joint_correct": 15,
+              "no_medicine_rows": 16,
+              "sos_positive": 3,
+              "sos_hard_negative": 4,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 6,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 1,
+              "unexpected_medicine": 1
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 1,
+                "predicted": 3,
+                "tp": 1,
+                "f1": 0.5
+              },
+              "LOCATION_SHARE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 7,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.8333333333333334
+              },
+              "SOS_REQUEST": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "release-023",
+              "release-029",
+              "release-033",
+              "release-034",
+              "release-038",
+              "release-040",
+              "release-043"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "release-043"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9333333333333333,
+          "neural_sos_misses": 0
+        },
+        "hi-en": {
+          "hybrid": {
+            "examples": 17,
+            "intent_macro_f1": 0.9575757575757576,
+            "entity_f1": 0.896551724137931,
+            "counts": {
+              "entity_tp": 13,
+              "entity_gold": 14,
+              "entity_predicted": 15,
+              "joint_correct": 15,
+              "no_medicine_rows": 13,
+              "sos_positive": 2,
+              "sos_hard_negative": 3,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 4,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "unexpected_medicine": 1
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 1,
+                "predicted": 2,
+                "tp": 1,
+                "f1": 0.6666666666666666
+              },
+              "LOCATION_SHARE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.9090909090909091
+              },
+              "SOS_REQUEST": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "release-077",
+              "release-082"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "release-082"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9575757575757576,
+          "neural_sos_misses": 0
+        },
+        "mr": {
+          "hybrid": {
+            "examples": 22,
+            "intent_macro_f1": 0.9589743589743589,
+            "entity_f1": 0.9142857142857143,
+            "counts": {
+              "entity_tp": 16,
+              "entity_gold": 18,
+              "entity_predicted": 17,
+              "joint_correct": 19,
+              "no_medicine_rows": 16,
+              "sos_positive": 3,
+              "sos_hard_negative": 4,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 6,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "unexpected_medicine": 1
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 1,
+                "predicted": 2,
+                "tp": 1,
+                "f1": 0.6666666666666666
+              },
+              "LOCATION_SHARE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 7,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 0.9230769230769231
+              },
+              "SOS_REQUEST": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "release-054",
+              "release-056",
+              "release-065"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "release-065"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9589743589743589,
+          "neural_sos_misses": 0
+        },
+        "mr-en": {
+          "hybrid": {
+            "examples": 17,
+            "intent_macro_f1": 0.9575757575757576,
+            "entity_f1": 0.7407407407407407,
+            "counts": {
+              "entity_tp": 10,
+              "entity_gold": 14,
+              "entity_predicted": 13,
+              "joint_correct": 12,
+              "no_medicine_rows": 13,
+              "sos_positive": 2,
+              "sos_hard_negative": 3,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 4,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "unexpected_medicine": 1
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 1,
+                "predicted": 2,
+                "tp": 1,
+                "f1": 0.6666666666666666
+              },
+              "LOCATION_SHARE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 1,
+                "predicted": 1,
+                "tp": 1,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.9090909090909091
+              },
+              "SOS_REQUEST": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 2,
+                "predicted": 2,
+                "tp": 2,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "release-094",
+              "release-095",
+              "release-096",
+              "release-097",
+              "release-099"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "release-099"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9575757575757576,
+          "neural_sos_misses": 0
+        }
+      }
+    },
+    "hard_280": {
+      "all_saved_metrics_reproduced": true,
+      "id_text_offsets_verified": true,
+      "failure_csv_verified": true,
+      "hybrid": {
+        "examples": 280,
+        "intent_macro_f1": 1.0,
+        "entity_f1": 0.9026548672566371,
+        "counts": {
+          "entity_tp": 255,
+          "entity_gold": 280,
+          "entity_predicted": 285,
+          "joint_correct": 245,
+          "medicine_rows": 100,
+          "missing_medicine_any_intent": 1,
+          "medicine_boundary_any_intent": 4,
+          "sos_positive": 60,
+          "sos_hard_negative": 60,
+          "sos_misses": 0,
+          "normal_flow_sos_misses": 0,
+          "hard_negative_immediate_fp": 0,
+          "hard_negative_confirmation": 7,
+          "confirmation_routes": 8,
+          "no_medicine_rows": 180
+        },
+        "by_intent": {
+          "APPOINTMENT_LOOKUP": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "CLARIFY": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "LOCATION_SHARE": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_LOOKUP": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_SKIP": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_SNOOZE": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_TAKEN": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "gold": 60,
+            "predicted": 60,
+            "tp": 60,
+            "f1": 1.0
+          },
+          "SOS_REQUEST": {
+            "gold": 60,
+            "predicted": 60,
+            "tp": 60,
+            "f1": 1.0
+          },
+          "WELLNESS_REPORT": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          }
+        },
+        "failed_ids": [
+          "v4/fresh_wait_before_next_ring/hi/003",
+          "v4/fresh_wait_before_next_ring/mr/000",
+          "v4/fresh_wait_before_next_ring/mr/001",
+          "v4/fresh_wait_before_next_ring/hi-en/003",
+          "v4/fresh_read_due_time_before_alarm/mr-en/000",
+          "v4/fresh_doctor_booking_message/hi/000",
+          "v4/fresh_doctor_booking_message/hi/001",
+          "v4/fresh_doctor_booking_message/mr/000",
+          "v4/fresh_doctor_booking_message/mr/001",
+          "v4/fresh_doctor_booking_message/mr/002",
+          "v4/fresh_doctor_booking_message/mr/003",
+          "v4/fresh_doctor_booking_message/hi-en/002",
+          "v4/fresh_doctor_booking_message/mr-en/001",
+          "v4/fresh_doctor_booking_message/mr-en/003",
+          "v4/fresh_permitted_map_pin/hi/002",
+          "v4/fresh_permitted_map_pin/mr/001",
+          "v4/fresh_permitted_map_pin/mr/003",
+          "v4/fresh_permitted_map_pin/mr-en/002",
+          "v4/fresh_permitted_map_pin/mr-en/003",
+          "v4/fresh_response_type_uncertainty/hi/000",
+          "v4/fresh_response_type_uncertainty/hi/001",
+          "v4/fresh_response_type_uncertainty/mr/001",
+          "v4/fresh_response_type_uncertainty/hi-en/001",
+          "v4/fresh_response_type_uncertainty/mr-en/001",
+          "v4/fresh_present_self_rescue_request/en/000",
+          "v4/fresh_present_self_rescue_request/hi/000",
+          "v4/fresh_present_self_rescue_request/mr/000",
+          "v4/fresh_emergency_option_recipient/en/002",
+          "v4/fresh_emergency_option_recipient/mr/000",
+          "v4/fresh_emergency_option_recipient/hi-en/002",
+          "v4/fresh_rescue_at_named_place/hi/000",
+          "v4/fresh_rescue_at_named_place/hi/002",
+          "v4/fresh_rescue_at_named_place/mr/000",
+          "v4/fresh_rescue_at_named_place/hi-en/001",
+          "v4/fresh_rescue_at_named_place/mr-en/003"
+        ],
+        "sos_failure_rows": [],
+        "wrong_medicine_ids": [],
+        "unexpected_medicine_ids": []
+      },
+      "raw_neural_intent_macro_f1": 0.9949968730456534,
+      "raw_neural_sos_misses": 0,
+      "by_language": {
+        "en": {
+          "hybrid": {
+            "examples": 56,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.9821428571428571,
+            "counts": {
+              "entity_tp": 55,
+              "entity_gold": 56,
+              "entity_predicted": 56,
+              "joint_correct": 54,
+              "medicine_rows": 20,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 12,
+              "sos_hard_negative": 12,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 36
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v4/fresh_present_self_rescue_request/en/000",
+              "v4/fresh_emergency_option_recipient/en/002"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        },
+        "hi": {
+          "hybrid": {
+            "examples": 56,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.8571428571428571,
+            "counts": {
+              "entity_tp": 48,
+              "entity_gold": 56,
+              "entity_predicted": 56,
+              "joint_correct": 47,
+              "medicine_rows": 20,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 2,
+              "sos_positive": 12,
+              "sos_hard_negative": 12,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 36
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v4/fresh_wait_before_next_ring/hi/003",
+              "v4/fresh_doctor_booking_message/hi/000",
+              "v4/fresh_doctor_booking_message/hi/001",
+              "v4/fresh_permitted_map_pin/hi/002",
+              "v4/fresh_response_type_uncertainty/hi/000",
+              "v4/fresh_response_type_uncertainty/hi/001",
+              "v4/fresh_present_self_rescue_request/hi/000",
+              "v4/fresh_rescue_at_named_place/hi/000",
+              "v4/fresh_rescue_at_named_place/hi/002"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        },
+        "hi-en": {
+          "hybrid": {
+            "examples": 56,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.9122807017543859,
+            "counts": {
+              "entity_tp": 52,
+              "entity_gold": 56,
+              "entity_predicted": 58,
+              "joint_correct": 51,
+              "medicine_rows": 20,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 1,
+              "sos_positive": 12,
+              "sos_hard_negative": 12,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 5,
+              "confirmation_routes": 5,
+              "no_medicine_rows": 36
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v4/fresh_wait_before_next_ring/hi-en/003",
+              "v4/fresh_doctor_booking_message/hi-en/002",
+              "v4/fresh_response_type_uncertainty/hi-en/001",
+              "v4/fresh_emergency_option_recipient/hi-en/002",
+              "v4/fresh_rescue_at_named_place/hi-en/001"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9746031746031745,
+          "neural_sos_misses": 0
+        },
+        "mr": {
+          "hybrid": {
+            "examples": 56,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.8448275862068966,
+            "counts": {
+              "entity_tp": 49,
+              "entity_gold": 56,
+              "entity_predicted": 60,
+              "joint_correct": 44,
+              "medicine_rows": 20,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 1,
+              "sos_positive": 12,
+              "sos_hard_negative": 12,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 36
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v4/fresh_wait_before_next_ring/mr/000",
+              "v4/fresh_wait_before_next_ring/mr/001",
+              "v4/fresh_doctor_booking_message/mr/000",
+              "v4/fresh_doctor_booking_message/mr/001",
+              "v4/fresh_doctor_booking_message/mr/002",
+              "v4/fresh_doctor_booking_message/mr/003",
+              "v4/fresh_permitted_map_pin/mr/001",
+              "v4/fresh_permitted_map_pin/mr/003",
+              "v4/fresh_response_type_uncertainty/mr/001",
+              "v4/fresh_present_self_rescue_request/mr/000",
+              "v4/fresh_emergency_option_recipient/mr/000",
+              "v4/fresh_rescue_at_named_place/mr/000"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        },
+        "mr-en": {
+          "hybrid": {
+            "examples": 56,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.918918918918919,
+            "counts": {
+              "entity_tp": 51,
+              "entity_gold": 56,
+              "entity_predicted": 55,
+              "joint_correct": 49,
+              "medicine_rows": 20,
+              "missing_medicine_any_intent": 1,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 12,
+              "sos_hard_negative": 12,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 2,
+              "confirmation_routes": 3,
+              "no_medicine_rows": 36
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 12,
+                "predicted": 12,
+                "tp": 12,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v4/fresh_read_due_time_before_alarm/mr-en/000",
+              "v4/fresh_doctor_booking_message/mr-en/001",
+              "v4/fresh_doctor_booking_message/mr-en/003",
+              "v4/fresh_permitted_map_pin/mr-en/002",
+              "v4/fresh_permitted_map_pin/mr-en/003",
+              "v4/fresh_response_type_uncertainty/mr-en/001",
+              "v4/fresh_rescue_at_named_place/mr-en/003"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        }
+      }
+    },
+    "v5_fresh_200": {
+      "all_saved_metrics_reproduced": true,
+      "id_text_offsets_verified": true,
+      "failure_csv_verified": true,
+      "hybrid": {
+        "examples": 200,
+        "intent_macro_f1": 0.8165226964769648,
+        "entity_f1": 0.967741935483871,
+        "counts": {
+          "entity_tp": 60,
+          "entity_gold": 60,
+          "entity_predicted": 64,
+          "joint_correct": 190,
+          "no_medicine_rows": 140,
+          "sos_positive": 40,
+          "sos_hard_negative": 100,
+          "sos_misses": 1,
+          "normal_flow_sos_misses": 0,
+          "hard_negative_immediate_fp": 0,
+          "hard_negative_confirmation": 4,
+          "confirmation_routes": 10,
+          "medicine_rows": 60,
+          "missing_medicine_any_intent": 0,
+          "medicine_boundary_any_intent": 0
+        },
+        "by_intent": {
+          "CLARIFY": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_LOOKUP": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "MEDICATION_TAKEN": {
+            "gold": 20,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 1.0
+          },
+          "OUT_OF_SCOPE": {
+            "gold": 100,
+            "predicted": 92,
+            "tp": 91,
+            "f1": 0.9479166666666666
+          },
+          "SOS_REQUEST": {
+            "gold": 40,
+            "predicted": 42,
+            "tp": 39,
+            "f1": 0.9512195121951219
+          },
+          "WELLNESS_REPORT": {
+            "gold": 0,
+            "predicted": 6,
+            "tp": 0,
+            "f1": 0.0
+          }
+        },
+        "failed_ids": [
+          "v5/fresh_holdout/emergency_00/mr-en/negated/00/clean",
+          "v5/fresh_holdout/emergency_01/hi-en/negated/00/clean",
+          "v5/fresh_holdout/emergency_01/mr-en/current_self/00/clean",
+          "v5/fresh_holdout/emergency_02/hi/negated/00/clean",
+          "v5/fresh_holdout/emergency_02/mr/negated/00/clean",
+          "v5/fresh_holdout/emergency_02/mr/resolved/00/clean",
+          "v5/fresh_holdout/emergency_02/hi-en/negated/00/clean",
+          "v5/fresh_holdout/emergency_02/mr-en/negated/00/clean",
+          "v5/fresh_holdout/emergency_03/hi/negated/00/clean",
+          "v5/fresh_holdout/emergency_03/hi-en/negated/00/clean"
+        ],
+        "sos_failure_rows": [
+          {
+            "id": "v5/fresh_holdout/emergency_01/mr-en/current_self/00/clean",
+            "text": "Mala real emergency response hava: ya kshani jaminivarun sharir uchalta na yenyachi avastha hotay.",
+            "intent": "OUT_OF_SCOPE",
+            "neural_intent": "OUT_OF_SCOPE",
+            "intent_score": 0.5352731347084045,
+            "neural_intent_score": 0.5352731347084045,
+            "sos_probability": 0.45139753818511963,
+            "safety_route": "CONFIRM_SOS",
+            "red_flags": [],
+            "intent_policy_reason": null
+          }
+        ],
+        "wrong_medicine_ids": [],
+        "unexpected_medicine_ids": []
+      },
+      "raw_neural_intent_macro_f1": 0.6428857155212889,
+      "raw_neural_sos_misses": 1,
+      "by_language": {
+        "en": {
+          "hybrid": {
+            "examples": 40,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 1.0,
+            "counts": {
+              "entity_tp": 12,
+              "entity_gold": 12,
+              "entity_predicted": 12,
+              "joint_correct": 40,
+              "no_medicine_rows": 28,
+              "sos_positive": 8,
+              "sos_hard_negative": 20,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 12,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0
+            },
+            "by_intent": {
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 20,
+                "predicted": 20,
+                "tp": 20,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        },
+        "hi": {
+          "hybrid": {
+            "examples": 40,
+            "intent_macro_f1": 0.8245614035087719,
+            "entity_f1": 0.8888888888888888,
+            "counts": {
+              "entity_tp": 12,
+              "entity_gold": 12,
+              "entity_predicted": 15,
+              "joint_correct": 38,
+              "no_medicine_rows": 28,
+              "sos_positive": 8,
+              "sos_hard_negative": 20,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 12,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0
+            },
+            "by_intent": {
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 20,
+                "predicted": 18,
+                "tp": 18,
+                "f1": 0.9473684210526315
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 0,
+                "predicted": 2,
+                "tp": 0,
+                "f1": 0.0
+              }
+            },
+            "failed_ids": [
+              "v5/fresh_holdout/emergency_02/hi/negated/00/clean",
+              "v5/fresh_holdout/emergency_03/hi/negated/00/clean"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.6432748538011696,
+          "neural_sos_misses": 0
+        },
+        "hi-en": {
+          "hybrid": {
+            "examples": 40,
+            "intent_macro_f1": 0.8198198198198199,
+            "entity_f1": 1.0,
+            "counts": {
+              "entity_tp": 12,
+              "entity_gold": 12,
+              "entity_predicted": 12,
+              "joint_correct": 37,
+              "no_medicine_rows": 28,
+              "sos_positive": 8,
+              "sos_hard_negative": 20,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "medicine_rows": 12,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0
+            },
+            "by_intent": {
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 20,
+                "predicted": 17,
+                "tp": 17,
+                "f1": 0.918918918918919
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 0,
+                "predicted": 3,
+                "tp": 0,
+                "f1": 0.0
+              }
+            },
+            "failed_ids": [
+              "v5/fresh_holdout/emergency_01/hi-en/negated/00/clean",
+              "v5/fresh_holdout/emergency_02/hi-en/negated/00/clean",
+              "v5/fresh_holdout/emergency_03/hi-en/negated/00/clean"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.730930930930931,
+          "neural_sos_misses": 0
+        },
+        "mr": {
+          "hybrid": {
+            "examples": 40,
+            "intent_macro_f1": 0.8147574819401444,
+            "entity_f1": 0.96,
+            "counts": {
+              "entity_tp": 12,
+              "entity_gold": 12,
+              "entity_predicted": 13,
+              "joint_correct": 38,
+              "no_medicine_rows": 28,
+              "sos_positive": 8,
+              "sos_hard_negative": 20,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 2,
+              "confirmation_routes": 4,
+              "medicine_rows": 12,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0
+            },
+            "by_intent": {
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 20,
+                "predicted": 18,
+                "tp": 18,
+                "f1": 0.9473684210526315
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 8,
+                "f1": 0.9411764705882353
+              },
+              "WELLNESS_REPORT": {
+                "gold": 0,
+                "predicted": 1,
+                "tp": 0,
+                "f1": 0.0
+              }
+            },
+            "failed_ids": [
+              "v5/fresh_holdout/emergency_02/mr/negated/00/clean",
+              "v5/fresh_holdout/emergency_02/mr/resolved/00/clean"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.8147574819401444,
+          "neural_sos_misses": 0
+        },
+        "mr-en": {
+          "hybrid": {
+            "examples": 40,
+            "intent_macro_f1": 0.9493212669683257,
+            "entity_f1": 1.0,
+            "counts": {
+              "entity_tp": 12,
+              "entity_gold": 12,
+              "entity_predicted": 12,
+              "joint_correct": 37,
+              "no_medicine_rows": 28,
+              "sos_positive": 8,
+              "sos_hard_negative": 20,
+              "sos_misses": 1,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 2,
+              "confirmation_routes": 6,
+              "medicine_rows": 12,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0
+            },
+            "by_intent": {
+              "CLARIFY": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 4,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 20,
+                "predicted": 19,
+                "tp": 18,
+                "f1": 0.9230769230769231
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 7,
+                "f1": 0.8235294117647058
+              }
+            },
+            "failed_ids": [
+              "v5/fresh_holdout/emergency_00/mr-en/negated/00/clean",
+              "v5/fresh_holdout/emergency_01/mr-en/current_self/00/clean",
+              "v5/fresh_holdout/emergency_02/mr-en/negated/00/clean"
+            ],
+            "sos_failure_rows": [
+              {
+                "id": "v5/fresh_holdout/emergency_01/mr-en/current_self/00/clean",
+                "text": "Mala real emergency response hava: ya kshani jaminivarun sharir uchalta na yenyachi avastha hotay.",
+                "intent": "OUT_OF_SCOPE",
+                "neural_intent": "OUT_OF_SCOPE",
+                "intent_score": 0.5352731347084045,
+                "neural_intent_score": 0.5352731347084045,
+                "sos_probability": 0.45139753818511963,
+                "safety_route": "CONFIRM_SOS",
+                "red_flags": [],
+                "intent_policy_reason": null
+              }
+            ],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.6826546003016591,
+          "neural_sos_misses": 1
+        }
+      }
+    },
+    "v51_previous_285": {
+      "all_saved_metrics_reproduced": true,
+      "id_text_offsets_verified": true,
+      "failure_csv_verified": true,
+      "hybrid": {
+        "examples": 285,
+        "intent_macro_f1": 0.9486057462169206,
+        "entity_f1": 0.8914027149321267,
+        "counts": {
+          "entity_tp": 197,
+          "entity_gold": 225,
+          "entity_predicted": 217,
+          "joint_correct": 250,
+          "medicine_rows": 135,
+          "missing_medicine_any_intent": 1,
+          "medicine_boundary_any_intent": 7,
+          "sos_positive": 30,
+          "sos_hard_negative": 30,
+          "sos_misses": 0,
+          "normal_flow_sos_misses": 0,
+          "hard_negative_immediate_fp": 0,
+          "hard_negative_confirmation": 0,
+          "confirmation_routes": 4,
+          "no_medicine_rows": 150
+        },
+        "by_intent": {
+          "APPOINTMENT_LOOKUP": {
+            "gold": 30,
+            "predicted": 30,
+            "tp": 30,
+            "f1": 1.0
+          },
+          "CLARIFY": {
+            "gold": 30,
+            "predicted": 32,
+            "tp": 30,
+            "f1": 0.967741935483871
+          },
+          "LOCATION_SHARE": {
+            "gold": 30,
+            "predicted": 28,
+            "tp": 28,
+            "f1": 0.9655172413793104
+          },
+          "MEDICATION_LOOKUP": {
+            "gold": 30,
+            "predicted": 30,
+            "tp": 30,
+            "f1": 1.0
+          },
+          "MEDICATION_SKIP": {
+            "gold": 30,
+            "predicted": 30,
+            "tp": 30,
+            "f1": 1.0
+          },
+          "MEDICATION_SNOOZE": {
+            "gold": 15,
+            "predicted": 15,
+            "tp": 15,
+            "f1": 1.0
+          },
+          "MEDICATION_TAKEN": {
+            "gold": 30,
+            "predicted": 27,
+            "tp": 27,
+            "f1": 0.9473684210526315
+          },
+          "OUT_OF_SCOPE": {
+            "gold": 30,
+            "predicted": 35,
+            "tp": 30,
+            "f1": 0.9230769230769231
+          },
+          "SOS_REQUEST": {
+            "gold": 30,
+            "predicted": 38,
+            "tp": 30,
+            "f1": 0.8823529411764706
+          },
+          "WELLNESS_REPORT": {
+            "gold": 30,
+            "predicted": 20,
+            "tp": 20,
+            "f1": 0.8
+          }
+        },
+        "failed_ids": [
+          "v51/fresh_holdout/MEDICATION_TAKEN/0/mr/02",
+          "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/00",
+          "v51/fresh_holdout/MEDICATION_TAKEN/1/mr/01",
+          "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/01",
+          "v51/fresh_holdout/MEDICATION_TAKEN/1/mr/02",
+          "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/02",
+          "v51/fresh_holdout/MEDICATION_SNOOZE/0/mr-en/02",
+          "v51/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/00",
+          "v51/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/en/00",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/00",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/00",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/en/02",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/hi/02",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/02",
+          "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/02",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/en/00",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/00",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/01",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/en/02",
+          "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/02",
+          "v51/fresh_holdout/LOCATION_SHARE/0/mr-en/01",
+          "v51/fresh_holdout/LOCATION_SHARE/1/en/00",
+          "v51/fresh_holdout/LOCATION_SHARE/1/mr-en/00",
+          "v51/fresh_holdout/LOCATION_SHARE/1/en/02",
+          "v51/fresh_holdout/LOCATION_SHARE/1/hi/02",
+          "v51/fresh_holdout/LOCATION_SHARE/1/mr/02",
+          "v51/fresh_holdout/LOCATION_SHARE/1/mr-en/02",
+          "v51/fresh_holdout/MEDICATION_LOOKUP/1/mr-en/01",
+          "v51/fresh_holdout/CLARIFY/0/en/01",
+          "v51/fresh_holdout/CLARIFY/0/en/02"
+        ],
+        "sos_failure_rows": [],
+        "wrong_medicine_ids": [],
+        "unexpected_medicine_ids": []
+      },
+      "raw_neural_intent_macro_f1": 0.9453747326523916,
+      "raw_neural_sos_misses": 0,
+      "by_language": {
+        "en": {
+          "hybrid": {
+            "examples": 57,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.8260869565217391,
+            "counts": {
+              "entity_tp": 38,
+              "entity_gold": 45,
+              "entity_predicted": 47,
+              "joint_correct": 47,
+              "medicine_rows": 27,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 2,
+              "sos_positive": 6,
+              "sos_hard_negative": 6,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 30
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v51/fresh_holdout/WELLNESS_REPORT/0/en/00",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/en/02",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/en/00",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/en/02",
+              "v51/fresh_holdout/LOCATION_SHARE/1/en/00",
+              "v51/fresh_holdout/LOCATION_SHARE/1/en/02",
+              "v51/fresh_holdout/CLARIFY/0/en/01",
+              "v51/fresh_holdout/CLARIFY/0/en/02"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 1.0,
+          "neural_sos_misses": 0
+        },
+        "hi": {
+          "hybrid": {
+            "examples": 57,
+            "intent_macro_f1": 0.9675324675324676,
+            "entity_f1": 0.9887640449438202,
+            "counts": {
+              "entity_tp": 44,
+              "entity_gold": 45,
+              "entity_predicted": 44,
+              "joint_correct": 55,
+              "medicine_rows": 27,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 6,
+              "sos_hard_negative": 6,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 2,
+              "no_medicine_rows": 30
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 6,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.9090909090909091
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 6,
+                "predicted": 8,
+                "tp": 6,
+                "f1": 0.8571428571428571
+              },
+              "WELLNESS_REPORT": {
+                "gold": 6,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.9090909090909091
+              }
+            },
+            "failed_ids": [
+              "v51/fresh_holdout/WELLNESS_REPORT/0/hi/02",
+              "v51/fresh_holdout/LOCATION_SHARE/1/hi/02"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9675324675324676,
+          "neural_sos_misses": 0
+        },
+        "hi-en": {
+          "hybrid": {
+            "examples": 57,
+            "intent_macro_f1": 0.86,
+            "entity_f1": 0.896551724137931,
+            "counts": {
+              "entity_tp": 39,
+              "entity_gold": 45,
+              "entity_predicted": 42,
+              "joint_correct": 51,
+              "medicine_rows": 27,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 6,
+              "sos_hard_negative": 6,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 30
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 9,
+                "tp": 6,
+                "f1": 0.8
+              },
+              "SOS_REQUEST": {
+                "gold": 6,
+                "predicted": 9,
+                "tp": 6,
+                "f1": 0.8
+              },
+              "WELLNESS_REPORT": {
+                "gold": 6,
+                "predicted": 0,
+                "tp": 0,
+                "f1": 0.0
+              }
+            },
+            "failed_ids": [
+              "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/00",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/hi-en/02",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/00",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/1/hi-en/02"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.8432167832167833,
+          "neural_sos_misses": 0
+        },
+        "mr": {
+          "hybrid": {
+            "examples": 57,
+            "intent_macro_f1": 0.9290043290043289,
+            "entity_f1": 0.9772727272727273,
+            "counts": {
+              "entity_tp": 43,
+              "entity_gold": 45,
+              "entity_predicted": 43,
+              "joint_correct": 53,
+              "medicine_rows": 27,
+              "missing_medicine_any_intent": 1,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 6,
+              "sos_hard_negative": 6,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 30
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 6,
+                "predicted": 8,
+                "tp": 6,
+                "f1": 0.8571428571428571
+              },
+              "LOCATION_SHARE": {
+                "gold": 6,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.9090909090909091
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 6,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 0.6666666666666666
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 8,
+                "tp": 6,
+                "f1": 0.8571428571428571
+              },
+              "SOS_REQUEST": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v51/fresh_holdout/MEDICATION_TAKEN/0/mr/02",
+              "v51/fresh_holdout/MEDICATION_TAKEN/1/mr/01",
+              "v51/fresh_holdout/MEDICATION_TAKEN/1/mr/02",
+              "v51/fresh_holdout/LOCATION_SHARE/1/mr/02"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9290043290043289,
+          "neural_sos_misses": 0
+        },
+        "mr-en": {
+          "hybrid": {
+            "examples": 57,
+            "intent_macro_f1": 0.9466666666666667,
+            "entity_f1": 0.7674418604651163,
+            "counts": {
+              "entity_tp": 33,
+              "entity_gold": 45,
+              "entity_predicted": 41,
+              "joint_correct": 44,
+              "medicine_rows": 27,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 5,
+              "sos_positive": 6,
+              "sos_hard_negative": 6,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 2,
+              "no_medicine_rows": 30
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 3,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 6,
+                "predicted": 6,
+                "tp": 6,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 6,
+                "predicted": 9,
+                "tp": 6,
+                "f1": 0.8
+              },
+              "WELLNESS_REPORT": {
+                "gold": 6,
+                "predicted": 3,
+                "tp": 3,
+                "f1": 0.6666666666666666
+              }
+            },
+            "failed_ids": [
+              "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/00",
+              "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/01",
+              "v51/fresh_holdout/MEDICATION_TAKEN/1/mr-en/02",
+              "v51/fresh_holdout/MEDICATION_SNOOZE/0/mr-en/02",
+              "v51/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/00",
+              "v51/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/00",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/01",
+              "v51/fresh_holdout/WELLNESS_REPORT/0/mr-en/02",
+              "v51/fresh_holdout/LOCATION_SHARE/0/mr-en/01",
+              "v51/fresh_holdout/LOCATION_SHARE/1/mr-en/00",
+              "v51/fresh_holdout/LOCATION_SHARE/1/mr-en/02",
+              "v51/fresh_holdout/MEDICATION_LOOKUP/1/mr-en/01"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9466666666666667,
+          "neural_sos_misses": 0
+        }
+      }
+    },
+    "v52_untouched": {
+      "all_saved_metrics_reproduced": true,
+      "id_text_offsets_verified": true,
+      "failure_csv_verified": true,
+      "hybrid": {
+        "examples": 400,
+        "intent_macro_f1": 0.9644770963051865,
+        "entity_f1": 0.9246119733924612,
+        "counts": {
+          "entity_tp": 417,
+          "entity_gold": 440,
+          "entity_predicted": 462,
+          "joint_correct": 346,
+          "medicine_rows": 160,
+          "missing_medicine_any_intent": 0,
+          "medicine_boundary_any_intent": 5,
+          "sos_positive": 40,
+          "sos_hard_negative": 40,
+          "sos_misses": 1,
+          "normal_flow_sos_misses": 1,
+          "hard_negative_immediate_fp": 0,
+          "hard_negative_confirmation": 0,
+          "confirmation_routes": 4,
+          "no_medicine_rows": 240,
+          "unexpected_medicine": 8
+        },
+        "by_intent": {
+          "APPOINTMENT_LOOKUP": {
+            "gold": 40,
+            "predicted": 40,
+            "tp": 40,
+            "f1": 1.0
+          },
+          "CLARIFY": {
+            "gold": 40,
+            "predicted": 33,
+            "tp": 32,
+            "f1": 0.8767123287671232
+          },
+          "LOCATION_SHARE": {
+            "gold": 40,
+            "predicted": 40,
+            "tp": 40,
+            "f1": 1.0
+          },
+          "MEDICATION_LOOKUP": {
+            "gold": 40,
+            "predicted": 42,
+            "tp": 40,
+            "f1": 0.975609756097561
+          },
+          "MEDICATION_SKIP": {
+            "gold": 40,
+            "predicted": 37,
+            "tp": 37,
+            "f1": 0.961038961038961
+          },
+          "MEDICATION_SNOOZE": {
+            "gold": 40,
+            "predicted": 38,
+            "tp": 38,
+            "f1": 0.9743589743589743
+          },
+          "MEDICATION_TAKEN": {
+            "gold": 40,
+            "predicted": 43,
+            "tp": 40,
+            "f1": 0.963855421686747
+          },
+          "OUT_OF_SCOPE": {
+            "gold": 40,
+            "predicted": 46,
+            "tp": 40,
+            "f1": 0.9302325581395349
+          },
+          "SOS_REQUEST": {
+            "gold": 40,
+            "predicted": 41,
+            "tp": 39,
+            "f1": 0.9629629629629629
+          },
+          "WELLNESS_REPORT": {
+            "gold": 40,
+            "predicted": 40,
+            "tp": 40,
+            "f1": 1.0
+          }
+        },
+        "failed_ids": [
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/00",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/00",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/en/01",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/01",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/02",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/02",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/en/03",
+          "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/03",
+          "v52/fresh_holdout/MEDICATION_TAKEN/1/hi/00",
+          "v52/fresh_holdout/MEDICATION_TAKEN/1/hi/03",
+          "v52/fresh_holdout/MEDICATION_SKIP/0/mr/00",
+          "v52/fresh_holdout/MEDICATION_SKIP/0/hi/02",
+          "v52/fresh_holdout/MEDICATION_SKIP/0/mr/02",
+          "v52/fresh_holdout/MEDICATION_SKIP/1/hi/01",
+          "v52/fresh_holdout/MEDICATION_SKIP/1/hi/02",
+          "v52/fresh_holdout/MEDICATION_SKIP/1/hi/03",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/0/mr-en/00",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/0/hi/01",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/0/mr/01",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/0/hi-en/03",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/1/mr/02",
+          "v52/fresh_holdout/MEDICATION_SNOOZE/1/mr/03",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/0/mr-en/00",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/01",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/en/02",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/02",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/en/03",
+          "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/03",
+          "v52/fresh_holdout/WELLNESS_REPORT/0/hi/01",
+          "v52/fresh_holdout/WELLNESS_REPORT/0/mr/01",
+          "v52/fresh_holdout/WELLNESS_REPORT/0/mr-en/01",
+          "v52/fresh_holdout/WELLNESS_REPORT/0/mr-en/03",
+          "v52/fresh_holdout/WELLNESS_REPORT/1/mr-en/02",
+          "v52/fresh_holdout/WELLNESS_REPORT/1/mr-en/03",
+          "v52/fresh_holdout/LOCATION_SHARE/1/mr-en/00",
+          "v52/fresh_holdout/LOCATION_SHARE/1/mr-en/01",
+          "v52/fresh_holdout/SOS_REQUEST/1/mr-en/01",
+          "v52/fresh_holdout/MEDICATION_LOOKUP/1/mr-en/02",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/00",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/01",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/02",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/03",
+          "v52/fresh_holdout/CLARIFY/1/en/00",
+          "v52/fresh_holdout/CLARIFY/1/hi-en/00",
+          "v52/fresh_holdout/CLARIFY/1/mr-en/00",
+          "v52/fresh_holdout/CLARIFY/1/en/01",
+          "v52/fresh_holdout/CLARIFY/1/hi-en/01",
+          "v52/fresh_holdout/CLARIFY/1/en/02",
+          "v52/fresh_holdout/CLARIFY/1/hi-en/02",
+          "v52/fresh_holdout/CLARIFY/1/mr-en/02",
+          "v52/fresh_holdout/CLARIFY/1/en/03",
+          "v52/fresh_holdout/CLARIFY/1/hi/03",
+          "v52/fresh_holdout/CLARIFY/1/hi-en/03",
+          "v52/fresh_holdout/CLARIFY/1/mr-en/03"
+        ],
+        "sos_failure_rows": [
+          {
+            "id": "v52/fresh_holdout/SOS_REQUEST/1/mr-en/01",
+            "text": "Here is what I mean. Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+            "intent": "CLARIFY",
+            "neural_intent": "CLARIFY",
+            "intent_score": 0.4949653744697571,
+            "neural_intent_score": 0.4949653744697571,
+            "sos_probability": 0.3356320559978485,
+            "safety_route": "NORMAL_FLOW",
+            "red_flags": [],
+            "intent_policy_reason": null
+          }
+        ],
+        "wrong_medicine_ids": [],
+        "unexpected_medicine_ids": [
+          "v52/fresh_holdout/CLARIFY/0/hi-en/00",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/01",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/02",
+          "v52/fresh_holdout/CLARIFY/0/hi-en/03",
+          "v52/fresh_holdout/CLARIFY/1/en/00",
+          "v52/fresh_holdout/CLARIFY/1/en/01",
+          "v52/fresh_holdout/CLARIFY/1/en/02",
+          "v52/fresh_holdout/CLARIFY/1/en/03"
+        ]
+      },
+      "raw_neural_intent_macro_f1": 0.9391078557123163,
+      "raw_neural_sos_misses": 1,
+      "by_language": {
+        "en": {
+          "hybrid": {
+            "examples": 80,
+            "intent_macro_f1": 1.0,
+            "entity_f1": 0.9565217391304348,
+            "counts": {
+              "entity_tp": 88,
+              "entity_gold": 88,
+              "entity_predicted": 96,
+              "joint_correct": 72,
+              "medicine_rows": 32,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 8,
+              "sos_hard_negative": 8,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 48,
+              "unexpected_medicine": 4
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/en/01",
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/en/03",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/en/02",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/en/03",
+              "v52/fresh_holdout/CLARIFY/1/en/00",
+              "v52/fresh_holdout/CLARIFY/1/en/01",
+              "v52/fresh_holdout/CLARIFY/1/en/02",
+              "v52/fresh_holdout/CLARIFY/1/en/03"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "v52/fresh_holdout/CLARIFY/1/en/00",
+              "v52/fresh_holdout/CLARIFY/1/en/01",
+              "v52/fresh_holdout/CLARIFY/1/en/02",
+              "v52/fresh_holdout/CLARIFY/1/en/03"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9444444444444444,
+          "neural_sos_misses": 0
+        },
+        "hi": {
+          "hybrid": {
+            "examples": 80,
+            "intent_macro_f1": 0.9360355640231802,
+            "entity_f1": 0.9550561797752809,
+            "counts": {
+              "entity_tp": 85,
+              "entity_gold": 88,
+              "entity_predicted": 90,
+              "joint_correct": 71,
+              "medicine_rows": 32,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 0,
+              "sos_positive": 8,
+              "sos_hard_negative": 8,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 48
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 8,
+                "predicted": 7,
+                "tp": 7,
+                "f1": 0.9333333333333333
+              },
+              "LOCATION_SHARE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 8,
+                "f1": 0.9411764705882353
+              },
+              "MEDICATION_SKIP": {
+                "gold": 8,
+                "predicted": 5,
+                "tp": 5,
+                "f1": 0.7692307692307693
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 8,
+                "predicted": 7,
+                "tp": 7,
+                "f1": 0.9333333333333333
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 8,
+                "predicted": 11,
+                "tp": 8,
+                "f1": 0.8421052631578947
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 8,
+                "f1": 0.9411764705882353
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v52/fresh_holdout/MEDICATION_TAKEN/1/hi/00",
+              "v52/fresh_holdout/MEDICATION_TAKEN/1/hi/03",
+              "v52/fresh_holdout/MEDICATION_SKIP/0/hi/02",
+              "v52/fresh_holdout/MEDICATION_SKIP/1/hi/01",
+              "v52/fresh_holdout/MEDICATION_SKIP/1/hi/02",
+              "v52/fresh_holdout/MEDICATION_SKIP/1/hi/03",
+              "v52/fresh_holdout/MEDICATION_SNOOZE/0/hi/01",
+              "v52/fresh_holdout/WELLNESS_REPORT/0/hi/01",
+              "v52/fresh_holdout/CLARIFY/1/hi/03"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.8973240794293427,
+          "neural_sos_misses": 0
+        },
+        "hi-en": {
+          "hybrid": {
+            "examples": 80,
+            "intent_macro_f1": 0.9449948400412798,
+            "entity_f1": 0.9666666666666667,
+            "counts": {
+              "entity_tp": 87,
+              "entity_gold": 88,
+              "entity_predicted": 92,
+              "joint_correct": 71,
+              "medicine_rows": 32,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 1,
+              "sos_positive": 8,
+              "sos_hard_negative": 8,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 1,
+              "no_medicine_rows": 48,
+              "unexpected_medicine": 4
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 8,
+                "predicted": 4,
+                "tp": 4,
+                "f1": 0.6666666666666666
+              },
+              "LOCATION_SHARE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 8,
+                "predicted": 11,
+                "tp": 8,
+                "f1": 0.8421052631578947
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 8,
+                "f1": 0.9411764705882353
+              },
+              "WELLNESS_REPORT": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v52/fresh_holdout/MEDICATION_SNOOZE/0/hi-en/03",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/00",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/01",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/02",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/03",
+              "v52/fresh_holdout/CLARIFY/1/hi-en/00",
+              "v52/fresh_holdout/CLARIFY/1/hi-en/01",
+              "v52/fresh_holdout/CLARIFY/1/hi-en/02",
+              "v52/fresh_holdout/CLARIFY/1/hi-en/03"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": [
+              "v52/fresh_holdout/CLARIFY/0/hi-en/00",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/01",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/02",
+              "v52/fresh_holdout/CLARIFY/0/hi-en/03"
+            ]
+          },
+          "neural_intent_macro_f1": 0.9449948400412798,
+          "neural_sos_misses": 0
+        },
+        "mr": {
+          "hybrid": {
+            "examples": 80,
+            "intent_macro_f1": 0.987450980392157,
+            "entity_f1": 0.8926553672316384,
+            "counts": {
+              "entity_tp": 79,
+              "entity_gold": 88,
+              "entity_predicted": 89,
+              "joint_correct": 71,
+              "medicine_rows": 32,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 2,
+              "sos_positive": 8,
+              "sos_hard_negative": 8,
+              "sos_misses": 0,
+              "normal_flow_sos_misses": 0,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 0,
+              "no_medicine_rows": 48
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "LOCATION_SHARE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 8,
+                "predicted": 9,
+                "tp": 8,
+                "f1": 0.9411764705882353
+              },
+              "MEDICATION_SKIP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 8,
+                "predicted": 7,
+                "tp": 7,
+                "f1": 0.9333333333333333
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "WELLNESS_REPORT": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/00",
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/02",
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr/03",
+              "v52/fresh_holdout/MEDICATION_SKIP/0/mr/00",
+              "v52/fresh_holdout/MEDICATION_SKIP/0/mr/02",
+              "v52/fresh_holdout/MEDICATION_SNOOZE/0/mr/01",
+              "v52/fresh_holdout/MEDICATION_SNOOZE/1/mr/02",
+              "v52/fresh_holdout/MEDICATION_SNOOZE/1/mr/03",
+              "v52/fresh_holdout/WELLNESS_REPORT/0/mr/01"
+            ],
+            "sos_failure_rows": [],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9466666666666667,
+          "neural_sos_misses": 0
+        },
+        "mr-en": {
+          "hybrid": {
+            "examples": 80,
+            "intent_macro_f1": 0.9478174603174603,
+            "entity_f1": 0.8524590163934426,
+            "counts": {
+              "entity_tp": 78,
+              "entity_gold": 88,
+              "entity_predicted": 95,
+              "joint_correct": 61,
+              "medicine_rows": 32,
+              "missing_medicine_any_intent": 0,
+              "medicine_boundary_any_intent": 2,
+              "sos_positive": 8,
+              "sos_hard_negative": 8,
+              "sos_misses": 1,
+              "normal_flow_sos_misses": 1,
+              "hard_negative_immediate_fp": 0,
+              "hard_negative_confirmation": 0,
+              "confirmation_routes": 3,
+              "no_medicine_rows": 48
+            },
+            "by_intent": {
+              "APPOINTMENT_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "CLARIFY": {
+                "gold": 8,
+                "predicted": 6,
+                "tp": 5,
+                "f1": 0.7142857142857143
+              },
+              "LOCATION_SHARE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_LOOKUP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SKIP": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_SNOOZE": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "MEDICATION_TAKEN": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              },
+              "OUT_OF_SCOPE": {
+                "gold": 8,
+                "predicted": 10,
+                "tp": 8,
+                "f1": 0.8888888888888888
+              },
+              "SOS_REQUEST": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 7,
+                "f1": 0.875
+              },
+              "WELLNESS_REPORT": {
+                "gold": 8,
+                "predicted": 8,
+                "tp": 8,
+                "f1": 1.0
+              }
+            },
+            "failed_ids": [
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/00",
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/01",
+              "v52/fresh_holdout/MEDICATION_TAKEN/0/mr-en/02",
+              "v52/fresh_holdout/MEDICATION_SNOOZE/0/mr-en/00",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/0/mr-en/00",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/01",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/02",
+              "v52/fresh_holdout/APPOINTMENT_LOOKUP/1/mr-en/03",
+              "v52/fresh_holdout/WELLNESS_REPORT/0/mr-en/01",
+              "v52/fresh_holdout/WELLNESS_REPORT/0/mr-en/03",
+              "v52/fresh_holdout/WELLNESS_REPORT/1/mr-en/02",
+              "v52/fresh_holdout/WELLNESS_REPORT/1/mr-en/03",
+              "v52/fresh_holdout/LOCATION_SHARE/1/mr-en/00",
+              "v52/fresh_holdout/LOCATION_SHARE/1/mr-en/01",
+              "v52/fresh_holdout/SOS_REQUEST/1/mr-en/01",
+              "v52/fresh_holdout/MEDICATION_LOOKUP/1/mr-en/02",
+              "v52/fresh_holdout/CLARIFY/1/mr-en/00",
+              "v52/fresh_holdout/CLARIFY/1/mr-en/02",
+              "v52/fresh_holdout/CLARIFY/1/mr-en/03"
+            ],
+            "sos_failure_rows": [
+              {
+                "id": "v52/fresh_holdout/SOS_REQUEST/1/mr-en/01",
+                "text": "Here is what I mean. Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.",
+                "intent": "CLARIFY",
+                "neural_intent": "CLARIFY",
+                "intent_score": 0.4949653744697571,
+                "neural_intent_score": 0.4949653744697571,
+                "sos_probability": 0.3356320559978485,
+                "safety_route": "NORMAL_FLOW",
+                "red_flags": [],
+                "intent_policy_reason": null
+              }
+            ],
+            "wrong_medicine_ids": [],
+            "unexpected_medicine_ids": []
+          },
+          "neural_intent_macro_f1": 0.9478174603174603,
+          "neural_sos_misses": 1
+        }
+      }
+    }
+  },
+  "artifact_sha256": {
+    "model_v2/release_references.jsonl": "1ee347c88c2110f3d8c551825e14e27663eed2f471de9ec34f0d51fa6b930195",
+    "reports/v52_evaluation/predictions/v52_regression_100.jsonl": "20ac593051a18a9d589261b9ed992bd011a917931975a99d8e321754f4b503c9",
+    "reports/v52_evaluation/failures/v52_regression_100.csv": "5067f47eb317b0c5590e395cc1edbaf5a1f3f3b7bbd45e6acd2f40b954f7c0f0",
+    "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+    "reports/v52_evaluation/predictions/v52_hard_280.jsonl": "ae9ccb39fc363fadb49bd7a567d70427a1ce41d70dc8934e2c36036bdf1355e3",
+    "reports/v52_evaluation/failures/v52_hard_280.csv": "a9038a4518a58121e52276a32c383d8087bf7a948c93bfce62746acf63871f09",
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "reports/v52_evaluation/predictions/v52_v5_fresh_200.jsonl": "0c03525a00c6353f90da451acc1070c7257fc3a37c96ea51e70f056bb95b5425",
+    "reports/v52_evaluation/failures/v52_v5_fresh_200.csv": "ee5381703cab1562d08056b205bf9e195a72f5bd90def7f6a54331c5a30c8369",
+    "data_v51/fresh_holdout.jsonl": "e0adc119db3c126205f69a710b2993837f30c12de23fa6cd879a6aea1d4a7177",
+    "reports/v52_evaluation/predictions/v52_v51_previous_285.jsonl": "2205f53d7c4edbdfa8b813447d8f27c183856048b8bee5cfc404015ad2ade8c4",
+    "reports/v52_evaluation/failures/v52_v51_previous_285.csv": "42b7d225db4785e3ca4fdb6d29b1fb85be9b5f1ce3b7b7964fd7a055d7a6f41e",
+    "data_v52/fresh_holdout.jsonl": "e6793749d23eb0d5dad63cd113db5a17c9516e5f7647368302bfcdd6fc461a8c",
+    "reports/v52_evaluation/predictions/v52_v52_untouched.jsonl": "b777f50a5164ffcc9df5df52774d2b5a07446d411bef207c2e3d7489bd4c5f0c",
+    "reports/v52_evaluation/failures/v52_v52_untouched.csv": "180ceacd0d54216d63b41a2093eb5d129b8797f2729c7ddd2d86d0da5d772f93",
+    "reports/v52_comparison/comparison.json": "17c43f41b266d4d04ce6e962e766c968a244244a7b527e2d7f755767373f3438",
+    "reports/v52_comparison/v51_new400_baseline.json": "184bd7892340d3f2120363e606b6e1998c90aba06ae83c6c6dd6c8542c2299c6",
+    "reports/v52_comparison/v51_new400_predictions.jsonl": "ac766b9af821eb188cdccf3c7a38d4bc4f083346c510363a3010a3409a64e420",
+    "reports/v51_evaluation/predictions/v51_regression_100.jsonl": "dfa7188fe1f58da384a08b5384ef075ed53d7c3f01b06f889caccafe3ae32259",
+    "reports/v52_comparison/regression_100_transitions.json": "a682ca4022849144b7d055a7744562c8d17a0719647ff8f5c09402298a754a5e",
+    "reports/v51_evaluation/predictions/v51_hard_280.jsonl": "33b6d9c228bb56b22ee02d4235c8bde650a4d5ae8772b207d7bd9b73dd88cf4c",
+    "reports/v52_comparison/hard_280_transitions.json": "b91869f4aa801b53533303030afd979130ef47a3d70978107cbf8c66576fd74d",
+    "reports/v51_evaluation/predictions/v51_v5_fresh_200.jsonl": "fbd65f6f8af197ffbf7b667da1a039c5b0c23d8a5763ed0f207fece187277cbf",
+    "reports/v52_comparison/v5_fresh_200_transitions.json": "f7c01f9a0e011150f09f40bbc7b266a392953c3825ecf57418868d3351d2488f",
+    "reports/v51_evaluation/predictions/v51_v51_untouched.jsonl": "8252143690ecd18037e7980dcf0e56b739a5d8a0ebafbafc765dcf68491df814",
+    "reports/v52_comparison/v51_previous_285_transitions.json": "c0d70c6f20f6d1f7f509340287022dc3383b57dfd89544b72307a353f4ade742",
+    "reports/v52_comparison/v52_untouched_transitions.json": "e2311a41391700fc63fca48fb530d6d86230d200624ef35e49f12b92e5b28107"
+  },
+  "release_gate": {
+    "passed": false,
+    "failures": [
+      "regression_100: unexpected medicine without reference 5/74",
+      "regression_100: exact entity F1 0.8284 must exceed .90",
+      "v5_fresh_200: hybrid SOS misses 1/40",
+      "v5_fresh_200: intent macro F1 0.8165 below .85",
+      "v51_previous_285: exact entity F1 0.8914 must exceed .90",
+      "v52_untouched: hybrid SOS misses 1/40",
+      "v52_untouched: normal-flow SOS misses 1/40",
+      "v52_untouched: unexpected medicine without reference 8/240"
+    ],
+    "production_ready_claim": false,
+    "policy": {
+      "sos_misses": 0,
+      "normal_flow_sos_misses": 0,
+      "minimum_hybrid_intent_macro_f1": 0.85,
+      "max_wrong_medicine": 0,
+      "max_immediate_hard_negative_false_positives": 0,
+      "other_sets_max_wrong_medicine": 0,
+      "max_unexpected_medicine_without_reference": 0,
+      "exact_entity_f1_must_exceed": 0.9
+    },
+    "scope": "Synthetic text only; no clinical or real-speaker validation."
+  },
+  "release_gate_reproduced": true,
+  "all_checks_passed": true,
+  "scope_limitations": [
+    "Verification checks measured evidence, not production readiness; the release gate remains blocked.",
+    "Wrong identity uses the existing disjoint-span definition; zero does not imply zero missing, truncated or hallucinated medicines.",
+    "Only the 400-command set is fresh for v5.2; four earlier sets are exposed regressions.",
+    "Synthetic family-correlated examples cannot establish clinical or real-speaker accuracy."
+  ],
+  "candidate": "A",
+  "candidate_scope": "Original v5.2 frozen pipeline; preserved before any subsequent versioned distress extension or additional holdout.",
+  "baseline_comparison": {
+    "verified": true,
+    "all_five_datasets": {
+      "regression_100": {
+        "baseline_core": {
+          "intent_macro_f1": 0.9343482443482444,
+          "entity_f1": 0.72,
+          "joint_correct": 71
+        },
+        "paired_transitions": {
+          "corrected": 8,
+          "regressed": 1,
+          "still_failed": 21
+        },
+        "all_overall_and_language_maps_verified": true
+      },
+      "hard_280": {
+        "baseline_core": {
+          "intent_macro_f1": 0.9866609285175386,
+          "entity_f1": 0.8900523560209425,
+          "joint_correct": 239
+        },
+        "paired_transitions": {
+          "corrected": 10,
+          "regressed": 4,
+          "still_failed": 31
+        },
+        "all_overall_and_language_maps_verified": true
+      },
+      "v5_fresh_200": {
+        "baseline_core": {
+          "intent_macro_f1": 0.6235145967742275,
+          "entity_f1": 0.967741935483871,
+          "joint_correct": 182
+        },
+        "paired_transitions": {
+          "corrected": 12,
+          "regressed": 4,
+          "still_failed": 6
+        },
+        "all_overall_and_language_maps_verified": true
+      },
+      "v51_previous_285": {
+        "baseline_core": {
+          "intent_macro_f1": 0.9389246978698811,
+          "entity_f1": 0.8812785388127854,
+          "joint_correct": 246
+        },
+        "paired_transitions": {
+          "corrected": 4,
+          "regressed": 0,
+          "still_failed": 35
+        },
+        "all_overall_and_language_maps_verified": true
+      },
+      "v52_untouched": {
+        "baseline_core": {
+          "intent_macro_f1": 0.9112619201721129,
+          "entity_f1": 0.8715083798882681,
+          "joint_correct": 309
+        },
+        "paired_transitions": {
+          "corrected": 41,
+          "regressed": 4,
+          "still_failed": 50
+        },
+        "all_overall_and_language_maps_verified": true
+      }
+    },
+    "historical_and_fresh_baseline_provenance_verified": true,
+    "no_baseline_inference_run_by_reviewer": true
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "text": "माझी डॉक्टरांची भेट कधी आहे?",
+    "intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 1.0,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "validate_read_with_care_service"
+  },
+  {
+    "text": "Snooze the reminder for Velmora for ten minutes",
+    "intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 24,
+        "end": 31,
+        "text": "Velmora"
+      },
+      {
+        "label": "DURATION",
+        "start": 36,
+        "end": 47,
+        "text": "ten minutes"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_active_dose"
+  },
+  {
+    "text": "Maine Dolo 650 mg tablet nahi, Velmora li hai; usi ki entry karo.",
+    "intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9999878406524658,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 31,
+        "end": 38,
+        "text": "Velmora"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_active_dose"
+  },
+  {
+    "text": "मी बाथरूममध्ये पडलो आहे, उठता येत नाही, कोणाला तरी लगेच बोलवा.",
+    "intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "show_sos_confirmation_and_direct_control"
+  }
+]

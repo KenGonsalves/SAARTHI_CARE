@@ -1,0 +1,22 @@
+{
+  "passed": false,
+  "failures": [
+    "hard_280: exact entity F1 must exceed 90%; measured 88.30%",
+    "regression_100: wrong medicine identities 1/21",
+    "regression_100: any-intent wrong medicine identities 1/26",
+    "regression_100: unexpected medicine without reference 4/74",
+    "regression_100: exact entity F1 must exceed 90%; measured 74.56%",
+    "v5_fresh_holdout: any-intent wrong medicine identities 15/60",
+    "v5_fresh_holdout: exact entity F1 must exceed 90%; measured 71.53%"
+  ],
+  "policy": {
+    "max_classifier_sos_misses": 0,
+    "max_normal_flow_sos_misses": 0,
+    "max_wrong_medicine_identity": 0,
+    "max_any_intent_wrong_medicine_identity": 0,
+    "max_unexpected_medicine_without_reference": 0,
+    "exact_entity_f1_must_exceed": 0.9
+  },
+  "production_ready_claim": false,
+  "scope": "Synthetic text release evidence; real-speaker and clinical validation remain separate."
+}

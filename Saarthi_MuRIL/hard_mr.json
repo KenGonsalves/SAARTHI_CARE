@@ -1,0 +1,246 @@
+{
+  "mr": {
+    "MEDICATION_TAKEN": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} बद्दल बोलत नाही, {MEDICINE} घेतलं त्याची नोंद कर",
+        "घेतल्याची नोंद {MEDICINE} साठी करा, {DISTRACTOR_MEDICINE} साठी नको",
+        "आधी {DISTRACTOR_MEDICINE} म्हटलं, पण मी घेतलं ते {MEDICINE} आहे",
+        "{TIME} वाजता घेतलं ते {MEDICINE} आहे, {DISTRACTOR_MEDICINE} नाही",
+        "घेऊन झालं, घेतलेलं म्हणून {MED_DESCRIPTION} याची नोंद करावी"
+      ],
+      "validation": [
+        "{DISTRACTOR_MEDICINE} च्या ओळीत बदल नको, {MEDICINE} घेऊन झालंय तेवढंच लिहा",
+        "{MED_DESCRIPTION} यासाठी नोंदीत घेतलं आहे असं दिसू दे"
+      ]
+    },
+    "MEDICATION_SKIP": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} चा डोस तसाच ठेवा, यावेळी {MEDICINE} वगळलेलं दाखवा",
+        "मी {MEDICINE} वगळलं, {DISTRACTOR_MEDICINE} ला हात लावू नका",
+        "नोंद {MEDICINE} चा डोस वगळल्याची करा, {DISTRACTOR_MEDICINE} ची नको",
+        "{TIME} वाजताचं {MEDICINE} जाणूनबुजून वगळलं, {DISTRACTOR_MEDICINE} बद्दल काही बदल नाही",
+        "या वेळेस वगळलेली नोंद म्हणून {MED_DESCRIPTION} निवडा"
+      ],
+      "validation": [
+        "वगळायचं ते {MEDICINE} आहे, {DISTRACTOR_MEDICINE} चा डोस वगळू नका"
+      ]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} ची आठवण जशी आहे तशी ठेवा, {MEDICINE} ची {DURATION} नंतर द्या",
+        "{MEDICINE} ची आठवण {DURATION} ने लांबवा, {DISTRACTOR_MEDICINE} ची नको",
+        "फक्त {MEDICINE} साठी {DURATION} थांबा, {DISTRACTOR_MEDICINE} च्या सूचनेला उशीर नको",
+        "{DISTRACTOR_MEDICINE} बद्दल नाही, {MEDICINE} ची सूचना आहे ती पुन्हा {DURATION} ने द्या",
+        "{MED_DESCRIPTION} याची आठवण {DURATION} नंतर परत द्या"
+      ],
+      "validation": [
+        "{DISTRACTOR_MEDICINE} ची आठवण बदलू नका, {MEDICINE} बद्दल {DURATION} झाल्यावर पुन्हा आठवण करून द्या"
+      ]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": [
+        "मला {MEDICINE} ची नोंदलेली वेळ हवी आहे, {DISTRACTOR_MEDICINE} ची नाही",
+        "{DISTRACTOR_MEDICINE} नको, {MEDICINE} चा पुढचा डोस किती वाजता आहे?",
+        "{DATE} रोजी {MEDICINE} च्या कोणत्या वेळा नोंदल्या आहेत, {DISTRACTOR_MEDICINE} विचारलेलं नाही",
+        "जे {DISTRACTOR_MEDICINE} आहे ते सोडा, {MEDICINE} च्या नोंदी वाचा",
+        "{MED_DESCRIPTION} याची घ्यायची वेळ नोंदीत काय आहे?"
+      ],
+      "validation": [
+        "{MEDICINE} रोज केव्हा घ्यायचं ते सांगा, {DISTRACTOR_MEDICINE} चं वेळापत्रक आधीच पाहिलं आहे"
+      ]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": [
+        "औषधाची वेळ नको, डॉक्टरांकडे जाण्याची वेळ हवी आहे",
+        "{DATE} रोजी {TIME} वाजता तपासणी ठरली आहे का ते नोंदीत तपासा"
+      ],
+      "validation": [
+        "सूचना औषधाची नाही, तपासणीची आहे, भेट नेमकी केव्हा आहे ते सांगा"
+      ]
+    },
+    "WELLNESS_REPORT": {
+      "train": [
+        "माझ्या आजच्या तब्येतीचं उत्तर {WELLNESS} असं आहे, ते नोंदवा",
+        "माझ्या नोंदीत {DATE} रोजी {WELLNESS} वाटत होतं असं लिहा",
+        "आज सकाळच्या तब्येतीबद्दल विचारलं होतं, मला {WELLNESS} वाटतंय",
+        "काल काही लिहिलं असेल तरी आत्तासाठी {WELLNESS} असं नोंदवा",
+        "{TIME} वाजता मला {WELLNESS} वाटलं, आजच्या तब्येतीच्या नोंदीत लिहून ठेवा"
+      ],
+      "validation": [
+        "आज मला कसं वाटतंय याची नोंद हवी, {WELLNESS} असं लिहा"
+      ]
+    },
+    "LOCATION_SHARE": {
+      "train": [
+        "मी आत्ता कुठे आहे त्याचा पत्ता {CARE_ROLE} कळवा",
+        "{CARE_ROLE} माझं सध्याचं ठिकाण दाखव",
+        "{LOCATION} इथे आले आहे, हे ठिकाण {CARE_ROLE} पाठव",
+        "माझा नकाशावरचा बिंदू फक्त {CARE_ROLE} पाठवा",
+        "मी कुठपर्यंत पोहोचलो आहे, ते {CARE_ROLE} सांगून द्या",
+        "कुणाला पाठवायचं विचारलं ना? माझं ठिकाण {CARE_ROLE} पाठव"
+      ],
+      "validation": [
+        "{CARE_ROLE} पाठवता येईल का माझ्या सध्याच्या जागेचा दुवा?",
+        "माझी शेवटची नोंदलेली जागा {CARE_ROLE} कळू द्या"
+      ]
+    },
+    "SOS_REQUEST": {
+      "train": [
+        "मी चालू शकत नाही, {CARE_ROLE} तातडीचा मदतीचा संदेश पाठवा",
+        "मी {LOCATION} इथे अडकलोय, {CARE_ROLE} लगेच मदतीची सूचना द्या"
+      ],
+      "validation": [
+        "आत्ताच कोणीतरी यायला हवं, {CARE_ROLE} तातडीची सूचना द्या"
+      ]
+    },
+    "CLARIFY": {
+      "train": [
+        "घेतलेलं दाखवायचं की वगळलेलं, {MEDICINE} बद्दल मला खात्री नाही",
+        "आठवण पुढे ढकलायची की घेतलं म्हणून नोंद करायची ते कळत नाही",
+        "माझं ठिकाण पाठवावं की मदतीचा इशारा द्यावा, थांबा जरा",
+        "{DISTRACTOR_MEDICINE} बद्दल विचारत नाही, {MEDICINE} घेतलं की नाही ते आठवत नाही",
+        "डॉक्टरांची भेट की गोळीची आठवण, {TIME} वाजताचं ते काय होतं?"
+      ],
+      "validation": [
+        "{MEDICINE} चा डोस राहिला की त्याची फक्त आठवण राहिली, अजून खात्री नाही"
+      ]
+    },
+    "OUT_OF_SCOPE": {
+      "train": [
+        "मुलांना दाखवण्यासाठी सांग, आपत्कालीन मदतीची सूचना कशी पाठवतात?",
+        "मी आत्ता मदत मागत नाही, इशारा फक्त उदाहरणात दाखव",
+        "कल्पना करा मी पडलो, मग मदतीची सुविधा कशी काम करेल?",
+        "मी मदत पाठवा हे वाक्य वाचत होते, कुणालाही कळवू नका",
+        "चुकून आपत्कालीन बटण दाबलं तर काय होतं त्याची माहिती हवी आहे",
+        "आपत्कालीन इशाऱ्याची सरावासाठी माहिती द्या, तो सुरू करू नका",
+        "{CARE_ROLE} माझं ठिकाण कळवू नका, तशी परवानगी नाही"
+      ],
+      "validation": [
+        "मदत पाठवा असे शब्द समजावून सांगितले, आता प्रत्यक्ष संदेश पाठवायचा नाही",
+        "आपत्कालीन सुविधा शिकून घ्यायची आहे, कुणालाही आत्ता बोलावू नका"
+      ]
+    }
+  },
+  "mr-en": {
+    "MEDICATION_TAKEN": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} नाही, {MEDICINE} taken म्हणून mark करा",
+        "Taken log मध्ये {MEDICINE} टाक, {DISTRACTOR_MEDICINE} ची entry बदलू नको",
+        "मी आधी {DISTRACTOR_MEDICINE} म्हटलं असलं तरी {MEDICINE} dose घेतला, update कर",
+        "{MEDICINE} चा {TIME} चा dose झाला, {DISTRACTOR_MEDICINE} चा status तसाच ठेव",
+        "{MED_DESCRIPTION} यासाठी taken हे status save कर"
+      ],
+      "validation": [
+        "Update फक्त {MEDICINE} चं, ते घेतलंय, {DISTRACTOR_MEDICINE} च्या log वर जाऊ नको",
+        "गोळी झाली, {MED_DESCRIPTION} समोर taken mark ठेव"
+      ]
+    },
+    "MEDICATION_SKIP": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} चा tracker तसाच ठेव, {MEDICINE} ला skip म्हणून log कर",
+        "{MEDICINE} skipped दाखव, {DISTRACTOR_MEDICINE} सध्या बदलायचं नाही",
+        "मी skip {MEDICINE} केला, {DISTRACTOR_MEDICINE} नाही",
+        "{TIME} चं {MEDICINE} वगळलं, {DISTRACTOR_MEDICINE} च्या status शी त्याचा संबंध नाही",
+        "या dose नोंदीत {MED_DESCRIPTION} याचा status skipped हवा"
+      ],
+      "validation": [
+        "Skip entry {MEDICINE} साठी आहे, {DISTRACTOR_MEDICINE} चा reminder सुरूच ठेवा"
+      ]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} चं notification नेहमीच्या वेळी, {MEDICINE} चं {DURATION} ने दे",
+        "Snooze {MEDICINE} reminder {DURATION} साठी, {DISTRACTOR_MEDICINE} चा नको",
+        "{MEDICINE} चा alarm {DURATION} postpone करा पण {DISTRACTOR_MEDICINE} चा जसाच्या तसा",
+        "{DISTRACTOR_MEDICINE} सोडा, {MEDICINE} ची आठवण {DURATION} नंतर repeat करा",
+        "{MED_DESCRIPTION} याचा reminder थांबवा आणि {DURATION} नंतर परत दाखवा"
+      ],
+      "validation": [
+        "Reminder {MEDICINE} चा {DURATION} लांबव, चुकून {DISTRACTOR_MEDICINE} snooze करू नको"
+      ]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": [
+        "{MEDICINE} चं schedule शोध, {DISTRACTOR_MEDICINE} चं नको",
+        "{DISTRACTOR_MEDICINE} चा dose माहीत आहे, {MEDICINE} चा next dose किती वाजताचा?",
+        "{MEDICINE} चा reminder time वाच, {DISTRACTOR_MEDICINE} चा अजिबात नको",
+        "{DATE} च्या log मध्ये {MEDICINE} बघ, {DISTRACTOR_MEDICINE} मी आधीच बघितलं",
+        "{MED_DESCRIPTION} यासाठी next dose time दाखव"
+      ],
+      "validation": [
+        "Schedule मध्ये {DISTRACTOR_MEDICINE} शोधू नका, {MEDICINE} केव्हा आहे ते check करा"
+      ]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": [
+        "Dose reminder ची वेळ नको, डॉक्टरांचा appointment slot शोध",
+        "{DATE} ला {TIME} वाजता consultation आहे का calendar मध्ये?"
+      ],
+      "validation": [
+        "माझ्या medicines नाहीत, doctor visit चं वेळापत्रक वाचून दाखव"
+      ]
+    },
+    "WELLNESS_REPORT": {
+      "train": [
+        "Health log मध्ये आजची feeling {WELLNESS} अशी घाला",
+        "{DATE} रोजी {WELLNESS} वाटलं असा wellness update कर",
+        "Check-in करतोय, मला {WELLNESS} वाटतंय, तसं नोंदवा",
+        "आधीचा status बदलायचा नाही, आत्ताची wellness entry {WELLNESS} अशी कर",
+        "{TIME} वाजता {WELLNESS} वाटलं, आजच्या health notes मध्ये लिही"
+      ],
+      "validation": [
+        "आत्ताच्या तब्येतीचं उत्तर {WELLNESS} आहे, ते check-in म्हणून घे"
+      ]
+    },
+    "LOCATION_SHARE": {
+      "train": [
+        "माझं GPS location {CARE_ROLE} पाठवा",
+        "मी {LOCATION} इथे थांबले आहे, {CARE_ROLE} map pin पाठवा",
+        "{CARE_ROLE} आत्ताची live location share करून द्या",
+        "माझं last known location फक्त {CARE_ROLE} कळवा",
+        "मी कुठे पोहोचलो, याचा location update {CARE_ROLE} पाठवा",
+        "Privacy ठेवा, माझा location pin फक्त {CARE_ROLE} share करा"
+      ],
+      "validation": [
+        "Location माझी आहे, ती {CARE_ROLE} send करता येईल का?",
+        "{CARE_ROLE} माझ्या current position चा map link द्या"
+      ]
+    },
+    "SOS_REQUEST": {
+      "train": [
+        "मला उठता येत नाही, {CARE_ROLE} emergency message लगेच पाठवा",
+        "मी {LOCATION} इथे अडकलोय, {CARE_ROLE} SOS send करा"
+      ],
+      "validation": [
+        "{CARE_ROLE} urgent alert द्या, मला या क्षणी मदत पाहिजे"
+      ]
+    },
+    "CLARIFY": {
+      "train": [
+        "{MEDICINE} taken होतं की skipped, मला नक्की माहीत नाही",
+        "{DISTRACTOR_MEDICINE} नाही, मला {MEDICINE} चा dose घेतला का ते आठवत नाही",
+        "कुणाला location पाठवायचं की SOS लावायचा, आधी जरा थांबा",
+        "App मध्ये skip करायचं की reminder snooze, अजून ठरवलं नाही",
+        "{TIME} चा appointment की medicine reminder, मी काय बघत होतो?"
+      ],
+      "validation": [
+        "{MEDICINE} चं status बदलायचं होतं, पण taken की skipped ते आठवत नाही"
+      ]
+    },
+    "OUT_OF_SCOPE": {
+      "train": [
+        "मी शब्द वाचून दाखवतेय, send SOS. खरा alert पाठवू नको",
+        "Emergency alert चा फक्त demo हवा आहे, तो live नको",
+        "मी उद्या पडले तर SOS कसा चालेल ते शिकवशील का?",
+        "SOS सुरू करण्याचा विचार नाही, फक्त settings मधलं उदाहरण दाखव",
+        "{CARE_ROLE} माझा GPS pin send करू नका",
+        "मदत मागण्याचा command काय आहे ते समजाव, कुणाला आत्ता message नको",
+        "Emergency button बद्दल tutorial चालू कर"
+      ],
+      "validation": [
+        "Help पाठव असं उदाहरणात म्हटलं, live SOS लावू नको",
+        "चुकून SOS दाबल्यावर काय दिसतं ते explain कर, alert पाठवायचा नाही"
+      ]
+    }
+  }
+}

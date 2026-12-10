@@ -1,0 +1,5 @@
+{
+  "structures_checked": 1343,
+  "cross_split_structures": 0,
+  "scope": "all legacy template rows including original test, plus all v3 templates; hand-authored holdouts checked by normalized text"
+}

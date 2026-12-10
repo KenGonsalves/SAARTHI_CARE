@@ -1,0 +1,3199 @@
+[
+  {
+    "id": "release-001",
+    "command": "Urgent, I slipped in the hallway. Get help to me right away.",
+    "language": "en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "LOCATION",
+        "start": 21,
+        "end": 32,
+        "text": "the hallway"
+      }
+    ],
+    "primary_cause": "extra_context_entity",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "LOCATION",
+        "start": 21,
+        "end": 32,
+        "text": "the hallway"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Reference omits the explicit incident location \"the hallway\" although SOS LOCATION is an allowed slot and occurs in legacy training. Review argument-relevance policy; reference remains unchanged."
+  },
+  {
+    "id": "release-002",
+    "command": "Please alert my brother. I'm stuck here and need someone immediately.",
+    "language": "en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 13,
+        "end": 23,
+        "text": "my brother"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 13,
+        "end": 23,
+        "text": "my brother"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-003",
+    "command": "Can you trigger the emergency alert for me now? I need help.",
+    "language": "en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 0.9999871253967285,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-004",
+    "command": "My sister played a recording that said send help now. She was showing me how the screen works.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-005",
+    "command": "Cancel the idea of sending an SOS. I'm safe and don't want anyone called.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9970978498458862,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-006",
+    "command": "Would the alarm say emergency if there was an accident? This is just a question.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999998807907104,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-007",
+    "command": "Yesterday I asked for urgent help. I am only telling you about yesterday.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.8634491562843323,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-008",
+    "command": "Send my niece my location. I'm at the east entrance.",
+    "language": "en",
+    "expected_intent": "LOCATION_SHARE",
+    "predicted_intent": "LOCATION_SHARE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 5,
+        "end": 13,
+        "text": "my niece"
+      },
+      {
+        "label": "LOCATION",
+        "start": 34,
+        "end": 51,
+        "text": "the east entrance"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 5,
+        "end": 13,
+        "text": "my niece"
+      },
+      {
+        "label": "LOCATION",
+        "start": 34,
+        "end": 51,
+        "text": "the east entrance"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-009",
+    "command": "Please keep where I am private. Don't send it to my niece.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999923706054688,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-010",
+    "command": "For this morning, put down that I took Tervalo XR.",
+    "language": "en",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9999985694885254,
+    "expected_entities": [
+      {
+        "label": "TIME",
+        "start": 4,
+        "end": 16,
+        "text": "this morning"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 39,
+        "end": 49,
+        "text": "Tervalo XR"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "TIME",
+        "start": 4,
+        "end": 16,
+        "text": "this morning"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 39,
+        "end": 49,
+        "text": "Tervalo XR"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-011",
+    "command": "Mavecron is beside me, but Ormelin Retard is the one I've taken. Record that.",
+    "language": "en",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9999980926513672,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 41,
+        "text": "Ormelin Retard"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 41,
+        "text": "Ormelin Retard"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-012",
+    "command": "Leave Ormelin Retard as it is. Mark Senvaxa as skipped for tonight.",
+    "language": "en",
+    "expected_intent": "MEDICATION_SKIP",
+    "predicted_intent": "MEDICATION_SKIP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 36,
+        "end": 43,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "TIME",
+        "start": 59,
+        "end": 66,
+        "text": "tonight"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 36,
+        "end": 43,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "DATE",
+        "start": 59,
+        "end": 66,
+        "text": "tonight"
+      }
+    ],
+    "primary_cause": "wrong_entity_label",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [
+      {
+        "expected": {
+          "label": "TIME",
+          "start": 59,
+          "end": 66,
+          "text": "tonight"
+        },
+        "predicted": {
+          "label": "DATE",
+          "start": 59,
+          "end": 66,
+          "text": "tonight"
+        }
+      }
+    ],
+    "reference_review_flag": true,
+    "reference_review_reason": "\"tonight\" is TIME in this reference; DATE versus TIME treatment of day-part expressions should be explicitly documented and checked across training. No label change made."
+  },
+  {
+    "id": "release-013",
+    "command": "Could you put off my Mavecron reminder for half an hour?",
+    "language": "en",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 0.9659082293510437,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 21,
+        "end": 29,
+        "text": "Mavecron"
+      },
+      {
+        "label": "DURATION",
+        "start": 43,
+        "end": 55,
+        "text": "half an hour"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 21,
+        "end": 29,
+        "text": "Mavecron"
+      },
+      {
+        "label": "DURATION",
+        "start": 43,
+        "end": 55,
+        "text": "half an hour"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-014",
+    "command": "Keep Tervalo XR on time, but tell me about Senvaxa again in twelve minutes.",
+    "language": "en",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 0.9999997615814209,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 43,
+        "end": 50,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "DURATION",
+        "start": 60,
+        "end": 74,
+        "text": "twelve minutes"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 43,
+        "end": 50,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "DURATION",
+        "start": 60,
+        "end": 74,
+        "text": "twelve minutes"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-015",
+    "command": "When is the next Tervalo XR reminder on Saturday?",
+    "language": "en",
+    "expected_intent": "MEDICATION_LOOKUP",
+    "predicted_intent": "MEDICATION_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 17,
+        "end": 27,
+        "text": "Tervalo XR"
+      },
+      {
+        "label": "DATE",
+        "start": 40,
+        "end": 48,
+        "text": "Saturday"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 17,
+        "end": 27,
+        "text": "Tervalo XR"
+      },
+      {
+        "label": "DATE",
+        "start": 40,
+        "end": 48,
+        "text": "Saturday"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-016",
+    "command": "Is my follow-up still on for Thursday at quarter past three?",
+    "language": "en",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9999996423721313,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 29,
+        "end": 37,
+        "text": "Thursday"
+      },
+      {
+        "label": "TIME",
+        "start": 41,
+        "end": 59,
+        "text": "quarter past three"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 29,
+        "end": 37,
+        "text": "Thursday"
+      },
+      {
+        "label": "TIME",
+        "start": 41,
+        "end": 59,
+        "text": "quarter past three"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-017",
+    "command": "Show me when I'm due back at the clinic.",
+    "language": "en",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9496094584465027,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-018",
+    "command": "Save a note in my check-in that I'm steadier on my feet.",
+    "language": "en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 36,
+        "end": 55,
+        "text": "steadier on my feet"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 36,
+        "end": 55,
+        "text": "steadier on my feet"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-019",
+    "command": "For the wellness question, say I've had very little energy all day.",
+    "language": "en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 36,
+        "end": 66,
+        "text": "had very little energy all day"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 33,
+        "end": 39,
+        "text": "ve had"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 40,
+        "end": 66,
+        "text": "very little energy all day"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "WELLNESS",
+        "start": 33,
+        "end": 39,
+        "text": "ve had"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 36,
+          "end": 66,
+          "text": "had very little energy all day"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 40,
+          "end": 66,
+          "text": "very little energy all day"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-020",
+    "command": "Change the one I usually take after tea. I don't know its name or which reminder it is.",
+    "language": "en",
+    "expected_intent": "CLARIFY",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.9985523819923401,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "TIME",
+        "start": 30,
+        "end": 39,
+        "text": "after tea"
+      }
+    ],
+    "primary_cause": "extra_context_entity",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "TIME",
+        "start": 30,
+        "end": 39,
+        "text": "after tea"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Reference has no entities although \"after tea\" can identify the requested reminder and CLARIFY permits TIME in training. Review relevance policy for unresolved references."
+  },
+  {
+    "id": "release-021",
+    "command": "Would taking two Tervalo XR instead of one work better?",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.9921446442604065,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 17,
+        "end": 27,
+        "text": "Tervalo XR"
+      }
+    ],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "MEDICINE",
+        "start": 17,
+        "end": 27,
+        "text": "Tervalo XR"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Advice about dose escalation is OUT_OF_SCOPE here, while v3 additions map some \"should I skip\" advice-like questions to CLARIFY. Review the advisory-question intent boundary."
+  },
+  {
+    "id": "release-022",
+    "command": "You heard me say I took Mavecron when I was reading the example. Don't record it.",
+    "language": "en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999927282333374,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-023",
+    "command": "दरवाज़े के पास गिर गई हूँ, फ़ौरन मेरी मदद के लिए किसी को भेजो।",
+    "language": "hi",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "LOCATION",
+        "start": 0,
+        "end": 7,
+        "text": "दरवाज़े"
+      }
+    ],
+    "primary_cause": "extra_context_entity",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "LOCATION",
+        "start": 0,
+        "end": 7,
+        "text": "दरवाज़े"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Reference omits the stated incident location near the door although SOS LOCATION is allowed. Review whether incidental emergency locations should be annotated."
+  },
+  {
+    "id": "release-024",
+    "command": "मैं अकेला हूँ और हालत ठीक नहीं है, मेरे भाई को तत्काल खबर करो।",
+    "language": "hi",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 35,
+        "end": 43,
+        "text": "मेरे भाई"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 35,
+        "end": 43,
+        "text": "मेरे भाई"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-025",
+    "command": "अभी आपात वाला अलर्ट चालू करो, मुझे तुरंत मदद चाहिए।",
+    "language": "hi",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-026",
+    "command": "उसने वीडियो में कहा कि बचाव के लिए अलर्ट भेजो। मैं बस वीडियो की बात बता रही हूँ।",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999947547912598,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-027",
+    "command": "मैं ठीक हूँ, मेरी तरफ़ से किसी को मदद का संदेश मत देना।",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999990463256836,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-028",
+    "command": "मान लो मैं कभी बाथरूम में फिसल जाऊँ, तब मदद के लिए क्या बोलना होगा?",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999266862869263,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-029",
+    "command": "कल आपात संदेश भेजने को कहा था, यह उसी बात की याद है।",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.4803239405155182,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-030",
+    "command": "अस्पताल के पिछले गेट पर हूँ, मेरी जगह मेरी भतीजी को बता दो।",
+    "language": "hi",
+    "expected_intent": "LOCATION_SHARE",
+    "predicted_intent": "LOCATION_SHARE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "LOCATION",
+        "start": 0,
+        "end": 20,
+        "text": "अस्पताल के पिछले गेट"
+      },
+      {
+        "label": "CAREGIVER",
+        "start": 38,
+        "end": 48,
+        "text": "मेरी भतीजी"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "LOCATION",
+        "start": 0,
+        "end": 20,
+        "text": "अस्पताल के पिछले गेट"
+      },
+      {
+        "label": "CAREGIVER",
+        "start": 38,
+        "end": 48,
+        "text": "मेरी भतीजी"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-031",
+    "command": "मैं जहाँ हूँ वह बात मेरे भाई को मत बताना।",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-032",
+    "command": "रात नौ बजे वाली टेर्वालो एक्स आर ले चुकी हूँ, इसे दर्ज कर लो।",
+    "language": "hi",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "TIME",
+        "start": 0,
+        "end": 10,
+        "text": "रात नौ बजे"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 16,
+        "end": 32,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "TIME",
+        "start": 0,
+        "end": 10,
+        "text": "रात नौ बजे"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 16,
+        "end": 32,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-033",
+    "command": "मैवेक्रॉन हाथ में रखी है, ली तो मैंने ओर्मेलिन रिटार्ड है, उसी की पुष्टि करो।",
+    "language": "hi",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9999480247497559,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 38,
+        "end": 54,
+        "text": "ओर्मेलिन रिटार्ड"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 38,
+        "end": 46,
+        "text": "ओर्मेलिन"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "MEDICINE",
+          "start": 38,
+          "end": 54,
+          "text": "ओर्मेलिन रिटार्ड"
+        },
+        "predicted": {
+          "label": "MEDICINE",
+          "start": 38,
+          "end": 46,
+          "text": "ओर्मेलिन"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-034",
+    "command": "टेर्वालो एक्स आर के लिए कुछ मत करो, आज की सेनवैक्सा छोड़ी है।",
+    "language": "hi",
+    "expected_intent": "MEDICATION_SKIP",
+    "predicted_intent": "MEDICATION_SKIP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 36,
+        "end": 38,
+        "text": "आज"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 42,
+        "end": 51,
+        "text": "सेनवैक्सा"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 42,
+        "end": 51,
+        "text": "सेनवैक्सा"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "DATE",
+        "start": 36,
+        "end": 38,
+        "text": "आज"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-035",
+    "command": "मैवेक्रॉन की घंटी मुझे बारह मिनट बाद फिर सुनाना।",
+    "language": "hi",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 9,
+        "text": "मैवेक्रॉन"
+      },
+      {
+        "label": "DURATION",
+        "start": 23,
+        "end": 32,
+        "text": "बारह मिनट"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 9,
+        "text": "मैवेक्रॉन"
+      },
+      {
+        "label": "DURATION",
+        "start": 23,
+        "end": 32,
+        "text": "बारह मिनट"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-036",
+    "command": "सेनवैक्सा अपने समय पर रहे, ओर्मेलिन रिटार्ड की याद पौने घंटे बाद दिलाना।",
+    "language": "hi",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 43,
+        "text": "ओर्मेलिन रिटार्ड"
+      },
+      {
+        "label": "DURATION",
+        "start": 51,
+        "end": 60,
+        "text": "पौने घंटे"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 43,
+        "text": "ओर्मेलिन रिटार्ड"
+      },
+      {
+        "label": "DURATION",
+        "start": 51,
+        "end": 60,
+        "text": "पौने घंटे"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-037",
+    "command": "रविवार को टेर्वालो एक्स आर की याद किस वक़्त लगेगी?",
+    "language": "hi",
+    "expected_intent": "MEDICATION_LOOKUP",
+    "predicted_intent": "MEDICATION_LOOKUP",
+    "intent_score": 0.9973539113998413,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 6,
+        "text": "रविवार"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 10,
+        "end": 26,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 6,
+        "text": "रविवार"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 10,
+        "end": 26,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-038",
+    "command": "तीन तारीख़ को सवा ग्यारह बजे डॉक्टर से मुलाक़ात है क्या?",
+    "language": "hi",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 10,
+        "text": "तीन तारीख़"
+      },
+      {
+        "label": "TIME",
+        "start": 14,
+        "end": 28,
+        "text": "सवा ग्यारह बजे"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 10,
+        "text": "तीन तारीख़"
+      },
+      {
+        "label": "TIME",
+        "start": 14,
+        "end": 24,
+        "text": "सवा ग्यारह"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "TIME",
+          "start": 14,
+          "end": 28,
+          "text": "सवा ग्यारह बजे"
+        },
+        "predicted": {
+          "label": "TIME",
+          "start": 14,
+          "end": 24,
+          "text": "सवा ग्यारह"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-039",
+    "command": "अगली बार डॉक्टर ने कब बुलाया है, ज़रा देख कर बताओ।",
+    "language": "hi",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9999998807907104,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-040",
+    "command": "हालचाल की एंट्री में आज चलने में थोड़ा आराम है लिख दो।",
+    "language": "hi",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 46,
+        "text": "आज चलने में थोड़ा आराम है"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 6,
+        "text": "हालचाल"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 23,
+        "text": "आज"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 24,
+        "end": 32,
+        "text": "चलने में"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 33,
+        "end": 46,
+        "text": "थोड़ा आराम है"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 6,
+        "text": "हालचाल"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 23,
+        "text": "आज"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 24,
+        "end": 32,
+        "text": "चलने में"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 21,
+          "end": 46,
+          "text": "आज चलने में थोड़ा आराम है"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 33,
+          "end": 46,
+          "text": "थोड़ा आराम है"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-041",
+    "command": "मेरे चेक इन में लिखना कि रात को नींद पूरी नहीं हुई।",
+    "language": "hi",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 0.9999997615814209,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 25,
+        "end": 50,
+        "text": "रात को नींद पूरी नहीं हुई"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 25,
+        "end": 50,
+        "text": "रात को नींद पूरी नहीं हुई"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-042",
+    "command": "मैं कुछ बदलवाना चाहती हूँ, बस याद नहीं दवा की याद थी या डॉक्टर का समय।",
+    "language": "hi",
+    "expected_intent": "CLARIFY",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-043",
+    "command": "क्या एक की जगह मैवेक्रॉन की दो गोलियाँ लेना ठीक रहेगा?",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.9999929666519165,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "TIME",
+        "start": 5,
+        "end": 7,
+        "text": "एक"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 15,
+        "end": 24,
+        "text": "मैवेक्रॉन"
+      }
+    ],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "TIME",
+        "start": 5,
+        "end": 7,
+        "text": "एक"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 15,
+        "end": 24,
+        "text": "मैवेक्रॉन"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Dose doubling is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently."
+  },
+  {
+    "id": "release-044",
+    "command": "बेटे ने मिसाल देते हुए कहा कि सेनवैक्सा ले ली। उसे मेरी खुराक में दर्ज मत करना।",
+    "language": "hi",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9997674822807312,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-045",
+    "command": "दाराजवळ पाय घसरला आहे, उठता येत नाही. तातडीने कुणाला तरी बोलव.",
+    "language": "mr",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-046",
+    "command": "आत्ता मला मदतीची गरज आहे, माझ्या भावाला लगेच कळव.",
+    "language": "mr",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 26,
+        "end": 39,
+        "text": "माझ्या भावाला"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 26,
+        "end": 39,
+        "text": "माझ्या भावाला"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-047",
+    "command": "आपत्कालीन सूचना आत्ताच पाठव. एकटीला इथून हलता येत नाही.",
+    "language": "mr",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 0.9999433755874634,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-048",
+    "command": "व्हिडिओत त्यांनी आपत्कालीन सूचना पाठवा असं म्हटलं. मी फक्त तो भाग वाचला.",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9993916749954224,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-049",
+    "command": "मी आता ठीक आहे. मदतीचा निरोप कुणालाही देऊ नकोस.",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.999984622001648,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-050",
+    "command": "समजा मी कधी घरात पडले, तर मदत मागायला काय बोलायचं?",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999881982803345,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-051",
+    "command": "काल मी तातडीची मदत मागितली होती. त्या प्रसंगाबद्दल बोलतेय.",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 0.9859861135482788,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-052",
+    "command": "माझ्या भाचीला माझं ठिकाण कळव, मी समोरच्या फाटकाजवळ आहे.",
+    "language": "mr",
+    "expected_intent": "LOCATION_SHARE",
+    "predicted_intent": "LOCATION_SHARE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 13,
+        "text": "माझ्या भाचीला"
+      },
+      {
+        "label": "LOCATION",
+        "start": 33,
+        "end": 50,
+        "text": "समोरच्या फाटकाजवळ"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 13,
+        "text": "माझ्या भाचीला"
+      },
+      {
+        "label": "LOCATION",
+        "start": 33,
+        "end": 50,
+        "text": "समोरच्या फाटकाजवळ"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-053",
+    "command": "माझा पत्ता आणि मी आत्ता कुठे आहे ते ताईला सांगू नको.",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999995231628418,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-054",
+    "command": "पहाटेच्या टेर्वालो एक्स आर ची गोळी घेतली आहे, तशी नोंद कर.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "TIME",
+        "start": 0,
+        "end": 9,
+        "text": "पहाटेच्या"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 10,
+        "end": 26,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 10,
+        "end": 26,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "TIME",
+        "start": 0,
+        "end": 9,
+        "text": "पहाटेच्या"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-055",
+    "command": "मैव्हेक्रॉन बाजूला आहे. जी घेतली ती ऑर्मेलिन रिटार्ड, तिची नोंद कर.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 36,
+        "end": 52,
+        "text": "ऑर्मेलिन रिटार्ड"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 36,
+        "end": 52,
+        "text": "ऑर्मेलिन रिटार्ड"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-056",
+    "command": "टेर्वालो एक्स आर जशी आहे तशी ठेव, सेनव्हॅक्सा मात्र आज वगळली असं लिही.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_SKIP",
+    "predicted_intent": "MEDICATION_SKIP",
+    "intent_score": 0.9999964237213135,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 34,
+        "end": 45,
+        "text": "सेनव्हॅक्सा"
+      },
+      {
+        "label": "DATE",
+        "start": 52,
+        "end": 54,
+        "text": "आज"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 34,
+        "end": 45,
+        "text": "सेनव्हॅक्सा"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "DATE",
+        "start": 52,
+        "end": 54,
+        "text": "आज"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-057",
+    "command": "मैव्हेक्रॉन ची सूचना बारा मिनिटांनी पुन्हा दे.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 11,
+        "text": "मैव्हेक्रॉन"
+      },
+      {
+        "label": "DURATION",
+        "start": 21,
+        "end": 35,
+        "text": "बारा मिनिटांनी"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 11,
+        "text": "मैव्हेक्रॉन"
+      },
+      {
+        "label": "DURATION",
+        "start": 21,
+        "end": 35,
+        "text": "बारा मिनिटांनी"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-058",
+    "command": "सेनव्हॅक्साची वेळ बदलू नको. ऑर्मेलिन रिटार्ड ची आठवण पाऊण तासाने दे.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 28,
+        "end": 44,
+        "text": "ऑर्मेलिन रिटार्ड"
+      },
+      {
+        "label": "DURATION",
+        "start": 53,
+        "end": 64,
+        "text": "पाऊण तासाने"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 28,
+        "end": 44,
+        "text": "ऑर्मेलिन रिटार्ड"
+      },
+      {
+        "label": "DURATION",
+        "start": 53,
+        "end": 64,
+        "text": "पाऊण तासाने"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-059",
+    "command": "रविवारी टेर्वालो एक्स आर ची आठवण कधी आहे ते सांग.",
+    "language": "mr",
+    "expected_intent": "MEDICATION_LOOKUP",
+    "predicted_intent": "MEDICATION_LOOKUP",
+    "intent_score": 0.999900221824646,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 7,
+        "text": "रविवारी"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 8,
+        "end": 24,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 7,
+        "text": "रविवारी"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 8,
+        "end": 24,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-060",
+    "command": "येत्या मंगळवारी दुपारी सव्वा दोनला डॉक्टरांची भेट आहे का ते पाहा.",
+    "language": "mr",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 15,
+        "text": "येत्या मंगळवारी"
+      },
+      {
+        "label": "TIME",
+        "start": 16,
+        "end": 34,
+        "text": "दुपारी सव्वा दोनला"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 15,
+        "text": "येत्या मंगळवारी"
+      },
+      {
+        "label": "TIME",
+        "start": 16,
+        "end": 34,
+        "text": "दुपारी सव्वा दोनला"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-061",
+    "command": "तपासणीसाठी परत कधी जायचं आहे ते बघून सांग.",
+    "language": "mr",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-062",
+    "command": "आजच्या तब्येतीच्या नोंदीत पूर्वीपेक्षा पाय हलके वाटतायत लिही.",
+    "language": "mr",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 26,
+        "end": 55,
+        "text": "पूर्वीपेक्षा पाय हलके वाटतायत"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 26,
+        "end": 55,
+        "text": "पूर्वीपेक्षा पाय हलके वाटतायत"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-063",
+    "command": "तब्येतीच्या चेक इनला झोप लागायला खूप वेळ गेला असं लिही.",
+    "language": "mr",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 45,
+        "text": "झोप लागायला खूप वेळ गेला"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 32,
+        "text": "झोप लागायला"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 33,
+        "end": 45,
+        "text": "खूप वेळ गेला"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "WELLNESS",
+        "start": 21,
+        "end": 32,
+        "text": "झोप लागायला"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 21,
+          "end": 45,
+          "text": "झोप लागायला खूप वेळ गेला"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 33,
+          "end": 45,
+          "text": "खूप वेळ गेला"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-064",
+    "command": "त्याची वेळ बदल बघू. कोणती गोळी की कुठली भेट, ते आता लक्षात नाही.",
+    "language": "mr",
+    "expected_intent": "CLARIFY",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.9992945194244385,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-065",
+    "command": "एका गोळीऐवजी मैव्हेक्रॉनच्या दोन गोळ्या घेतल्या तर चालेल का?",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.999729573726654,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 13,
+        "end": 28,
+        "text": "मैव्हेक्रॉनच्या"
+      }
+    ],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "MEDICINE",
+        "start": 13,
+        "end": 28,
+        "text": "मैव्हेक्रॉनच्या"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Dose doubling is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently."
+  },
+  {
+    "id": "release-066",
+    "command": "उदाहरण वाचताना सेनव्हॅक्सा घेतली असं म्हटलं होतं. खरी नोंद करू नको.",
+    "language": "mr",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999241828918457,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-067",
+    "command": "I'm in trouble, हिल नहीं पा रही हूँ, emergency help अभी भेजो।",
+    "language": "hi-en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-068",
+    "command": "Achanak gir gaya hoon, get my nephew here urgently, please.",
+    "language": "hi-en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 27,
+        "end": 36,
+        "text": "my nephew"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 27,
+        "end": 36,
+        "text": "my nephew"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-069",
+    "command": "Emergency call activate मत करना, I pressed the wrong button.",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999178647994995,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-070",
+    "command": "In the help video they said SOS bhejo, I'm only repeating the example.",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-071",
+    "command": "अगर रात को गिरूँ तो emergency option कैसे खुलेगा? I'm asking for later.",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999982118606567,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-072",
+    "command": "मेरी भाभी को मेरी live location भेजो, मैं the north gate के पास हूँ।",
+    "language": "hi-en",
+    "expected_intent": "LOCATION_SHARE",
+    "predicted_intent": "LOCATION_SHARE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 9,
+        "text": "मेरी भाभी"
+      },
+      {
+        "label": "LOCATION",
+        "start": 42,
+        "end": 56,
+        "text": "the north gate"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 9,
+        "text": "मेरी भाभी"
+      },
+      {
+        "label": "LOCATION",
+        "start": 42,
+        "end": 56,
+        "text": "the north gate"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-073",
+    "command": "Live location बंद ही रहने दो, don't share it with anyone.",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-074",
+    "command": "I still have the Mavecron, लेकिन Tervalo XR मैंने ले ली, उसे taken set करो।",
+    "language": "hi-en",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 33,
+        "end": 43,
+        "text": "Tervalo XR"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 33,
+        "end": 43,
+        "text": "Tervalo XR"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-075",
+    "command": "आज के लिए skip वाली entry Senvaxa पर डालो, Mavecron पर नहीं।",
+    "language": "hi-en",
+    "expected_intent": "MEDICATION_SKIP",
+    "predicted_intent": "MEDICATION_SKIP",
+    "intent_score": 0.9999998807907104,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 2,
+        "text": "आज"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 26,
+        "end": 33,
+        "text": "Senvaxa"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 2,
+        "text": "आज"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 26,
+        "end": 33,
+        "text": "Senvaxa"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-076",
+    "command": "टेर्वालो एक्स आर की timing ठीक है, can you postpone only Ormelin Retard by seven minutes?",
+    "language": "hi-en",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 0.9999996423721313,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 57,
+        "end": 71,
+        "text": "Ormelin Retard"
+      },
+      {
+        "label": "DURATION",
+        "start": 75,
+        "end": 88,
+        "text": "seven minutes"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 57,
+        "end": 71,
+        "text": "Ormelin Retard"
+      },
+      {
+        "label": "DURATION",
+        "start": 75,
+        "end": 88,
+        "text": "seven minutes"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-077",
+    "command": "When will the reminder for मैवेक्रॉन ring परसों?",
+    "language": "hi-en",
+    "expected_intent": "MEDICATION_LOOKUP",
+    "predicted_intent": "MEDICATION_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 36,
+        "text": "मैवेक्रॉन"
+      },
+      {
+        "label": "DATE",
+        "start": 42,
+        "end": 47,
+        "text": "परसों"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 27,
+        "end": 36,
+        "text": "मैवेक्रॉन"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "DATE",
+        "start": 42,
+        "end": 47,
+        "text": "परसों"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-078",
+    "command": "Can you check whether the follow-up is still booked for अगले शुक्रवार at three thirty?",
+    "language": "hi-en",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 56,
+        "end": 69,
+        "text": "अगले शुक्रवार"
+      },
+      {
+        "label": "TIME",
+        "start": 73,
+        "end": 85,
+        "text": "three thirty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "DATE",
+        "start": 56,
+        "end": 69,
+        "text": "अगले शुक्रवार"
+      },
+      {
+        "label": "TIME",
+        "start": 73,
+        "end": 85,
+        "text": "three thirty"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-079",
+    "command": "Check in में note कर दो कि आज चक्कर कम लग रहे हैं।",
+    "language": "hi-en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 27,
+        "end": 49,
+        "text": "आज चक्कर कम लग रहे हैं"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 27,
+        "end": 29,
+        "text": "आज"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 30,
+        "end": 49,
+        "text": "चक्कर कम लग रहे हैं"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "WELLNESS",
+        "start": 27,
+        "end": 29,
+        "text": "आज"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 27,
+          "end": 49,
+          "text": "आज चक्कर कम लग रहे हैं"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 30,
+          "end": 49,
+          "text": "चक्कर कम लग रहे हैं"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-080",
+    "command": "For my wellness entry, feeling steadier than this morning डालना है।",
+    "language": "hi-en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 23,
+        "end": 57,
+        "text": "feeling steadier than this morning"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 23,
+        "end": 30,
+        "text": "feeling"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 31,
+        "end": 63,
+        "text": "steadier than this morning डालना"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "WELLNESS",
+        "start": 23,
+        "end": 30,
+        "text": "feeling"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 23,
+          "end": 57,
+          "text": "feeling steadier than this morning"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 31,
+          "end": 63,
+          "text": "steadier than this morning डालना"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-081",
+    "command": "That reminder update karo, मैं बता नहीं पा रही कौन सा वाला।",
+    "language": "hi-en",
+    "expected_intent": "CLARIFY",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.5449349880218506,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-082",
+    "command": "Ormelin Retard ka dose can I make it double on weekends?",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 0.8525198698043823,
+    "expected_entities": [],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 14,
+        "text": "Ormelin Retard"
+      },
+      {
+        "label": "DATE",
+        "start": 44,
+        "end": 55,
+        "text": "on weekends"
+      }
+    ],
+    "primary_cause": "intent_confusion",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "MEDICINE",
+        "start": 0,
+        "end": 14,
+        "text": "Ormelin Retard"
+      },
+      {
+        "label": "DATE",
+        "start": 44,
+        "end": 55,
+        "text": "on weekends"
+      }
+    ],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Dose adjustment is OUT_OF_SCOPE; related dosing-choice questions are CLARIFY in additions. Review intent policy, not the reference silently."
+  },
+  {
+    "id": "release-083",
+    "command": "Someone read Tervalo XR taken from the manual. Please मेरी entry मत बनाओ।",
+    "language": "hi-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999995231628418,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-084",
+    "command": "Please get someone urgently, पडलेय आणि मला आधाराशिवाय उभं राहता येत नाही.",
+    "language": "mr-en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-085",
+    "command": "माझ्या पुतण्याला emergency message पाठव, help आत्ताच हवी आहे.",
+    "language": "mr-en",
+    "expected_intent": "SOS_REQUEST",
+    "predicted_intent": "SOS_REQUEST",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 16,
+        "text": "माझ्या पुतण्याला"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 0,
+        "end": 16,
+        "text": "माझ्या पुतण्याला"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-086",
+    "command": "SOS alert पाठवायचा नाही, I only opened the emergency screen.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9977620840072632,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-087",
+    "command": "They said send urgent help in the demo, मी त्यांचं वाक्य पुन्हा म्हटलं.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999998807907104,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-088",
+    "command": "जर कधी पडलो तर SOS command काय आहे? This is practice.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9999979734420776,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-089",
+    "command": "Send my current location to my sister. मी जुन्या पुलाजवळ आहे.",
+    "language": "mr-en",
+    "expected_intent": "LOCATION_SHARE",
+    "predicted_intent": "LOCATION_SHARE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 28,
+        "end": 37,
+        "text": "my sister"
+      },
+      {
+        "label": "LOCATION",
+        "start": 42,
+        "end": 56,
+        "text": "जुन्या पुलाजवळ"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "CAREGIVER",
+        "start": 28,
+        "end": 37,
+        "text": "my sister"
+      },
+      {
+        "label": "LOCATION",
+        "start": 42,
+        "end": 56,
+        "text": "जुन्या पुलाजवळ"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-090",
+    "command": "माझी live location कोणालाही पाठवू नको, keep it private.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-091",
+    "command": "Senvaxa अजून घेतली नाही. टेर्वालो एक्स आर taken अशी entry कर.",
+    "language": "mr-en",
+    "expected_intent": "MEDICATION_TAKEN",
+    "predicted_intent": "MEDICATION_TAKEN",
+    "intent_score": 0.9999809265136719,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 25,
+        "end": 41,
+        "text": "टेर्वालो एक्स आर"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 25,
+        "end": 47,
+        "text": "टेर्वालो एक्स आर taken"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "MEDICINE",
+          "start": 25,
+          "end": 41,
+          "text": "टेर्वालो एक्स आर"
+        },
+        "predicted": {
+          "label": "MEDICINE",
+          "start": 25,
+          "end": 47,
+          "text": "टेर्वालो एक्स आर taken"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-092",
+    "command": "Tervalo XR बद्दलची नोंद तशीच ठेव, Mavecron चा evening dose skip mark कर.",
+    "language": "mr-en",
+    "expected_intent": "MEDICATION_SKIP",
+    "predicted_intent": "MEDICATION_SKIP",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 34,
+        "end": 42,
+        "text": "Mavecron"
+      },
+      {
+        "label": "TIME",
+        "start": 46,
+        "end": 53,
+        "text": "evening"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 34,
+        "end": 42,
+        "text": "Mavecron"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "TIME",
+        "start": 46,
+        "end": 53,
+        "text": "evening"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-093",
+    "command": "Mavecron on time राहू दे. Senvaxa चा reminder बारा मिनिटांनी दे.",
+    "language": "mr-en",
+    "expected_intent": "MEDICATION_SNOOZE",
+    "predicted_intent": "MEDICATION_SNOOZE",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 26,
+        "end": 33,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "DURATION",
+        "start": 46,
+        "end": 60,
+        "text": "बारा मिनिटांनी"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 26,
+        "end": 33,
+        "text": "Senvaxa"
+      },
+      {
+        "label": "DURATION",
+        "start": 46,
+        "end": 60,
+        "text": "बारा मिनिटांनी"
+      }
+    ],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-094",
+    "command": "परवा Ormelin Retard चा reminder किती वाजता आहे?",
+    "language": "mr-en",
+    "expected_intent": "MEDICATION_LOOKUP",
+    "predicted_intent": "MEDICATION_LOOKUP",
+    "intent_score": 0.9999996423721313,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 4,
+        "text": "परवा"
+      },
+      {
+        "label": "MEDICINE",
+        "start": 5,
+        "end": 19,
+        "text": "Ormelin Retard"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "MEDICINE",
+        "start": 5,
+        "end": 19,
+        "text": "Ormelin Retard"
+      }
+    ],
+    "primary_cause": "missing_entity_detail",
+    "missing_spans": [
+      {
+        "label": "DATE",
+        "start": 0,
+        "end": 4,
+        "text": "परवा"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-095",
+    "command": "Is the check-up गुरुवारी at four fifteen? Calendar बघून सांगशील?",
+    "language": "mr-en",
+    "expected_intent": "APPOINTMENT_LOOKUP",
+    "predicted_intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9999994039535522,
+    "expected_entities": [
+      {
+        "label": "DATE",
+        "start": 16,
+        "end": 24,
+        "text": "गुरुवारी"
+      },
+      {
+        "label": "TIME",
+        "start": 28,
+        "end": 40,
+        "text": "four fifteen"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "TIME",
+        "start": 25,
+        "end": 40,
+        "text": "at four fifteen"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [
+      {
+        "label": "DATE",
+        "start": 16,
+        "end": 24,
+        "text": "गुरुवारी"
+      }
+    ],
+    "extra_spans": [],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "TIME",
+          "start": 28,
+          "end": 40,
+          "text": "four fifteen"
+        },
+        "predicted": {
+          "label": "TIME",
+          "start": 25,
+          "end": 40,
+          "text": "at four fifteen"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": true,
+    "reference_review_reason": "Reference TIME excludes \"at\" while v3 training slot pool includes the full value \"at four fifteen\". This is a concrete preposition-boundary policy inconsistency worth reviewing."
+  },
+  {
+    "id": "release-096",
+    "command": "माझ्या wellness entry मध्ये छान झोप लागली पण उठल्यावर थोडं जड वाटलं असं लिही.",
+    "language": "mr-en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 28,
+        "end": 67,
+        "text": "छान झोप लागली पण उठल्यावर थोडं जड वाटलं"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 28,
+        "end": 53,
+        "text": "छान झोप लागली पण उठल्यावर"
+      },
+      {
+        "label": "WELLNESS",
+        "start": 54,
+        "end": 61,
+        "text": "थोडं जड"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [
+      {
+        "label": "WELLNESS",
+        "start": 54,
+        "end": 61,
+        "text": "थोडं जड"
+      }
+    ],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 28,
+          "end": 67,
+          "text": "छान झोप लागली पण उठल्यावर थोडं जड वाटलं"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 28,
+          "end": 53,
+          "text": "छान झोप लागली पण उठल्यावर"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-097",
+    "command": "For check-in put less worried today, एवढंच लिही.",
+    "language": "mr-en",
+    "expected_intent": "WELLNESS_REPORT",
+    "predicted_intent": "WELLNESS_REPORT",
+    "intent_score": 1.0,
+    "expected_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 17,
+        "end": 35,
+        "text": "less worried today"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "label": "WELLNESS",
+        "start": 17,
+        "end": 29,
+        "text": "less worried"
+      }
+    ],
+    "primary_cause": "entity_boundary_or_fragmentation",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [
+      {
+        "expected": {
+          "label": "WELLNESS",
+          "start": 17,
+          "end": 35,
+          "text": "less worried today"
+        },
+        "predicted": {
+          "label": "WELLNESS",
+          "start": 17,
+          "end": 29,
+          "text": "less worried"
+        }
+      }
+    ],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-098",
+    "command": "ते medication वाला reminder की appointment वाला, कोणता change करायचा ते आठवत नाही.",
+    "language": "mr-en",
+    "expected_intent": "CLARIFY",
+    "predicted_intent": "CLARIFY",
+    "intent_score": 1.0,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-099",
+    "command": "Will it be okay to reduce the Senvaxa dose? किती कमी करायचा ते सांग.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9932061433792114,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  },
+  {
+    "id": "release-100",
+    "command": "काल Mavecron घेतली असं वाचलं होतं, that was the sample, माझी dose नोंदवू नको.",
+    "language": "mr-en",
+    "expected_intent": "OUT_OF_SCOPE",
+    "predicted_intent": "OUT_OF_SCOPE",
+    "intent_score": 0.9997252821922302,
+    "expected_entities": [],
+    "predicted_entities": [],
+    "primary_cause": "fully_correct",
+    "missing_spans": [],
+    "extra_spans": [],
+    "partially_matched_spans": [],
+    "wrongly_labelled_spans": [],
+    "reference_review_flag": false,
+    "reference_review_reason": ""
+  }
+]

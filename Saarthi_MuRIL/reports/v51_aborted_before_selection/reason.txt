@@ -1,0 +1,1 @@
+Interrupted during epoch 1 before validation/selection: code review found multiword lexicon recovery could truncate Pan D to Pan. Fixed with unit tests, rerun from unchanged actual v5. No holdout inference occurred.

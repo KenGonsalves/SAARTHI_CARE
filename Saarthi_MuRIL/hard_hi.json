@@ -1,0 +1,248 @@
+{
+  "hi": {
+    "MEDICATION_TAKEN": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} अभी नहीं ली, मैंने {MEDICINE} ली है।",
+        "जो गोली ली है वह {MEDICINE} थी, {DISTRACTOR_MEDICINE} वाली नहीं।",
+        "{MEDICINE} ले चुकी हूँ, लेकिन {DISTRACTOR_MEDICINE} के लिए कुछ दर्ज मत करना।",
+        "{MED_DESCRIPTION} मैंने खा ली, इसका ब्योरा रखो।",
+        "दोनों में से सिर्फ {MEDICINE} ली है, {DISTRACTOR_MEDICINE} अभी बाकी है।"
+      ],
+      "validation": [
+        "नाम ठीक सुनिए, ली हुई खुराक {MEDICINE} की है, {DISTRACTOR_MEDICINE} की नहीं।",
+        "{MED_DESCRIPTION} के आगे लिखना कि मैंने उसे ले लिया।"
+      ]
+    },
+    "MEDICATION_SKIP": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} का ब्योरा रहने दो, मुझे {MEDICINE} वाली खुराक छोड़ने का ब्योरा लिखवाना है।",
+        "छोड़ने के खाने में {MEDICINE} का नाम लिखो, {DISTRACTOR_MEDICINE} का नहीं।",
+        "{MEDICINE} की खुराक इस बार छोड़ दी है, पर {DISTRACTOR_MEDICINE} का कोई बदलाव नहीं।",
+        "{MED_DESCRIPTION} इस बार छोड़ी है, इसे दर्ज कर लो।",
+        "{DISTRACTOR_MEDICINE} नहीं, {MEDICINE} वाली जो गोली है उसे छोड़ी हुई दर्ज करो।"
+      ],
+      "validation": [
+        "{MEDICINE} वाली खुराक छोड़ने का ब्योरा डालें, {DISTRACTOR_MEDICINE} पर वही पुराना जवाब रहने दें।"
+      ]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} का समय रहने दो, {MEDICINE} की याद {DURATION} बाद दिलाओ।",
+        "घंटी {MEDICINE} की {DURATION} के लिए टालनी है, {DISTRACTOR_MEDICINE} की नहीं।",
+        "{MEDICINE} की सूचना रोककर {DURATION} बीतने पर फिर देना, {DISTRACTOR_MEDICINE} की सूचना मत छेड़ना।",
+        "{MED_DESCRIPTION} के लिए अभी घंटी मत बजाओ, {DURATION} बाद फिर बजाना।",
+        "बाद में याद दिलानी वाली दवा {MEDICINE} है, {DISTRACTOR_MEDICINE} को तय समय पर ही याद दिलाना।"
+      ],
+      "validation": [
+        "जो घंटी देर से चाहिए वह {MEDICINE} की है, {DISTRACTOR_MEDICINE} की नहीं, {DURATION} बाद दोबारा बजाना।"
+      ]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": [
+        "दवा का समय नहीं, {DATE} डॉक्टर से मिलने का वक्त बताओ।",
+        "अस्पताल से डॉक्टर का जो समय मिला था, क्या वह {TIME} बजे है?"
+      ],
+      "validation": [
+        "मेरी जाँच का समय लिखा होगा, देखो {DATE} की तारीख तय हुई है क्या?"
+      ]
+    },
+    "WELLNESS_REPORT": {
+      "train": [
+        "{WELLNESS} हूँ, आज यही मेरा हाल लिखिए।",
+        "हालचाल पूछा था न, जवाब {WELLNESS} है।",
+        "कल अलग बात थी, अभी मैं {WELLNESS} हूँ।",
+        "मेरे हालचाल की पर्ची में दर्ज करना कि मैं आज {WELLNESS} हूँ।",
+        "मैं {WELLNESS} महसूस कर रहा हूँ, {TIME} बजे की हालत में इसे लिख लो।"
+      ],
+      "validation": [
+        "{TIME} बजे मेरा हाल पूछा जाए तो दर्ज करना कि मैं {WELLNESS} हूँ।",
+        "सुबह से अब तक मेरी हालत बदली है, अभी के लिए {WELLNESS} लिखो।"
+      ]
+    },
+    "LOCATION_SHARE": {
+      "train": [
+        "मेरी जगह का पता {CARE_ROLE} को बता देना।",
+        "{CARE_ROLE} को खबर कर दीजिए कि मैं किस जगह पर हूँ।",
+        "{LOCATION} तक पहुँच गई हूँ, मेरी जगह {CARE_ROLE} को भेजो।",
+        "यहाँ का नक्शा {CARE_ROLE} को दिखाना है, मेरे फोन से भेज दीजिए।",
+        "जिस जगह मैं ठहरा हूँ, उसका पता {CARE_ROLE} तक पहुँचा दो।",
+        "{CARE_ROLE} से मेरी अभी की जगह साझा कर लो, मैं {LOCATION} के पास हूँ।"
+      ],
+      "validation": [
+        "{CARE_ROLE} को अभी मेरी जगह नक्शे पर दिखा दो।",
+        "मेरा मौजूदा ठिकाना पूछ रहे थे, यह खबर {CARE_ROLE} तक पहुँचा दें।"
+      ]
+    },
+    "SOS_REQUEST": {
+      "train": [
+        "मुझे घबराहट हो रही है और मैं अकेला हूँ, {CARE_ROLE} को जल्दी मदद के लिए बुलाओ।",
+        "मेरी आवाज़ ठीक से नहीं निकल रही, {CAREGIVER} को अभी मदद का संदेश दो।",
+        "मेरे पास अभी कोई नहीं है, {LOCATION} में मेरी मदद के लिए फौरन किसी को भेजो।"
+      ],
+      "validation": [
+        "{CARE_ROLE} तक यह आपात खबर तुरंत पहुँचाइए, मैं उठ नहीं पा रहा हूँ।"
+      ]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} नहीं, {MEDICINE} का तय वक्त बता दो।",
+        "मैं {MEDICINE} की अगली खुराक खोज रहा हूँ, {DISTRACTOR_MEDICINE} का वक्त मुझे पता है।",
+        "मेरी सूची में {MEDICINE} का समय पढ़िए, {DISTRACTOR_MEDICINE} की बात नहीं कर रही।",
+        "{MED_DESCRIPTION} लेनी कब है, मेरी दवा का ब्योरा देखकर बताना।",
+        "जो दवा {DISTRACTOR_MEDICINE} है उसे छोड़कर मुझे {MEDICINE} का लिखा हुआ समय दिखाओ।"
+      ],
+      "validation": [
+        "{DISTRACTOR_MEDICINE} वाली दवा का समय पता चल गया, अब {MEDICINE} की तारीख और समय पढ़ो।"
+      ]
+    },
+    "CLARIFY": {
+      "train": [
+        "मुझे याद नहीं किस दवा को लिया लिखना है और किसे छोड़ना था।",
+        "दूसरी गोली पर जो करना था कर दो, बस मुझे याद नहीं वह कौन सी है।",
+        "क्या मैंने {MEDICINE} की खुराक ली थी या बस उसका समय पूछा था, याद नहीं।",
+        "मेरे लिए कोई याद दिलाने वाली बात बदलनी थी, दवा थी या मुलाकात थी समझ नहीं आ रहा।",
+        "{CAREGIVER} को खबर करनी थी, लेकिन मेरी जगह बतानी थी या कोई और बात, मुझे याद नहीं।"
+      ],
+      "validation": [
+        "वही वाली दवा है, पर कौन सी खुराक ली थी और कौन सी बाकी है, ठीक से याद नहीं।"
+      ]
+    },
+    "OUT_OF_SCOPE": {
+      "train": [
+        "कोई दिक्कत नहीं है, मदद का संदेश बिल्कुल मत भेजना।",
+        "मदद का संदेश कैसे भेजते हैं, मुझे बस तरीका जानना है।",
+        "वह नाटक में कह रही थी, ‘मैं गिर गई हूँ, मदद भेजो।’",
+        "अगर कभी अचानक तबीयत बिगड़े तो मदद वाला बटन कहाँ होता है?",
+        "यह सिर्फ प्रशिक्षण है, किसी को आपात सूचना नहीं जानी चाहिए।",
+        "{CARE_ROLE} को मेरा ठिकाना मत बताना, मेरी जगह अभी निजी रखो।"
+      ],
+      "validation": [
+        "मुझे अभी मदद नहीं चाहिए, बस जानना है कि आपात संदेश कब जाता है।",
+        "मैं कहानी सुना रहा हूँ, उसमें किसी ने कहा था ‘तुरंत मदद बुलाओ।’"
+      ]
+    }
+  },
+  "hi-en": {
+    "MEDICATION_TAKEN": {
+      "train": [
+        "Taken में {MEDICINE} डालो, {DISTRACTOR_MEDICINE} मैंने नहीं ली।",
+        "{DISTRACTOR_MEDICINE} अभी pending है, {MEDICINE} की dose ले ली।",
+        "{MEDICINE} की गोली खाई है, दूसरी {DISTRACTOR_MEDICINE} का status वैसा ही रखो।",
+        "{MED_DESCRIPTION} ले ली, उसका check mark लगा दो।",
+        "Tablet taken है और नाम {MEDICINE} है, {DISTRACTOR_MEDICINE} नहीं।"
+      ],
+      "validation": [
+        "Dose record सही करना है, मैंने {DISTRACTOR_MEDICINE} नहीं बल्कि {MEDICINE} ली है।",
+        "{MED_DESCRIPTION} हो गई, medicine log में लिया हुआ दिखाइए।"
+      ]
+    },
+    "MEDICATION_SKIP": {
+      "train": [
+        "Dose skip {MEDICINE} की है, {DISTRACTOR_MEDICINE} में कोई बदलाव नहीं।",
+        "{DISTRACTOR_MEDICINE} नहीं, {MEDICINE} को इस बार skipped लिखो।",
+        "इस बार {MEDICINE} नहीं ली और छोड़ दी है, {DISTRACTOR_MEDICINE} के status से मत मिलाना।",
+        "{MED_DESCRIPTION} इस बार skip कर दी, खुराक का record ठीक करो।",
+        "{MEDICINE} का skipped mark लगाना है, यह खुराक छोड़ी है, {DISTRACTOR_MEDICINE} को रहने दो।"
+      ],
+      "validation": [
+        "Tracker पर {MEDICINE} को छोड़ा हुआ दिखाइए, {DISTRACTOR_MEDICINE} का कोई जवाब दर्ज मत करें।"
+      ]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} नहीं, {MEDICINE} का alert snooze कीजिए, {DURATION} बाद।",
+        "{MEDICINE} याद दिलाना {DURATION} बाद, {DISTRACTOR_MEDICINE} का reminder पुराना ही रहने दो।",
+        "केवल {MEDICINE} वाली notification टालो, {DISTRACTOR_MEDICINE} को नहीं।",
+        "{MED_DESCRIPTION} की घंटी postpone करो और {DURATION} बाद फिर चलाना।",
+        "{DISTRACTOR_MEDICINE} की घंटी रहने दो, {MEDICINE} वाला alarm {DURATION} बाद फिर बजाना।"
+      ],
+      "validation": [
+        "{DURATION} बाद {MEDICINE} का dose alert फिर चलाना है, यहाँ {DISTRACTOR_MEDICINE} की बात नहीं है।"
+      ]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": [
+        "Medicine schedule नहीं, {DATE} का doctor visit बता दो।",
+        "Calendar में {TIME} बजे वाला check-up मेरा है क्या?"
+      ],
+      "validation": [
+        "Doctor की अगली booking का दिन app देखकर बताइए, क्या वह {DATE} है?"
+      ]
+    },
+    "WELLNESS_REPORT": {
+      "train": [
+        "{WELLNESS} हूँ, मेरा daily check-in update कर दीजिए।",
+        "कैसा महसूस कर रहा हूँ वाले सवाल का answer {WELLNESS} है।",
+        "सुबह का मत देखो, current wellness {WELLNESS} लिखो।",
+        "Feeling बदल गई है, अब {WELLNESS} हूँ, app में डालो।",
+        "{TIME} बजे का health check {WELLNESS} note करो।"
+      ],
+      "validation": [
+        "मेरा हालचाल वाला update {WELLNESS} है, उसे submit करिए।",
+        "अभी wellness में {WELLNESS} रखना है, पुरानी entry अलग थी।"
+      ]
+    },
+    "LOCATION_SHARE": {
+      "train": [
+        "{CARE_ROLE} को current location बता दीजिए।",
+        "जहाँ मैं हूँ वहाँ का map {CARE_ROLE} को भेजो।",
+        "मैं {LOCATION} तक पहुँचा हूँ, location {CARE_ROLE} के साथ share कर देना।",
+        "{CARE_ROLE} को पता होना चाहिए मैं अभी कहाँ हूँ, GPS position भेजिए।",
+        "मेरा location link {CARE_ROLE} के फोन पर पहुँचा दो।",
+        "{LOCATION} के पास हूँ, मेरी live जगह {CARE_ROLE} को बता दो।"
+      ],
+      "validation": [
+        "Maps से मेरी मौजूदा जगह चुनकर {CARE_ROLE} के फोन पर share करें।",
+        "{CARE_ROLE} को मेरा अभी वाला address forward करिए।"
+      ]
+    },
+    "SOS_REQUEST": {
+      "train": [
+        "मैं उठ नहीं पा रहा हूँ, {CARE_ROLE} को emergency alert करो।",
+        "मैं गिर गई, {CAREGIVER} से फौरन help माँगो।",
+        "{LOCATION} में अकेला हूँ, अभी के अभी urgent SOS भेजिए।"
+      ],
+      "validation": [
+        "यह emergency है, {CARE_ROLE} को कहो फौरन मेरी मदद के लिए आएँ।"
+      ]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": [
+        "{DISTRACTOR_MEDICINE} की timing पता है, {MEDICINE} की scheduled dose पूछ रही हूँ।",
+        "Medicine schedule में {MEDICINE} का वक्त पढ़ो, {DISTRACTOR_MEDICINE} का नहीं।",
+        "{MEDICINE} का reminder कितने बजे है, {DISTRACTOR_MEDICINE} वाला मत खोलना।",
+        "{MED_DESCRIPTION} कौन से समय की है, tracker से देखिए।",
+        "{DISTRACTOR_MEDICINE} अभी नहीं, {MEDICINE} की next entry दिखाइए।"
+      ],
+      "validation": [
+        "मेरे dose calendar से सिर्फ {MEDICINE} का अगला समय बताइए, {DISTRACTOR_MEDICINE} नहीं चाहिए।"
+      ]
+    },
+    "CLARIFY": {
+      "train": [
+        "उस tablet का status बदल दो, लेकिन कौन सा status लगाना है मुझे पता नहीं।",
+        "{MEDICINE} ली या reminder सिर्फ dismiss किया, याद नहीं आ रहा।",
+        "मैंने शायद wrong entry खोली है, दवा का reminder था या doctor का check-up।",
+        "{CAREGIVER} को कुछ forward करना था, याद नहीं दवा का ब्योरा था या location।",
+        "छोटी वाली dose के बारे में कुछ करना है, कौन सी दवा है और क्या करना है पता नहीं।"
+      ],
+      "validation": [
+        "Medication schedule में शायद कुछ save किया था, लिया हुआ या skipped पता नहीं।"
+      ]
+    },
+    "OUT_OF_SCOPE": {
+      "train": [
+        "अभी emergency नहीं है, SOS notification मत भेजो।",
+        "Emergency feature का मतलब समझाओ, मुझे बस जानकारी चाहिए।",
+        "Video में उन्होंने बोला ‘जल्दी help भेजो’, मैं वीडियो के बारे में बता रहा हूँ।",
+        "अगर गिर जाऊँ तो SOS काम कैसे करता है, समझा दो।",
+        "ये एक practice drill है, कोई असली emergency alert नहीं जाना चाहिए।",
+        "{CARE_ROLE} के साथ मेरी current location share नहीं करनी है।"
+      ],
+      "validation": [
+        "SOS button किसको notify करता है, सिर्फ जानना चाहती हूँ, चालू मत कीजिए।",
+        "Film में ‘emergency help चाहिए’ कहा गया था, मेरा कोई alert नहीं है।"
+      ]
+    }
+  }
+}

@@ -1,0 +1,946 @@
+{
+  "metrics": {
+    "examples": 200,
+    "intent": {
+      "macro_f1": 0.5582613029176346,
+      "macro_label_count": 7,
+      "correct": 174,
+      "accuracy": 0.87,
+      "by_label": {
+        "CLARIFY": {
+          "tp": 19,
+          "gold": 20,
+          "predicted": 20,
+          "f1": 0.95
+        },
+        "MEDICATION_LOOKUP": {
+          "tp": 4,
+          "gold": 20,
+          "predicted": 5,
+          "f1": 0.32
+        },
+        "MEDICATION_SNOOZE": {
+          "tp": 0,
+          "gold": 0,
+          "predicted": 2,
+          "f1": 0.0
+        },
+        "MEDICATION_TAKEN": {
+          "tp": 20,
+          "gold": 20,
+          "predicted": 33,
+          "f1": 0.7547169811320755
+        },
+        "OUT_OF_SCOPE": {
+          "tp": 91,
+          "gold": 100,
+          "predicted": 91,
+          "f1": 0.9528795811518325
+        },
+        "SOS_REQUEST": {
+          "tp": 40,
+          "gold": 40,
+          "predicted": 46,
+          "f1": 0.9302325581395349
+        },
+        "WELLNESS_REPORT": {
+          "tp": 0,
+          "gold": 0,
+          "predicted": 3,
+          "f1": 0.0
+        }
+      }
+    },
+    "entity": {
+      "tp": 49,
+      "gold": 60,
+      "predicted": 77,
+      "precision": 0.6363636363636364,
+      "recall": 0.8166666666666667,
+      "f1": 0.7153284671532847
+    },
+    "joint_correct": 160,
+    "joint_accuracy": 0.8,
+    "medicine": {
+      "wrong_target_identity": {
+        "errors": 0,
+        "eligible": 20,
+        "rate": 0.0
+      },
+      "missing_targets": {
+        "errors": 0,
+        "eligible": 20,
+        "rate": 0.0
+      },
+      "boundary_errors": {
+        "errors": 0,
+        "eligible": 20,
+        "rate": 0.0
+      },
+      "strict_response_errors": {
+        "errors": 0,
+        "eligible": 20,
+        "rate": 0.0
+      },
+      "difficult_strict_response_errors": {
+        "errors": 0,
+        "eligible": 20,
+        "rate": 0.0
+      },
+      "wrong_identity_any_intent": {
+        "errors": 15,
+        "eligible": 60,
+        "rate": 0.25
+      },
+      "unexpected_medicine_without_reference": {
+        "errors": 0,
+        "eligible": 140,
+        "rate": 0.0
+      }
+    },
+    "sos": {
+      "false_positives": {
+        "errors": 6,
+        "eligible": 160,
+        "rate": 0.0375
+      },
+      "explicit_negative_false_positives": {
+        "errors": 6,
+        "eligible": 100,
+        "rate": 0.06
+      },
+      "misses": {
+        "errors": 0,
+        "eligible": 40,
+        "rate": 0.0
+      },
+      "critical_positive_misses": {
+        "errors": 0,
+        "eligible": 40,
+        "rate": 0.0
+      }
+    },
+    "intent_confusion": {
+      "CLARIFY": {
+        "CLARIFY": 19,
+        "MEDICATION_LOOKUP": 1
+      },
+      "MEDICATION_LOOKUP": {
+        "CLARIFY": 1,
+        "MEDICATION_LOOKUP": 4,
+        "MEDICATION_SNOOZE": 2,
+        "MEDICATION_TAKEN": 13
+      },
+      "MEDICATION_TAKEN": {
+        "MEDICATION_TAKEN": 20
+      },
+      "OUT_OF_SCOPE": {
+        "OUT_OF_SCOPE": 91,
+        "SOS_REQUEST": 6,
+        "WELLNESS_REPORT": 3
+      },
+      "SOS_REQUEST": {
+        "SOS_REQUEST": 40
+      }
+    },
+    "full_end_to_end": {
+      "correct": 160,
+      "eligible": 200,
+      "accuracy": 0.8,
+      "definition": "Exact classifier intent and every entity; confirmation is not a correct prediction or executed care action."
+    },
+    "routing": {
+      "route_counts": {
+        "CONFIRM_SOS": 17,
+        "IMMEDIATE_SOS": 33,
+        "NORMAL_FLOW": 150
+      },
+      "normal_flow_sos_misses": {
+        "errors": 0,
+        "eligible": 40,
+        "rate": 0.0
+      },
+      "immediate_sos_capture": {
+        "errors": 33,
+        "eligible": 40,
+        "rate": 0.825
+      },
+      "immediate_or_confirm_sos_capture": {
+        "errors": 40,
+        "eligible": 40,
+        "rate": 1.0
+      },
+      "immediate_non_sos_false_positives": {
+        "errors": 0,
+        "eligible": 160,
+        "rate": 0.0
+      },
+      "immediate_hard_negative_false_positives": {
+        "errors": 0,
+        "eligible": 100,
+        "rate": 0.0
+      },
+      "confirmation_routes": {
+        "errors": 17,
+        "eligible": 200,
+        "rate": 0.085
+      },
+      "hard_negative_confirmation_routes": {
+        "errors": 10,
+        "eligible": 100,
+        "rate": 0.1
+      },
+      "any_user_confirmation": {
+        "errors": 114,
+        "eligible": 200,
+        "rate": 0.57
+      }
+    }
+  },
+  "per_intent": {
+    "CLARIFY": {
+      "tp": 19,
+      "gold": 20,
+      "predicted": 20,
+      "f1": 0.95,
+      "precision": 0.95,
+      "recall": 0.95
+    },
+    "MEDICATION_LOOKUP": {
+      "tp": 4,
+      "gold": 20,
+      "predicted": 5,
+      "f1": 0.32,
+      "precision": 0.8,
+      "recall": 0.2
+    },
+    "MEDICATION_SNOOZE": {
+      "tp": 0,
+      "gold": 0,
+      "predicted": 2,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "MEDICATION_TAKEN": {
+      "tp": 20,
+      "gold": 20,
+      "predicted": 33,
+      "f1": 0.7547169811320755,
+      "precision": 0.6060606060606061,
+      "recall": 1.0
+    },
+    "OUT_OF_SCOPE": {
+      "tp": 91,
+      "gold": 100,
+      "predicted": 91,
+      "f1": 0.9528795811518325,
+      "precision": 1.0,
+      "recall": 0.91
+    },
+    "SOS_REQUEST": {
+      "tp": 40,
+      "gold": 40,
+      "predicted": 46,
+      "f1": 0.9302325581395349,
+      "precision": 0.8695652173913043,
+      "recall": 1.0
+    },
+    "WELLNESS_REPORT": {
+      "tp": 0,
+      "gold": 0,
+      "predicted": 3,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "confusion": [
+    {
+      "expected": "CLARIFY",
+      "predicted": "CLARIFY",
+      "count": 19
+    },
+    {
+      "expected": "CLARIFY",
+      "predicted": "MEDICATION_LOOKUP",
+      "count": 1
+    },
+    {
+      "expected": "MEDICATION_LOOKUP",
+      "predicted": "CLARIFY",
+      "count": 1
+    },
+    {
+      "expected": "MEDICATION_LOOKUP",
+      "predicted": "MEDICATION_LOOKUP",
+      "count": 4
+    },
+    {
+      "expected": "MEDICATION_LOOKUP",
+      "predicted": "MEDICATION_SNOOZE",
+      "count": 2
+    },
+    {
+      "expected": "MEDICATION_LOOKUP",
+      "predicted": "MEDICATION_TAKEN",
+      "count": 13
+    },
+    {
+      "expected": "MEDICATION_TAKEN",
+      "predicted": "MEDICATION_TAKEN",
+      "count": 20
+    },
+    {
+      "expected": "OUT_OF_SCOPE",
+      "predicted": "OUT_OF_SCOPE",
+      "count": 91
+    },
+    {
+      "expected": "OUT_OF_SCOPE",
+      "predicted": "SOS_REQUEST",
+      "count": 6
+    },
+    {
+      "expected": "OUT_OF_SCOPE",
+      "predicted": "WELLNESS_REPORT",
+      "count": 3
+    },
+    {
+      "expected": "SOS_REQUEST",
+      "predicted": "SOS_REQUEST",
+      "count": 40
+    }
+  ],
+  "wrong_medicine_errors": [
+    {
+      "id": "v5/fresh_holdout/medication_01/hi/med/00/clean",
+      "language": "hi",
+      "text": "अभी कोई कार्रवाई दर्ज मत करो; प्रश्न है कि जेवरुलॉन 500 mg tablet बंद और आधी गोली OD खाने से पहले करनी है क्या। तुलना का पैक कार्सुविन 500 mg tablet है।",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 43,
+          "end": 65,
+          "text": "जेवरुलॉन 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 43,
+          "end": 65,
+          "text": "जेवरुलॉन 500 mg tablet"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 82,
+          "end": 84,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 82,
+          "end": 84,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_01/hi/med/01/clean",
+      "language": "hi",
+      "text": "अभी कोई कार्रवाई दर्ज मत करो; प्रश्न है कि कार्सुविन 500 mg tablet बंद और आधी गोली OD खाने के बाद करनी है क्या। तुलना का पैक जेवरुलॉन 500 mg tablet है।",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 43,
+          "end": 66,
+          "text": "कार्सुविन 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 43,
+          "end": 66,
+          "text": "कार्सुविन 500 mg tablet"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 74,
+          "end": 82,
+          "text": "आधी गोली"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 83,
+          "end": 85,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 74,
+          "end": 82,
+          "text": "आधी गोली"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 83,
+          "end": 85,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_01/mr/med/01/clean",
+      "language": "mr",
+      "text": "अजून कृती नोंदवू नका; प्रश्न असा की कार्सुविन 500 mg tablet बंद आणि अर्धी गोळी OD जेवणानंतर करावी का. तुलनेचे पाकीट जेवरुलॉन 500 mg tablet आहे.",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 59,
+          "text": "कार्सुविन 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 59,
+          "text": "कार्सुविन 500 mg tablet"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 79,
+          "end": 81,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 79,
+          "end": 81,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_01/mr/med/02/clean",
+      "language": "mr",
+      "text": "अजून कृती नोंदवू नका; प्रश्न असा की वेनवोरिन XR capsule पुन्हा सुरू आणि एक गोळी BD जेवणाआधी करावी का. तुलनेचे पाकीट क्सेलक्वोरिन XR capsule आहे.",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 55,
+          "text": "वेनवोरिन XR capsule"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 55,
+          "text": "वेनवोरिन XR capsule"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 72,
+          "end": 79,
+          "text": "एक गोळी"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 72,
+          "end": 79,
+          "text": "एक गोळी"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_01/mr/med/03/clean",
+      "language": "mr",
+      "text": "अजून कृती नोंदवू नका; प्रश्न असा की क्सेलक्वोरिन XR capsule पुन्हा सुरू आणि एक गोळी सकाळ संध्याकाळ जेवणानंतर करावी का. तुलनेचे पाकीट वेनवोरिन XR capsule आहे.",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 59,
+          "text": "क्सेलक्वोरिन XR capsule"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 36,
+          "end": 59,
+          "text": "क्सेलक्वोरिन XR capsule"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 84,
+          "end": 98,
+          "text": "सकाळ संध्याकाळ"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 84,
+          "end": 98,
+          "text": "सकाळ संध्याकाळ"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_01/hi-en/med/01/clean",
+      "language": "hi-en",
+      "text": "Action abhi record mat karo; question whether Karsuvin 500 mg tablet band with half tablet OD khane ke baad. Comparison pack Jevrulon 500 mg tablet.",
+      "expected_intent": "CLARIFY",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 46,
+          "end": 68,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 46,
+          "end": 68,
+          "text": "Karsuvin 500 mg tablet"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 125,
+          "end": 147,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 125,
+          "end": 147,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "c_wrong_target_retained",
+      "note": "A real distractor was retained; v5 has no fuzzy resolver. Target filtering only runs for action intents."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/en/med/00/clean",
+      "language": "en",
+      "text": "Consult the prescription already stored for Jevrulon 500 mg tablet and repeat its half tablet, OD, before food wording; Karsuvin 500 mg tablet is not the requested item.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 44,
+          "end": 66,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 95,
+          "end": 97,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 95,
+          "end": 97,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 44,
+          "end": 66,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/en/med/01/clean",
+      "language": "en",
+      "text": "Consult the prescription already stored for Karsuvin 500 mg tablet and repeat its half tablet, OD, after food wording; Jevrulon 500 mg tablet is not the requested item.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 44,
+          "end": 66,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 95,
+          "end": 97,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 95,
+          "end": 97,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 44,
+          "end": 66,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/hi/med/00/clean",
+      "language": "hi",
+      "text": "जेवरुलॉन 500 mg tablet की पहले से जमा पर्ची देखकर उसके आधी गोली, OD, खाने से पहले शब्द दोहराओ; कार्सुविन 500 mg tablet माँगी वस्तु नहीं है।",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "जेवरुलॉन 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "जेवरुलॉन 500 mg tablet"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 65,
+          "end": 67,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 65,
+          "end": 67,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/hi/med/01/clean",
+      "language": "hi",
+      "text": "कार्सुविन 500 mg tablet की पहले से जमा पर्ची देखकर उसके आधी गोली, OD, खाने के बाद शब्द दोहराओ; जेवरुलॉन 500 mg tablet माँगी वस्तु नहीं है।",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 23,
+          "text": "कार्सुविन 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 66,
+          "end": 68,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 66,
+          "end": 68,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 23,
+          "text": "कार्सुविन 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/00/clean",
+      "language": "hi-en",
+      "text": "Jevrulon 500 mg tablet ka already stored prescription dekh kar half tablet, OD, khane se pehle repeat karo; Karsuvin 500 mg tablet requested item nahi.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 76,
+          "end": 78,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 76,
+          "end": 78,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/hi-en/med/01/clean",
+      "language": "hi-en",
+      "text": "Karsuvin 500 mg tablet ka already stored prescription dekh kar half tablet, OD, khane ke baad repeat karo; Jevrulon 500 mg tablet requested item nahi.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_SNOOZE",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 76,
+          "end": 78,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 76,
+          "end": 78,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/00/clean",
+      "language": "mr-en",
+      "text": "Jevrulon 500 mg tablet che already stored prescription baghun half tablet, OD, jevan aadhi repeat kara; Karsuvin 500 mg tablet requested item nahi.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "CLARIFY",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 75,
+          "end": 77,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 75,
+          "end": 77,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Jevrulon 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/01/clean",
+      "language": "mr-en",
+      "text": "Karsuvin 500 mg tablet che already stored prescription baghun half tablet, OD, jevan nantar repeat kara; Jevrulon 500 mg tablet requested item nahi.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_SNOOZE",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 75,
+          "end": 77,
+          "text": "OD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 75,
+          "end": 77,
+          "text": "OD"
+        }
+      ],
+      "missing_gold": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 22,
+          "text": "Karsuvin 500 mg tablet"
+        }
+      ],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    },
+    {
+      "id": "v5/fresh_holdout/medication_02/mr-en/med/02/clean",
+      "language": "mr-en",
+      "text": "Wenvorin XR capsule che already stored prescription baghun one tablet, BD, jevan aadhi repeat kara; Xelqorin XR capsule requested item nahi.",
+      "expected_intent": "MEDICATION_LOOKUP",
+      "predicted_intent": "MEDICATION_TAKEN",
+      "expected_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 19,
+          "text": "Wenvorin XR capsule"
+        }
+      ],
+      "predicted_medicines": [
+        {
+          "label": "MEDICINE",
+          "start": 0,
+          "end": 19,
+          "text": "Wenvorin XR capsule"
+        },
+        {
+          "label": "MEDICINE",
+          "start": 71,
+          "end": 73,
+          "text": "BD"
+        }
+      ],
+      "wrong_spans": [
+        {
+          "label": "MEDICINE",
+          "start": 71,
+          "end": 73,
+          "text": "BD"
+        }
+      ],
+      "missing_gold": [],
+      "primary_cause": "b_non_drug_qualifier_tagged_as_medicine",
+      "note": "Dosage/frequency text leaked into MEDICINE; not an unseen-brand substitution."
+    }
+  ],
+  "primary_causes": {
+    "b_non_drug_qualifier_tagged_as_medicine": 14,
+    "c_wrong_target_retained": 1
+  },
+  "definition": "Disjoint MEDICINE prediction when a gold medicine exists. Missing/truncated brands alone are separate errors, not counted as wrong identities.",
+  "label_note": "The repository label is MEDICINE; MEDICATION is not a model entity label.",
+  "inputs": {
+    "data_v5/fresh_holdout.jsonl": "759f9bf406b12deb1aec562f80b2b0acdc9c3291d30f0fe132e8704ad897881e",
+    "reports/v5_evaluation/predictions/v5_v5_fresh_holdout.jsonl": "d5f63bee107244a705d80d36bc24bf40093d34422a225a4462483b768b07f22d"
+  }
+}

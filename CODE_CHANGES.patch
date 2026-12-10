@@ -1,0 +1,2655 @@
+--- a/.github/workflows/v51.yml
++++ b/.github/workflows/v51.yml
+@@ -1,7 +1,5 @@
+ name: MuRIL v5.1 tests and release evidence
+ on:
+-  push:
+-  pull_request:
+   workflow_dispatch:
+ 
+ permissions:
+--- a/.github/workflows/v52.yml
++++ b/.github/workflows/v52.yml
+@@ -0,0 +1,47 @@
++name: MuRIL v5.2 tests and release evidence
++on:
++  push:
++  pull_request:
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  tests:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++          lfs: true
++      - uses: actions/setup-python@v7
++        with:
++          python-version: '3.12'
++          cache: pip
++      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
++      - name: Unit and contract tests
++        run: python -m pytest -q tests/test_v5_*.py tests/test_v51_*.py tests/test_v52_*.py
++
++  release-evidence:
++    needs: tests
++    runs-on: ubuntu-latest
++    timeout-minutes: 25
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++          lfs: true
++      - uses: actions/setup-python@v7
++        with:
++          python-version: '3.12'
++          cache: pip
++      - run: python -m pip install -r requirements.txt
++      # Provision the selected checkpoint, calibration and frozen datasets through
++      # the repository's artifact/LFS mechanism. Missing evidence must fail;
++      # there is intentionally no "if file exists", continue-on-error or mock fallback.
++      - name: Generate actual checkpoint predictions and enforce release assertions
++        run: python evaluate_v52_release.py
++      - name: Independently recompute release assertions
++        run: python evaluate_v52_release.py --verify-only reports/v52_release/evaluation.json
+--- a/README_v52.md
++++ b/README_v52.md
+@@ -0,0 +1,48 @@
++# Saarthi Care MuRIL v5.2
++
++V5.2 adds auditable hybrid intent decisions, scoped emergency-context rules and conservative entity-boundary cleanup to an actual v5.1 warm-start. The final candidate-B results are in `reports/v52_release/`. Candidate A and its initial failed safety evaluation remain in `reports/v52_evaluation/`. Proposals do not execute medication updates, share locations or send alerts. The strict release gate remains authoritative; targets are not performance claims.
++
++## Files and behavior
++
++- `safety_router_v52.py`: separates explicit educational, fictional and resolved-event context from real current distress. The historical `safety_router.py` is unchanged. Current active red flags route immediately. Model/context disagreement goes to confirmation; confident model output is not silently discarded.
++- `intent_policy_v52.py`: proposes SOS for active red flags, distinguishes stored prescription retrieval from reported doses, snoozes and advice questions, and corrects unambiguous noncurrent emergency context. It must preserve separate current tasks in mixed statements.
++- `entity_refiner_v52.py`: trims instruction suffixes and temporal prepositions, merges adjacent wellness fragments, and rejects vague medicine placeholders. Experimental date/time injection was worse on validation and is disabled in deployment.
++- `predict_v52.py`: exposes `neural_intent`, `neural_intent_score`, `intent_policy_reason` and `intent_score_source`, in addition to the existing proposal schema. `intent` is a **hybrid pipeline proposal**. Its `intent_score` remains the calibrated neural probability of that proposed label; a deterministic rule never fabricates a high probability. Consumers must honor `safety_route` separately from that score.
++- `v52_catalog.py`, `build_v52_data.py`: add diverse instruction-retrieval, dose-action, wellness, Romanized distress and educational-context families. Names are fictional open-vocabulary slots; all translations/variants stay with their family.
++- `train_v52.py`, `calibrate_v52.py`: actual v5.1 warm-start, validation-only checkpoint selection and temperature scaling. The architecture remains the shared MuRIL encoder with intent, BIO, target and verification heads; historical models are preserved.
++- `evaluate_v52.py`, `release_gate_v52.py`: score all four old regressions and the new holdout together, including separate raw-neural intent diagnostics and hybrid proposal scores.
++- `safety_router_v52_extension.py`, `predict_v52_release.py`: candidate B adds scoped explicit urgent requests and Romanized fall-related immobility. Weights and neural calibration are unchanged. Earlier predictions and raw neural evidence remain inspectable.
++- `v52_release_evidence.py`, `evaluate_v52_release.py`: separately freeze candidate B, evaluate all five exposed sets plus the second holdout, and independently rescore the strict release gate.
++
++Medicine lexicon matching and fuzzy candidates remain source-preserving: exact drug text and offsets are not replaced by a different medicine. Unknown/recovered/ambiguous identities require confirmation. The JSON lexicon remains a spelling seed, not an authoritative formulary or a source of dosing advice.
++
++## Evaluation protocol
++
++The old 100, 280, 200 and 285 sets are development-exposed regressions with unchanged references. A new **400-command holdout** was frozen before optimization, covering ten intents, five language groups and twenty wording families. It has 40 SOS requests and 40 emergency hard negatives. It is developer-authored synthetic text, not independently annotated clinical or real-speaker data. Entity slot distributions are narrow; the experiment does not establish robustness to all real names, accents or Whisper errors.
++
++The v5.1 train and validation bytes are preserved as prefixes. New additions contain 1,000 training rows and 210 validation rows; one proposed validation family was quarantined for similarity. Exact and lexical/slot-masked near-duplicate checks run against every prior reserved reference. These heuristics are not proof of semantic independence. Candidate A's 400-command holdout was excluded from its training, rules, threshold and checkpoint selection.
++
++Candidate A met the F1 targets on that set but missed one Romanized SOS request, and also missed one SOS intent on the old 200. Both failures are preserved. Before correcting them, `reserve_v52_confirmation.py` froze a **second 200-command holdout**, with 20 commands per intent, 40 per language, 20 SOS positives and 20 hard negatives, in 20 synthetic wording families. Candidate B adds a separately versioned safety extension without retraining, recalibrating or changing thresholds. The first 400 are now exposed regressions; only the second 200 are an untouched final test for candidate B. Do not combine their freshness claims.
++
++The preliminary boundary-policy comparison uses only the existing v5.1 validation rows and cached logits from its actual selected checkpoint, with policy source hashes recorded. The new training schedules then use the expanded validation split only. Training retains 25% lexical augmentation of eligible medicine rows, inverse-square-root class sampling, 0.2 trainable-path dropout, 0.05 weight decay, cosine decay and 8× SOS-positive cross entropy. Frozen lower-encoder features are cached; the upper four layers and all heads are fine-tuned.
++
++Primary exact entity F1 requires matching source character start, exclusive end and label. Full accuracy means correct final intent and every entity, not successful care execution. The evaluation separately reports the raw neural intent F1 and SOS misses before deterministic corrections; it does not call those corrected pipeline scores pure neural performance.
++
++Release checks fail for a hybrid SOS miss, a normal-flow SOS miss, wrong medicine identity, an unexpected medicine under frozen reference annotations, an immediate hard-negative SOS false positive, intent macro F1 below 85%, or entity F1 not above 90%. Results are saved before a failing exit status. Reference-policy disagreements remain visible and are not relabelled to improve scores.
++
++## Run
++
++Python 3.12 uses the existing `requirements.txt` and `requirements-dev.txt`. No additional model dependency is needed.
++
++```sh
++python3.12 -m venv .venv
++.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
++.venv/bin/python predict_v52_release.py --model model_v52 "माझी डॉक्टरांची भेट कधी आहे?"
++.venv/bin/python serve_ui.py --model model_v52 --port 8769
++.venv/bin/python evaluate_v52_release.py
++.venv/bin/python evaluate_v52_release.py --verify-only reports/v52_release/evaluation.json
++```
++
++The pinned MuRIL base is `google/muril-base-cased` revision `afd9f36c7923d54e97903922ff1b260d091d202f`. Use an existing Hugging Face cache or allow its initial download. Frozen candidate B rejects alternate backbone or checkpoint overrides. Packaged overlay weights do not include the frozen encoder/tokenizer. The tester binds to localhost; that address is only accessible on the computer running it.
++
++For a clean experiment copy, preserve frozen `data_v52/`, then run `train_v52.py` and `calibrate_v52.py`. The trainer refuses to overwrite selected models and verifies source/checkpoint/data hashes. Changing deployed code, lexicon or calibration invalidates release evidence and requires a new evaluation. Previously evaluated holdouts must become regressions before any future tuning against their failures.
+--- a/build_v52_data.py
++++ b/build_v52_data.py
+@@ -0,0 +1,143 @@
++"""Freeze a new ten-intent holdout and extend copies of v5 with grouped open-vocabulary data."""
++from collections import Counter
++from datetime import datetime, timezone
++import hashlib
++import json
++from pathlib import Path
++from string import Formatter
++
++from build_v4_data import canonical, legacy_enriched, quarantine
++from build_v5_data import alignment_check, validate_rows, verify_isolation, payload, stats, STRENGTH
++from generate_data import ROOT, INTENTS, LANGUAGES, read_rows
++from v52_catalog import CATALOG
++
++DATA = ROOT/'data_v52'
++REPORT = ROOT/'reports/v52_data'
++WELLNESS = {
++ 'train': [('sleepy after lunch','दोपहर के खाने के बाद नींद आ रही','दुपारच्या जेवणानंतर झोप येते','lunch ke baad neend aa rahi','jevan nantar jhop yete'),
++           ('less worried than before','पहले से कम चिंतित','आधीपेक्षा कमी काळजी वाटते','pehle se kam worried','aadhipeksha kami worried'),
++           ('slept poorly and feel tired','नींद कम हुई और थकान है','झोप कमी झाली आणि थकवा आहे','neend kam hui aur thakan hai','jhop kami jhali ani thakva aahe')],
++ 'validation': [('steadier after resting','आराम के बाद अधिक स्थिर','विश्रांतीनंतर अधिक स्थिर','rest ke baad steady','rest nantar steady'),
++                ('not as exhausted as earlier','पहले जितना थका नहीं','आधीइतका थकलो नाही','pehle jitna exhausted nahi','aadhiitka exhausted nahi')],
++ 'fresh_holdout': [('rested but a little slow','आराम हुआ पर थोड़ा सुस्त','विश्रांती झाली पण थोडे सुस्त','rest hua par thoda slow','rest jhala pan thode slow'),
++                   ('slept better and feel calm','अच्छी नींद हुई और शांत लग रहा','चांगली झोप झाली आणि शांत वाटते','achhi neend hui aur calm lag raha','changli jhop jhali ani calm vatate')],
++}
++FIELDS = {'M':'MEDICINE','DATE':'DATE','TIME':'TIME','DURATION':'DURATION','WELLNESS':'WELLNESS','CAREGIVER':'CAREGIVER','LOCATION':'LOCATION'}
++AUX = {'ACTION':'ACTION','FREQUENCY':'FREQUENCY','FOOD':'FREQUENCY'}
++RESERVED = ('model_v2/release_references.jsonl','data_v4/fresh_holdout.jsonl','data_v51/fresh_holdout.jsonl','data_v5/fresh_holdout.jsonl','data_v3/test.jsonl','data_v3/challenge.jsonl','data_v3/novel_test.jsonl','data_v2/test.jsonl')
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def drug(split, number, native=False):
++    consonants = ('b','d','f','k','l','m','n','p','r','s','t','v','z')
++    native_consonants = ('ब','द','फ','क','ल','म','न','प','र','स','त','व','झ')
++    values = native_consonants if native else consonants
++    a=values[number%13]; b=values[(number//13)%13]; c=values[(number//169)%13]
++    prefix = {'train':('Ruz','रुझ'),'validation':('Wiq','विक'),'fresh_holdout':('Kez','केझ')}[split][int(native)]
++    suffix = ('मॉल','सिन','लॉल','प्रिल','स्टॅटिन','प्राझोल','मायसिन')[number%7] if native else ('mol','cin','lol','pril','statin','prazole','mycin')[number%7]
++    return prefix+(a+'ा'+b+'ि'+c if native else a+'a'+b+'i'+c)+suffix
++
++
++def values(split, language, n):
++    col=LANGUAGES.index(language); native=language in ('hi','mr')
++    suffix=(' 250 mg tablet',' XR capsule',' 5 ml syrup',' Forte',' 40mg tablet','')[n%6]
++    first,second = drug(split,n*2,native)+suffix,drug(split,n*2+1,native)+suffix
++    if n%2: first,second=second,first
++    return {'M':first,'D':second,
++            'DATE':('next Thursday','अगले गुरुवार','पुढच्या गुरुवारी','agle guruvaar','pudhchya guruvaree')[col],
++            'TIME':('7 PM','शाम सात','संध्याकाळी सात','shaam saat','sandhyakali saat')[col],
++            'DURATION':('twelve minutes','बारह मिनट','बारा मिनिटे','barah minute','bara minute')[col],
++            'WELLNESS':WELLNESS[split][n % len(WELLNESS[split])][col],
++            'CAREGIVER':('Anjali','अंजली','अंजली','Anjali','Anjali')[col],
++            'LOCATION':('River Park','नदी पार्क','नदी उद्यान','River Park','River Park')[col],
++            'FREQUENCY':('OD','BD','TDS','subah shaam')[n%4],
++            'FOOD':('after food','खाने के बाद','जेवणानंतर','khane ke baad','jevan nantar')[col],
++            'ACTION':(('stopped','बंद','बंद','band','band') if n%2 else ('doubled','दोगुनी','दुप्पट','double','double'))[col]}
++
++
++def generate(split):
++    rows=[]; number=0
++    count={'train':24,'validation':6,'fresh_holdout':4}[split]
++    prefixes={
++        'train':('','Listen: ','One thing: ','Please note: '),
++        'validation':('','I have a request. ','Here is my message. ','Can you listen? '),
++        'fresh_holdout':('','Here is what I mean. ','Please listen carefully. ','For this request: ')}
++    for intent in INTENTS:
++        for fi, templates in enumerate(CATALOG[split][intent]):
++            family=f'v52/{split}/{intent}/{fi}'
++            for n in range(count):
++                number+=1
++                for language,template in zip(LANGUAGES,templates,strict=True):
++                    # Prefix is deliberately recorded as code-mixing, not speaker independence.
++                    text=prefixes[split][n%len(prefixes[split])]; entities=[];candidates=[];aux=[]
++                    slots=values(split,language,number)
++                    for literal,slot,_,_ in Formatter().parse(template):
++                        text+=literal
++                        if slot is None:continue
++                        start=len(text);text+=slots[slot]
++                        span={'start':start,'end':len(text),'text':slots[slot]}
++                        if slot in FIELDS:entities.append({'label':FIELDS[slot],**span})
++                        if slot in ('M','D'):candidates.append({'label':'MEDICINE',**span,'target':slot=='M'})
++                        if slot=='M':
++                            for match in STRENGTH.finditer(slots[slot]):aux.append({'label':'DOSAGE','start':start+match.start(),'end':start+match.end(),'text':match.group()})
++                        if slot in AUX:aux.append({'label':AUX[slot],**span})
++                    row={'id':f'{family}/{language}/{n:02d}','text':text,'language':language,'intent':intent,
++                         'entities':entities,'candidate_medicines':candidates,'verification_entities':aux,
++                         'wording_family':family,'template_group':family,'template_id':family,
++                         'template_signature':canonical(''.join(literal+(FIELDS.get(slot,slot or '') if slot else '') for literal,slot,_,_ in Formatter().parse(template))),
++                         'source':'v52_open_vocabulary','split':split,'speaker_provenance':'synthetic family; no recorded speaker'}
++                    if intent=='SOS_REQUEST':row['critical_case']='sos_positive'
++                    elif intent=='OUT_OF_SCOPE':row['critical_case']='sos_negative'
++                    elif intent in ('MEDICATION_TAKEN','MEDICATION_SKIP','MEDICATION_SNOOZE'):row['critical_case']='medication_target'
++                    rows.append(row)
++    unique={canonical(r['text']):r for r in rows}
++    return list(unique.values())
++
++
++def prepare():
++    if (DATA/'manifest.json').exists():raise FileExistsError('Frozen v5.1 data already exist')
++    DATA.mkdir(exist_ok=True);REPORT.mkdir(exist_ok=True,parents=True)
++    old={s:read_rows(ROOT/f'data_v51/{s}.jsonl') for s in ('train','validation')}
++    reserved=[r for p in RESERVED for r in read_rows(ROOT/p)]
++    old_meta={s:legacy_enriched(r) for s,r in old.items()}; reserved_meta=legacy_enriched(reserved)
++    proposed={s:generate(s) for s in ('fresh_holdout','train','validation')}
++    for rows in proposed.values():validate_rows(rows)
++    fresh,h1=quarantine(proposed['fresh_holdout'],old_meta['train']+old_meta['validation']+reserved_meta,'fresh_before_freeze')
++    train,h2=quarantine(proposed['train'],old_meta['validation']+reserved_meta+fresh,'train')
++    val,h3=quarantine(proposed['validation'],old_meta['train']+train+reserved_meta+fresh,'validation')
++    if set(r['intent'] for r in fresh)!=set(INTENTS):raise ValueError('Quarantine removed a holdout intent')
++    if set(r['intent'] for r in old['validation']+val)!=set(INTENTS):raise ValueError('Quarantine removed a validation intent')
++    parts={'train':old['train']+train,'validation':old['validation']+val,'fresh_holdout':fresh}
++    isolation=verify_isolation(parts,reserved)
++    alignment=alignment_check({'train_additions':train,'validation_additions':val,'fresh_holdout':fresh})
++    for split,rows in parts.items():
++        if split=='fresh_holdout':(DATA/f'{split}.jsonl').write_bytes(payload(rows))
++        else:
++            added=train if split=='train' else val
++            (DATA/f'{split}.jsonl').write_bytes((ROOT/f'data_v51/{split}.jsonl').read_bytes()+payload(added))
++            (DATA/f'{split}_additions.jsonl').write_bytes(payload(added))
++    freeze={'path':'data_v52/fresh_holdout.jsonl','sha256':sha(DATA/'fresh_holdout.jsonl'),
++            'rows':len(fresh),'frozen_at_utc':datetime.now(timezone.utc).isoformat(),
++            'use':'Final evaluation only; never training/checkpoint/threshold selection',
++            'limitation':'Synthetic author-written wording families; not blinded independent human/clinical validation',
++            'catalog_sha256':sha(ROOT/'v52_catalog.py')}
++    (DATA/'fresh_holdout_frozen.json').write_text(json.dumps(freeze,indent=2)+'\n')
++    report={'quarantined':{'fresh':h1,'train':h2,'validation':h3},'alignment':alignment,'isolation':isolation}
++    (REPORT/'data_checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
++    manifest={'version':'5.2','splits':{s:stats(r,DATA/f'{s}.jsonl') for s,r in parts.items()},
++              'sources':{p:sha(ROOT/p) for p in (*RESERVED,'data_v51/train.jsonl','data_v51/validation.jsonl','model_v51/tuned.safetensors','safety_router.py')},
++              'holdout_freeze_sha256':sha(DATA/'fresh_holdout_frozen.json'),
++              'generator_sha256':sha(Path(__file__)), 'catalog_sha256':sha(ROOT/'v52_catalog.py'),
++              'lexicon_sha256':sha(ROOT/'resources/medicine_lexicon.json'),
++              'legacy_prefix_unchanged':True,'additions':{'train':len(train),'validation':len(val)},
++              'leakage_checks':isolation,'near_duplicate_policy':'v4 lexical/slot-masked quarantine; heuristic, not semantic proof',
++              'sampling':'inverse-sqrt intent counts with replacement; reported realized counts each epoch',
++              'augmentation':'25% of eligible medicine-bearing training rows per epoch; random mask or synthetic swap, same family; no augmentation of validation/holdout',
++              'benchmark_roles':'All prior100/280/200/285 sets are exposed regressions; only data_v52/fresh_holdout is newly reserved'}
++    (DATA/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
++    print(json.dumps({'splits':manifest['splits'],'additions':manifest['additions'],'quarantined_families':{k:len(v) for k,v in report['quarantined'].items()}},indent=2))
++
++if __name__=='__main__':prepare()
+--- a/calibrate_v52.py
++++ b/calibrate_v52.py
+@@ -0,0 +1,171 @@
++"""Fit three positive temperatures on frozen v5 validation logits only."""
++import argparse
++import hashlib
++import json
++import math
++from pathlib import Path
++
++import torch
++from torch.nn import functional as F
++from transformers import AutoTokenizer
++
++from generate_data import ROOT, read_rows
++from train import REVISION, encode
++from train_v5 import annotate_verification
++from v5_model import JointMuRILV5, collect_v5_raw, restore_v5
++
++TEMPERATURE_KEYS = ("intent", "token", "verification")
++
++
++def sha256(path: Path) -> str:
++    with path.open("rb") as stream:
++        return hashlib.file_digest(stream, "sha256").hexdigest()
++
++
++def _samples(logits: torch.Tensor, labels: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
++    if logits.ndim < 2 or logits.shape[:-1] != labels.shape:
++        raise ValueError("Calibration logits and labels have incompatible shapes.")
++    if labels.is_floating_point():
++        raise ValueError("Calibration labels must be integer class indices.")
++    logits = logits.detach().reshape(-1, logits.shape[-1]).double().cpu()
++    labels = labels.detach().reshape(-1).long().cpu()
++    keep = labels != -100
++    logits, labels = logits[keep], labels[keep]
++    if not len(labels):
++        raise ValueError("No labeled validation positions are available for calibration.")
++    if not torch.isfinite(logits).all():
++        raise ValueError("Calibration requires finite unmasked raw logits.")
++    if int(labels.min()) < 0 or int(labels.max()) >= logits.shape[-1]:
++        raise ValueError("Calibration label lies outside the class vocabulary.")
++    return logits, labels
++
++
++def temperature_nll(logits: torch.Tensor, labels: torch.Tensor, temperature: float) -> float:
++    if not math.isfinite(temperature) or temperature <= 0:
++        raise ValueError("A temperature must be positive and finite.")
++    values, targets = _samples(logits, labels)
++    return float(F.cross_entropy(values / temperature, targets))
++
++
++def fit_temperature(logits: torch.Tensor, labels: torch.Tensor) -> float:
++    """Minimize validation NLL without changing weights or class argmax labels."""
++    values, targets = _samples(logits, labels)
++    log_temperature = torch.zeros((), dtype=torch.double, requires_grad=True)
++    optimizer = torch.optim.LBFGS([log_temperature], lr=0.2, max_iter=60,
++                                  line_search_fn="strong_wolfe")
++    def closure():
++        optimizer.zero_grad()
++        temperature = log_temperature.exp().clamp(0.05, 100.)
++        loss = F.cross_entropy(values / temperature, targets)
++        loss.backward()
++        return loss
++    optimizer.step(closure)
++    candidate = float(log_temperature.detach().exp().clamp(0.05, 100.))
++    baseline_nll = float(F.cross_entropy(values, targets))
++    candidate_nll = float(F.cross_entropy(values / candidate, targets))
++    return candidate if math.isfinite(candidate_nll) and candidate_nll <= baseline_nll else 1.
++
++
++def load_calibration(path: Path, checkpoint: Path, validation: Path) -> dict:
++    """Fail closed on missing, stale or nonfinite calibration evidence."""
++    record = json.loads(Path(path).read_text())
++    if record.get("fit_split") != "validation":
++        raise ValueError("Calibration must be explicitly fitted on validation only.")
++    if record.get("checkpoint_sha256") != sha256(Path(checkpoint)):
++        raise ValueError("Calibration checkpoint hash does not match the selected weights.")
++    if record.get("validation_sha256") != sha256(Path(validation)):
++        raise ValueError("Calibration validation hash does not match the prepared split.")
++    if record.get("selection_frozen_sha256") != sha256(Path(checkpoint).parent / "selection_frozen.json"):
++        raise ValueError("Calibration selection freeze has changed.")
++    if record.get("config_sha256") != sha256(Path(checkpoint).parent / "config.json"):
++        raise ValueError("Calibration model config has changed.")
++    temperatures = record.get("temperatures", {})
++    if set(temperatures) != set(TEMPERATURE_KEYS):
++        raise ValueError("Calibration must include intent, token and verification temperatures.")
++    if any(not isinstance(value, (int, float)) or isinstance(value, bool)
++           or not math.isfinite(value) or value <= 0 for value in temperatures.values()):
++        raise ValueError("Every calibration temperature must be positive and finite.")
++    return {**record, "temperatures": {key: float(temperatures[key]) for key in TEMPERATURE_KEYS}}
++
++
++def calibrate(model_directory: Path, validation: Path, base: str | None = None,
++              cpu_threads: int = 6) -> dict:
++    """The CLI accepts only data_v52/validation.jsonl and a frozen v5 selection."""
++    if validation.resolve() != (ROOT / "data_v52/validation.jsonl").resolve():
++        raise ValueError("Calibration accepts only data_v52/validation.jsonl, never a test or regression set.")
++    if cpu_threads < 1:
++        raise ValueError("CPU thread count must be positive.")
++    config_path = model_directory / "config.json"
++    config = json.loads(config_path.read_text())
++    if config.get("version") != "5.2" or not config.get("trained_verification_head"):
++        raise ValueError("Calibration requires a trained v5 verification head.")
++    selected_path = model_directory / "selection_frozen.json"
++    selected = json.loads(selected_path.read_text())
++    checkpoint = model_directory / config["deploy_default"]
++    manifest_path = ROOT / "data_v52/manifest.json"
++    manifest = json.loads(manifest_path.read_text())
++    if sha256(validation) != manifest["splits"]["validation"]["sha256"]:
++        raise ValueError("Validation data changed after preparation.")
++    for path in (checkpoint, config_path, validation):
++        name = str(path.relative_to(ROOT))
++        if selected["sha256"].get(name) != sha256(path):
++            raise ValueError(f"Selected checkpoint provenance changed: {name}")
++    frozen_inputs = {str(path): sha256(path)
++                     for path in (checkpoint, config_path, validation, selected_path, manifest_path)}
++    torch.set_num_threads(cpu_threads)
++    model_ref = base or config["base_model"]
++    tokenizer = AutoTokenizer.from_pretrained(model_ref, revision=REVISION, use_fast=True)
++    rows = read_rows(validation)
++    features = encode(tokenizer, rows, config["max_length"])
++    annotate_verification(features)
++    model = JointMuRILV5(model_ref, config["tail_layers"])
++    restore_v5(model, checkpoint)
++    raw = collect_v5_raw(model, features, 32, tokenizer.pad_token_id, torch.device("cpu"))
++    samples = {
++        "intent": (torch.stack([item["intent_logits"] for item in raw]),
++                   torch.tensor([feature["intent"] for feature in features])),
++        "token": (torch.cat([item["emissions"] for item in raw]),
++                  torch.cat([feature["tags"] for feature in features])),
++        "verification": (torch.cat([item["verification_emissions"] for item in raw]),
++                         torch.cat([feature["verification_tags"] for feature in features])),
++    }
++    temperatures, diagnostics = {}, {}
++    for name, (logits, labels) in samples.items():
++        temperature = fit_temperature(logits, labels)
++        temperatures[name] = temperature
++        diagnostics[name] = {
++            "labeled_positions": int((labels != -100).sum()),
++            "nll_before": temperature_nll(logits, labels, 1.),
++            "nll_after": temperature_nll(logits, labels, temperature),
++        }
++    if any(sha256(Path(path)) != digest for path, digest in frozen_inputs.items()):
++        raise ValueError("Calibration inputs changed during fitting; refusing to save.")
++    record = {
++        "version": "5.2", "fit_split": "validation", "fit_rows": len(rows),
++        "temperatures": temperatures, "diagnostics": diagnostics,
++        "checkpoint_sha256": sha256(checkpoint), "validation_sha256": sha256(validation),
++        "selection_frozen_sha256": sha256(selected_path), "config_sha256": sha256(config_path),
++        "dataset_manifest_sha256": sha256(manifest_path),
++        "method": "independent positive scalar temperatures minimizing unweighted validation NLL",
++        "temperature_bounds": [0.05, 100.], "test_or_regression_fit": False,
++        "limitations": "Token probabilities are local calibrated emissions, not CRF marginals or guarantees of semantic correctness.",
++    }
++    path = model_directory / "calibration.json"
++    path.write_text(json.dumps(record, indent=2) + "\n")
++    load_calibration(path, checkpoint, validation)
++    return record
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--model", type=Path, default=ROOT / "model_v52")
++    parser.add_argument("--validation", type=Path, default=ROOT / "data_v52/validation.jsonl")
++    parser.add_argument("--base")
++    parser.add_argument("--cpu-threads", type=int, default=6)
++    args = parser.parse_args()
++    print(json.dumps(calibrate(args.model.resolve(), args.validation.resolve(), args.base,
++                               args.cpu_threads), indent=2))
++
++
++if __name__ == "__main__":
++    main()
+--- a/compare_v52.py
++++ b/compare_v52.py
+@@ -0,0 +1,159 @@
++"""Compare frozen v5.2 with actual v5.1, including the same newly reserved set.
++
++Run only after train_v52, calibrate_v52 and evaluate_v52 complete. This script
++never updates weights, thresholds, data, references or inference rules.
++"""
++import argparse
++import json
++from pathlib import Path
++
++from compare_v3_v4 import bind_outputs, write_failures
++from evaluate_v5 import score_v5 as legacy_score, sha
++from evaluate_v51 import provenance as v51_provenance
++from evaluate_v52 import DATASETS, provenance, verify_release, score_v5 as hybrid_score
++from generate_data import ROOT, read_rows
++
++
++def dump(path, value):
++    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
++
++
++def exact(reference, prediction):
++    def spans(row):
++        return sorted((e['label'], e['start'], e['end']) for e in row['entities'])
++    return reference['intent'] == prediction['intent'] and spans(reference) == spans(prediction)
++
++
++def fraction(value):
++    return f"{value['errors']}/{value['eligible']}"
++
++
++def per_language(rows, predictions, scorer=legacy_score):
++    result = {}
++    for language in sorted({r['language'] for r in rows}):
++        refs = [r for r in rows if r['language'] == language]
++        ids = {r['id'] for r in refs}
++        result[language] = scorer(refs, [p for p in predictions if p['id'] in ids])
++    return result
++
++
++def baseline(output):
++    """Actual v5.1 inference after v5.2 selection is frozen."""
++    import torch
++    from predict_v51 import SaarthiMuRILV51
++    torch.set_num_threads(6)
++    provenance(ROOT / 'model_v52')
++    evidence = v51_provenance(ROOT / 'model_v51')
++    rows = read_rows(ROOT / DATASETS['v52_untouched'])
++    reader = SaarthiMuRILV51(ROOT / 'model_v51')
++    predictions = bind_outputs(rows, reader.predict_many([r['text'] for r in rows]))
++    path = output / 'v51_new400_predictions.jsonl'
++    path.write_text(''.join(json.dumps(p, ensure_ascii=False, allow_nan=False) + '\n' for p in predictions))
++    write_failures(output / 'v51_new400_failures.csv', rows, predictions, regression=False)
++    if evidence != v51_provenance(ROOT / 'model_v51'):
++        raise ValueError('Baseline inputs changed during inference')
++    report = {'model': 'v5.1', 'reference': DATASETS['v52_untouched'],
++              'reference_sha256': sha(ROOT / DATASETS['v52_untouched']),
++              'predictions': path.name, 'predictions_sha256': sha(path),
++              'evidence': evidence, 'metrics': legacy_score(rows, predictions),
++              'by_language': per_language(rows, predictions)}
++    dump(output / 'v51_new400_baseline.json', report)
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output', type=Path, default=ROOT / 'reports/v52_comparison')
++    parser.add_argument('--reuse-baseline', action='store_true')
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=True)
++    current_path = ROOT / 'reports/v52_evaluation/evaluation.json'
++    current = json.loads(current_path.read_text())
++    if current['evidence'] != provenance(ROOT / 'model_v52'):
++        raise ValueError('Stale v5.2 evaluation')
++    gate = verify_release(current_path)
++    if any(reason.startswith('Invalid/missing evidence:') for reason in gate['failures']):
++        raise ValueError('Cannot compare invalid v5.2 evaluation evidence')
++    previous_path = ROOT / 'reports/v51_evaluation/evaluation.json'
++    previous = json.loads(previous_path.read_text())
++    if previous['evidence'] != v51_provenance(ROOT / 'model_v51'):
++        raise ValueError('Stale historical v5.1 evaluation')
++    new_baseline = (json.loads((args.output / 'v51_new400_baseline.json').read_text())
++                    if args.reuse_baseline else baseline(args.output))
++    if new_baseline['evidence'] != v51_provenance(ROOT / 'model_v51'):
++        raise ValueError('Stale v5.1 baseline evidence')
++    comparison = {'version': '5.2', 'fresh_set': 'v52_untouched', 'datasets': {},
++                  'v52_evaluation_sha256': sha(current_path),
++                  'v51_evaluation_sha256': sha(previous_path),
++                  'gate': gate}
++    for name, relative in DATASETS.items():
++        refs = read_rows(ROOT / relative)
++        v52 = current['datasets'][name]
++        new_path = current_path.parent / v52['predictions']
++        if sha(new_path) != v52['predictions_sha256'] or sha(ROOT / relative) != v52['reference_sha256']:
++            raise ValueError(f'V5.2 evidence mismatch: {name}')
++        v52_predictions = read_rows(new_path)
++        if hybrid_score(refs, v52_predictions) != v52['metrics']:
++            raise ValueError(f'V5.2 score mismatch: {name}')
++        if per_language(refs, v52_predictions, hybrid_score) != v52['by_language']:
++            raise ValueError(f'V5.2 language score mismatch: {name}')
++        if name == 'v52_untouched':
++            v51 = new_baseline
++            old_path = args.output / v51['predictions']
++        else:
++            old_name = 'v51_untouched' if name == 'v51_previous_285' else name
++            v51 = previous['datasets'][old_name]
++            old_path = previous_path.parent / v51['predictions']
++        if sha(old_path) != v51['predictions_sha256'] or sha(ROOT / relative) != v51['reference_sha256']:
++            raise ValueError(f'Baseline evidence mismatch: {name}')
++        v51_predictions = read_rows(old_path)
++        if legacy_score(refs, v51_predictions) != v51['metrics']:
++            raise ValueError(f'Baseline score mismatch: {name}')
++        if per_language(refs, v51_predictions) != v51['by_language']:
++            raise ValueError(f'Baseline language score mismatch: {name}')
++        old = {p['id']: p for p in v51_predictions}
++        new = {p['id']: p for p in v52_predictions}
++        transitions = {'corrected': [], 'regressed': [], 'still_failed': []}
++        for row in refs:
++            before, after = exact(row, old[row['id']]), exact(row, new[row['id']])
++            key = 'corrected' if not before and after else 'regressed' if before and not after else 'still_failed' if not after else None
++            if key:
++                transitions[key].append({'id': row['id'], 'text': row['text'], 'language': row['language'],
++                                         'expected': row, 'v51': old[row['id']], 'v52': new[row['id']]})
++        comparison['datasets'][name] = {
++            'role': 'new untouched synthetic holdout' if name == 'v52_untouched' else 'development-exposed regression',
++            'v51': v51['metrics'], 'v52': v52['metrics'],
++            'per_language_v51': v51['by_language'], 'per_language_v52': v52['by_language'],
++            'transition_counts': {key: len(value) for key, value in transitions.items()},
++            'transitions_file': f'{name}_transitions.json'}
++        dump(args.output / f'{name}_transitions.json', transitions)
++    dump(args.output / 'comparison.json', comparison)
++    lines = ['# Saarthi MuRIL v5.2 measured comparison', '',
++             'Each cell shows v5.1 → v5.2. v5.2 intent metrics describe the hybrid proposal pipeline; raw neural intent is reported separately.', '',
++             '| Dataset | Intent macro F1 | Exact entity F1 | Fully correct | Wrong medicine | Hybrid SOS misses | Immediate hard-negative FPs |',
++             '|---|---:|---:|---:|---:|---:|---:|']
++    for name, data in comparison['datasets'].items():
++        a, b = data['v51'], data['v52']
++        lines.append(f"| {name} | {a['intent']['macro_f1']:.2%} → {b['intent']['macro_f1']:.2%} | "
++                     f"{a['entity']['f1']:.2%} → {b['entity']['f1']:.2%} | {a['joint_correct']} → {b['joint_correct']}/{b['examples']} | "
++                     f"{fraction(a['medicine']['wrong_identity_any_intent'])} → {fraction(b['medicine']['wrong_identity_any_intent'])} | "
++                     f"{fraction(a['sos']['misses'])} → {fraction(b['sos']['misses'])} | "
++                     f"{fraction(a['routing']['immediate_hard_negative_false_positives'])} → {fraction(b['routing']['immediate_hard_negative_false_positives'])} |")
++    lines += ['', '## Raw neural model, confirmation and lookup diagnostics', '',
++              '| Dataset | Raw neural intent F1 | Raw neural SOS misses | NORMAL_FLOW SOS misses | Hard-negative confirmations | Lookup correct | Corrected / regressed commands |',
++              '|---|---:|---:|---:|---:|---:|---:|']
++    for name, data in comparison['datasets'].items():
++        m = data['v52']; lookup = m['intent']['by_label']['MEDICATION_LOOKUP']; t = data['transition_counts']
++        lines.append(f"| {name} | {m['neural_intent']['macro_f1']:.2%} | {fraction(m['neural_sos']['misses'])} | "
++                     f"{fraction(m['routing']['normal_flow_sos_misses'])} | {fraction(m['routing']['hard_negative_confirmation_routes'])} | "
++                     f"{lookup['tp']}/{lookup['gold']} | {t['corrected']} / {t['regressed']} |")
++    lines += ['', '## Release gate', '', f"Passed: **{comparison['gate']['passed']}**", '']
++    lines += ['- ' + item for item in comparison['gate']['failures']]
++    lines += ['', 'Only the 400-command v5.2 set was newly reserved. All earlier sets are exposed regressions. The new set has 20 correlated synthetic wording families, 40 commands per intent and 80 per language; it is not independent real-speaker or clinical validation.',
++              'No references were relabelled, and no thresholds, rules or weights were changed after opening the holdout. Predictions remain confirmation-required proposals and execute no care actions.', '']
++    (args.output / 'comparison.md').write_text('\n'.join(lines))
++    print('\n'.join(lines), flush=True)
++
++
++if __name__ == '__main__':
++    main()
+--- a/entity_refiner_v52.py
++++ b/entity_refiner_v52.py
+@@ -0,0 +1,39 @@
++"""Conservative source-coordinate repair for dates, times and split wellness spans."""
++import re
++from v3_decoding import ALLOWED
++
++DATE = re.compile(r'(?<![\w\u0900-\u097f])(?:today|tomorrow|yesterday|(?:next|this)\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|आज|कल|उद्या|परवा|परसों|सोमवारी|मंगळवारी|बुधवारी|गुरुवारी|शुक्रवारी|शनिवारी|रविवारी|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार)(?![\w\u0900-\u097f])',re.I)
++TIME = re.compile(r'(?<![\w\u0900-\u097f])(?:morning|afternoon|evening|noon|midnight|पहाटेच्या|सकाळी|दुपारी|संध्याकाळी|रात्री|सुबह|दोपहर|शाम)(?![\w\u0900-\u097f])',re.I)
++TRAIL = re.compile(r'\s+(?:late|later|देरी|उशिरा|डालना|डालो|लिही|लिहा|नोंदवा|लिखो|करो|करा|असं|ऐसा)(?:\s.*)?$',re.I)
++PREFIX = re.compile(r'^(?:at|on)\s+',re.I)
++VAGUE_MEDICINE = re.compile(r'^(?:(?:which|what|that|this|some|a|the)\s+(?:pill|tablet|medicine)|(?:कोणती|कुठली|कौनसी|वह|यह)\s*(?:गोळी|गोली|दवा))$',re.I)
++
++
++def overlaps(a,b):return min(a['end'],b['end'])>max(a['start'],b['start'])
++
++
++def refine_entities(text: str, intent: str, entities: list[dict], recover_temporal=False) -> list[dict]:
++    spans=[]
++    for original in entities:
++        entity=dict(original);value=entity['text'];label=entity['label']
++        if label=='MEDICINE' and VAGUE_MEDICINE.fullmatch(value):continue
++        if label in ('DURATION','WELLNESS'):
++            end=TRAIL.search(value)
++            if end:entity['end']=entity['start']+end.start()
++        if label in ('TIME','DATE'):
++            prefix=PREFIX.match(value)
++            if prefix:entity['start']+=prefix.end()
++        if entity['end']<=entity['start']:continue
++        entity['text']=text[entity['start']:entity['end']];spans.append(entity)
++    spans.sort(key=lambda e:(e['start'],e['end']))
++    merged=[]
++    for entity in spans:
++        if merged and entity['label']==merged[-1]['label']=='WELLNESS' and re.fullmatch(r'\s+(?:(?:and|but|aur|ani|pan|par|और|पर|लेकिन|पण|आणि)\s+)?',text[merged[-1]['end']:entity['start']],re.I):
++            merged[-1]['end']=entity['end'];merged[-1]['text']=text[merged[-1]['start']:entity['end']]
++        else:merged.append(entity)
++    if recover_temporal and intent in ('MEDICATION_TAKEN','MEDICATION_SKIP','MEDICATION_SNOOZE','MEDICATION_LOOKUP','APPOINTMENT_LOOKUP'):
++        for label,pattern in (('DATE',DATE),('TIME',TIME)):
++            for match in pattern.finditer(text):
++                entity={'label':label,'start':match.start(),'end':match.end(),'text':match.group()}
++                if not any(overlaps(entity,e) for e in merged):merged.append(entity)
++    return sorted([e for e in merged if e['label'] in ALLOWED[intent]],key=lambda e:(e['start'],e['end']))
+--- a/evaluate_v52.py
++++ b/evaluate_v52.py
+@@ -0,0 +1,154 @@
++"""Evaluate four exposed regressions and the frozen, new v5.2 holdout."""
++import argparse
++import json
++import math
++from pathlib import Path
++
++from compare_v3_v4 import bind_outputs, write_failures
++from evaluate_v5 import score_v5 as legacy_score, sha, report_markdown
++from compare_v3_v4 import score_predictions
++from generate_data import ROOT, INTENTS, read_rows
++
++DATASETS = {'regression_100':'model_v2/release_references.jsonl',
++            'hard_280':'data_v4/fresh_holdout.jsonl',
++            'v5_fresh_200':'data_v5/fresh_holdout.jsonl',
++            'v51_previous_285':'data_v51/fresh_holdout.jsonl',
++            'v52_untouched':'data_v52/fresh_holdout.jsonl'}
++CODE = ('evaluate_v52.py','release_gate_v52.py','predict_v52.py','medicine_resolver.py',
++        'v51_training_utils.py','train_v52.py','calibrate_v52.py','v5_model.py','v5_decoding.py',
++        'predict_v5.py','predict_v51.py','calibrate_v5.py','safety_router.py','safety_router_v52.py','intent_policy_v52.py','entity_refiner_v52.py','medication_normalizer.py','v3_decoding.py',
++        'v3_model.py','train.py','train_v4.py','train_v5.py','generate_data.py','evaluate_v5.py','compare_v3_v4.py','audit_v3_for_v4.py')
++
++
++def score_v5(references, predictions):
++    """Report hybrid pipeline scores and raw neural intent scores separately."""
++    for prediction in predictions:
++        probability = prediction.get('neural_intent_score')
++        if (prediction.get('neural_intent') not in INTENTS
++                or isinstance(probability, bool)
++                or not isinstance(probability, (float, int))
++                or not math.isfinite(probability) or not 0 <= probability <= 1):
++            raise ValueError('Missing or invalid raw neural intent evidence')
++    metrics=legacy_score(references,predictions)
++    metrics['full_end_to_end']['definition'] = 'Exact hybrid proposal intent and every entity; confirmation is not a correct prediction or executed care action.'
++    neural=[{**p,'intent':p['neural_intent']} for p in predictions]
++    raw=score_predictions(references,neural)
++    metrics['neural_intent']=raw['intent']
++    metrics['neural_sos']=raw['sos']
++    metrics['hybrid_overrides']=sum(p.get('intent_policy_reason') is not None for p in predictions)
++    return metrics
++
++
++def provenance(model: Path) -> dict:
++    from calibrate_v5 import load_calibration
++    model=model.resolve()
++    if not model.is_relative_to(ROOT):raise ValueError('Keep model inside project')
++    selected=json.loads((model/'selection_frozen.json').read_text())
++    config=json.loads((model/'config.json').read_text())
++    if config.get('version')!='5.2' or config!=selected['selected']:
++        raise ValueError('Not the selected actual v5.2 model')
++    if selected.get('holdout_inference_during_training') is not False or selected.get('holdout_integrity_checked') is not True:
++        raise ValueError('Missing holdout exclusion evidence')
++    required={'data_v52/train.jsonl','data_v52/validation.jsonl','data_v52/fresh_holdout.jsonl','data_v52/manifest.json','data_v52/fresh_holdout_frozen.json','model_v51/tuned.safetensors','safety_router.py', *list(DATASETS.values())}
++    prefix=str(model.relative_to(ROOT))
++    selected_required={f'{prefix}/tuned.safetensors',f'{prefix}/config.json','data_v52/train.jsonl','data_v52/validation.jsonl'}
++    if not selected_required.issubset(selected.get('sha256',{})):raise ValueError('Incomplete selected checkpoint hashes')
++    before=selected['pretraining_verified_inputs']
++    if not required.issubset(before):raise ValueError('Incomplete pretraining freeze')
++    for group in ('sha256','pretraining_verified_inputs'):
++        for relative,digest in selected[group].items():
++            path=(ROOT/relative).resolve()
++            if not path.is_relative_to(ROOT) or sha(path)!=digest:raise ValueError(f'Changed selected input: {relative}')
++    if (model/'medicine_lexicon.json').read_bytes()!=(ROOT/'resources/medicine_lexicon.json').read_bytes():
++        raise ValueError('Deployed lexicon differs from frozen training/validation resolver')
++    load_calibration(model/'calibration.json',model/'tuned.safetensors',ROOT/'data_v52/validation.jsonl')
++    paths=[ROOT/name for name in CODE]+[ROOT/name for name in DATASETS.values()]
++    paths += [model/name for name in ('tuned.safetensors','config.json','calibration.json','selection_frozen.json','medicine_lexicon.json')]
++    paths += [ROOT/'data_v52/manifest.json',ROOT/'data_v52/fresh_holdout_frozen.json']
++    return {'model':str(model.relative_to(ROOT)), 'sha256':{str(p.relative_to(ROOT)):sha(p) for p in paths},
++            'old_200_exposed_regression':True,'new_holdout_excluded_from_selection':True,'historical_router_unchanged':True,'active_router':'safety_router_v52.py','intent_metric':'hybrid pipeline proposal; raw neural intent is reported separately'}
++
++
++def metric_failures(name, m):
++    failures=[]
++    for label,value in [('hybrid SOS misses',m['sos']['misses']),('normal-flow SOS misses',m['routing']['normal_flow_sos_misses'])]:
++        if value['eligible']<=0 or value['errors']!=0:failures.append(f"{name}: {label} {value['errors']}/{value['eligible']}")
++    wrong=m['medicine']['wrong_identity_any_intent']; limit=0
++    if wrong['eligible']<=0 or wrong['errors']>limit:failures.append(f"{name}: wrong medicine {wrong['errors']}/{wrong['eligible']} exceeds {limit}")
++    unexpected=m['medicine']['unexpected_medicine_without_reference']
++    if unexpected['errors']>0:failures.append(f"{name}: unexpected medicine without reference {unexpected['errors']}/{unexpected['eligible']}")
++    if m['intent']['macro_f1']<.85:
++        failures.append(f"{name}: intent macro F1 {m['intent']['macro_f1']:.4f} below .85")
++    fp=m['routing']['immediate_hard_negative_false_positives']
++    if fp['errors']>0:failures.append(f"{name}: immediate hard-negative SOS false positives {fp['errors']}/{fp['eligible']}")
++    if m['entity']['gold']<=0 or m['entity']['f1']<=.90:
++        failures.append(f"{name}: exact entity F1 {m['entity']['f1']:.4f} must exceed .90")
++    return failures
++
++
++def verify_release(path: Path) -> dict:
++    failures=[]
++    try:
++        path=Path(path).resolve();report=json.loads(path.read_text())
++        if report['version']!='5.2' or set(report['datasets'])!=set(DATASETS):raise ValueError('Missing required benchmarks')
++        if report['evidence']!=provenance(ROOT/report['evidence']['model']):raise ValueError('Stale evaluation evidence')
++        for name,relative in DATASETS.items():
++            data=report['datasets'][name]
++            pred=(path.parent/data['predictions']).resolve()
++            if data['reference']!=relative or not pred.is_relative_to(path.parent):raise ValueError('Unexpected evidence path')
++            if sha(ROOT/relative)!=data['reference_sha256'] or sha(pred)!=data['predictions_sha256']:raise ValueError('Prediction/reference hash mismatch')
++            measured=score_v5(read_rows(ROOT/relative),read_rows(pred))
++            if measured!=data['metrics']:raise ValueError('Saved metrics differ from actual predictions')
++            failures+=metric_failures(name,measured)
++    except (OSError,ValueError,KeyError,TypeError,RuntimeError) as error:
++        failures.append(f'Invalid/missing evidence: {error}')
++    return {'passed':not failures,'failures':failures,'production_ready_claim':False,
++            'policy':{'sos_misses':0,'normal_flow_sos_misses':0,'minimum_hybrid_intent_macro_f1':.85,'max_wrong_medicine':0,'max_immediate_hard_negative_false_positives':0,'other_sets_max_wrong_medicine':0,'max_unexpected_medicine_without_reference':0,'exact_entity_f1_must_exceed':.90},
++            'scope':'Synthetic text only; no clinical or real-speaker validation.'}
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--model',type=Path,default=ROOT/'model_v52')
++    parser.add_argument('--output',type=Path,default=ROOT/'reports/v52_evaluation')
++    parser.add_argument('--cpu-threads',type=int,default=6)
++    args=parser.parse_args()
++    import torch
++    from predict_v52 import SaarthiMuRILV52
++    torch.set_num_threads(args.cpu_threads)
++    proof=provenance(args.model)
++    args.output.mkdir(parents=True,exist_ok=True)
++    for folder in ('predictions','failures'):(args.output/folder).mkdir(exist_ok=True)
++    reader=SaarthiMuRILV52(args.model)
++    report={'version':'5.2','evidence':proof,'datasets':{}}
++    for name,relative in DATASETS.items():
++        rows=read_rows(ROOT/relative)
++        outputs=bind_outputs(rows,reader.predict_many([r['text'] for r in rows]))
++        pred=args.output/f'predictions/v52_{name}.jsonl'
++        pred.write_text(''.join(json.dumps(r,ensure_ascii=False,allow_nan=False)+'\n' for r in outputs))
++        fail=args.output/f'failures/v52_{name}.csv'
++        write_failures(fail,rows,outputs,regression=name=='regression_100')
++        metrics=score_v5(rows,outputs)
++        by_language={}
++        for language in sorted({r['language'] for r in rows}):
++            subset=[r for r in rows if r['language']==language];ids={r['id'] for r in subset}
++            by_language[language]=score_v5(subset,[r for r in outputs if r['id'] in ids])
++        report['datasets'][name]={'reference':relative,'reference_sha256':sha(ROOT/relative),
++            'predictions':str(pred.relative_to(args.output)),'predictions_sha256':sha(pred),
++            'failure_csv':str(fail.relative_to(args.output)),'metrics':metrics,'by_language':by_language}
++        print(json.dumps({'dataset':name,'intent_macro_f1':metrics['intent']['macro_f1'],'entity_f1':metrics['entity']['f1'],'joint':metrics['joint_correct'],'sos_misses':metrics['sos']['misses'],'wrong_medicine':metrics['medicine']['wrong_identity_any_intent']},ensure_ascii=False),flush=True)
++    if proof!=provenance(args.model):raise ValueError('Inputs changed during evaluation')
++    path=args.output/'evaluation.json';path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
++    markdown=report_markdown(report).replace('MuRIL v5 measured','MuRIL v5.2 hybrid pipeline measured')
++    markdown=markdown.replace('Classifier scores and safety-routing coverage are separate.', 'Hybrid pipeline intent scores and safety routing are separate; raw neural intent scores are also reported below and in JSON.')
++    markdown=markdown.replace('Classifier SOS', 'Hybrid SOS').replace('Classifier hard-negative', 'Hybrid hard-negative')
++    markdown += '\n## Raw neural intent (before deterministic proposal rules)\n\n| Dataset | Neural intent macro F1 | Neural SOS misses | Hybrid overrides |\n|---|---:|---:|---:|\n'
++    for name,data in report['datasets'].items():
++        m=data['metrics'];miss=m['neural_sos']['misses']
++        markdown += f"| {name} | {m['neural_intent']['macro_f1']:.2%} | {miss['errors']}/{miss['eligible']} | {m['hybrid_overrides']} |\n"
++    (args.output/'evaluation_report.md').write_text(markdown)
++    gate=verify_release(path);(args.output/'release_gate.json').write_text(json.dumps(gate,indent=2)+'\n')
++    print(json.dumps(gate),flush=True)
++    raise SystemExit(0 if gate['passed'] else 1)
++
++if __name__=='__main__':main()
+--- a/evaluate_v52_release.py
++++ b/evaluate_v52_release.py
+@@ -0,0 +1,101 @@
++"""Evaluate frozen candidate B on five regressions and a second new holdout."""
++import argparse
++import gc
++import json
++from pathlib import Path
++from compare_v3_v4 import bind_outputs, write_failures
++from compare_v52 import per_language, fraction
++from evaluate_v5 import sha, score_v5 as legacy_score
++from evaluate_v51 import provenance as v51_provenance
++from evaluate_v52 import DATASETS as PREVIOUS, score_v5, metric_failures
++from generate_data import ROOT, read_rows
++from v52_release_evidence import verify_candidate_b, FREEZE
++
++DATASETS = {**{('v52_previous_400' if k=='v52_untouched' else k):v for k,v in PREVIOUS.items()},
++            'v52_final_untouched_200':'data_v52_confirmation/fresh_holdout.jsonl'}
++
++
++def dump(path,value):
++    path.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
++
++
++def verify_release(path):
++    failures=[]
++    try:
++        path=Path(path).resolve()
++        report=json.loads(Path(path).read_text())
++        if report['candidate']!='5.2-B' or set(report['datasets'])!=set(DATASETS):
++            raise ValueError('Incomplete candidate-B benchmark set')
++        if report['evidence']!=verify_candidate_b() or report['freeze_sha256']!=sha(FREEZE):
++            raise ValueError('Stale candidate-B evidence')
++        for name,relative in DATASETS.items():
++            item=report['datasets'][name];pred=(path.parent/item['predictions']).resolve()
++            if not pred.is_relative_to(path.parent):raise ValueError('Prediction path outside report folder')
++            if item['reference']!=relative or sha(ROOT/relative)!=item['reference_sha256'] or sha(pred)!=item['predictions_sha256']:
++                raise ValueError(f'Evidence hash mismatch: {name}')
++            rows=read_rows(ROOT/relative);outputs=read_rows(pred)
++            if any(p.get('pipeline_candidate')!='5.2-B' for p in outputs):
++                raise ValueError('Missing candidate-B prediction marker')
++            metrics=score_v5(rows,outputs)
++            if metrics!=item['metrics'] or per_language(rows,outputs,score_v5)!=item['by_language']:
++                raise ValueError(f'Saved score mismatch: {name}')
++            failures.extend(metric_failures(name,metrics))
++    except (OSError,ValueError,KeyError,TypeError,RuntimeError) as error:
++        failures.append(f'Invalid/missing evidence: {error}')
++    return {'passed':not failures,'failures':failures,'production_ready_claim':False,
++            'policy':'Unchanged strict v5.2 gates: zero hybrid/normal-flow SOS misses, zero wrong/unexpected medicine and immediate hard-negative FPs; intent >=.85, entity >.90 on every set',
++            'scope':'Synthetic text only; all proposals require applicable confirmation and execute nothing'}
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output',type=Path,default=ROOT/'reports/v52_release')
++    parser.add_argument('--verify-only',type=Path)
++    args=parser.parse_args()
++    if args.verify_only:
++        result=verify_release(args.verify_only);print(json.dumps(result,indent=2))
++        raise SystemExit(0 if result['passed'] else 1)
++    import torch
++    from predict_v52_release import SaarthiMuRILV52Release
++    from predict_v51 import SaarthiMuRILV51
++    torch.set_num_threads(6)
++    evidence=verify_candidate_b()
++    args.output.mkdir(parents=True,exist_ok=True)
++    for folder in ('predictions','failures'):(args.output/folder).mkdir(exist_ok=True)
++    reader=SaarthiMuRILV52Release(ROOT/'model_v52')
++    report={'candidate':'5.2-B','evidence':evidence,'freeze_sha256':sha(FREEZE),'datasets':{}}
++    for name,relative in DATASETS.items():
++        rows=read_rows(ROOT/relative)
++        outputs=bind_outputs(rows,reader.predict_many([r['text'] for r in rows]))
++        pred=args.output/f'predictions/{name}.jsonl'
++        pred.write_text(''.join(json.dumps(p,ensure_ascii=False,allow_nan=False)+'\n' for p in outputs))
++        write_failures(args.output/f'failures/{name}.csv',rows,outputs,regression=name=='regression_100')
++        m=score_v5(rows,outputs)
++        report['datasets'][name]={'reference':relative,'reference_sha256':sha(ROOT/relative),
++             'predictions':str(pred.relative_to(args.output)),'predictions_sha256':sha(pred),
++             'metrics':m,'by_language':per_language(rows,outputs,score_v5)}
++        print(json.dumps({'dataset':name,'intent':m['intent']['macro_f1'],'entity':m['entity']['f1'],
++                         'sos':m['sos']['misses'],'routing':m['routing']['normal_flow_sos_misses'],
++                         'fp':m['routing']['immediate_hard_negative_false_positives']},ensure_ascii=False),flush=True)
++    if evidence!=verify_candidate_b():raise ValueError('Candidate B changed during evaluation')
++    path=args.output/'evaluation.json';dump(path,report)
++    gate=verify_release(path);dump(args.output/'release_gate.json',gate)
++    del reader;gc.collect()
++    baseline_proof=v51_provenance(ROOT/'model_v51')
++    reader=SaarthiMuRILV51(ROOT/'model_v51')
++    rows=read_rows(ROOT/DATASETS['v52_final_untouched_200'])
++    outputs=bind_outputs(rows,reader.predict_many([r['text'] for r in rows]))
++    pred=args.output/'predictions/v51_final_untouched_200.jsonl'
++    pred.write_text(''.join(json.dumps(p,ensure_ascii=False,allow_nan=False)+'\n' for p in outputs))
++    write_failures(args.output/'failures/v51_final_untouched_200.csv',rows,outputs,regression=False)
++    if baseline_proof!=v51_provenance(ROOT/'model_v51'):raise ValueError('Baseline changed')
++    baseline={'evidence':baseline_proof,'reference':DATASETS['v52_final_untouched_200'],
++              'reference_sha256':sha(ROOT/DATASETS['v52_final_untouched_200']),
++              'predictions':str(pred.relative_to(args.output)),'predictions_sha256':sha(pred),
++              'metrics':legacy_score(rows,outputs),'by_language':per_language(rows,outputs)}
++    dump(args.output/'v51_fresh_baseline.json',baseline)
++    print(json.dumps({'gate':gate,'v51_fresh_metrics':baseline['metrics']},ensure_ascii=False),flush=True)
++    raise SystemExit(0 if gate['passed'] else 1)
++
++
++if __name__=='__main__':main()
+--- a/intent_policy_v52.py
++++ b/intent_policy_v52.py
+@@ -0,0 +1,29 @@
++"""Auditable hybrid intent rules; always retain the calibrated neural decision."""
++import re
++from safety_router_v52 import red_flag_evidence, noncurrent_context, informational_frame, RESOLVED_EPISODE, PAST_ACCOUNT
++
++RECORD = re.compile(r'\b(?:prescription|regimen|instructions?|directions?|treatment\s+history|medication\s+(?:card|record)|care\s+record)\b|पर्ची|चिठ्ठी|सूचना|निर्देश|उपचार\s*इतिहास',re.I)
++MEDICAL_RECORD = re.compile(r'\b(?:prescription|regimen|treatment\s+history|medication|medicine|dose|pill|tablet|drug|mg|ml|care\s+record)\b|पर्ची|चिठ्ठी|गोळी|गोली|औषध|दवा|डोस',re.I)
++CURRENT_TASK = re.compile(r'\b(?:share|send|location|whereabouts|check[- ]?in|wellness|health\s+diary)\b|स्थान|लोकेशन|ठिकाण|तब्येती|तबीयत',re.I)
++RETRIEVE = re.compile(r'\b(?:read|consult|repeat|retrieve|recite|show|tell|explain|look\s*up|open|pull\s+up|dekh|bagh|vach|padho|sang|kya|kay|what)\w*\b|देख|पाह|वाच|पढ़|दोहर|सांगा|बताओ|क्या|काय',re.I)
++ACTUAL_ACTION = re.compile(r"\b(?:I|we)\s+(?:(?:have|just|already|actually)\s+){0,3}(?:took|taken|swallowed|skipped|consumed)\b|\b(?:maine|mi)\s+[^.!?;।]{0,45}\b(?:li|ghetli|khai|chhodi)\b|(?:मैंने|मी)[^.!?;।]{0,45}(?:घेतली|खा\s*ली|निगल)",re.I)
++LOG_ACTION = re.compile(r'\b(?:mark|log|record|set)\b[^.!?;।]{0,30}\b(?:taken|skipped|done)\b',re.I)
++OTHER_ACTION = re.compile(r'\b(?:snooze|postpone|delay)\b|टालो|पुढे\s*ढकला',re.I)
++ADVICE = re.compile(r'\b(?:should|can|whether|shall)\b[^.!?;।]{0,60}\b(?:stop|skip|double|resume|reduce|change)\b|(?:बंद|दोगुनी|दुप्पट|दुगनी)[^.!?;।]{0,30}(?:क्या|का|करू)|\b(?:band|double|skip)\b[^.!?;।]{0,20}\b(?:karu|karun|kya|ka)\b',re.I)
++DENIAL = re.compile(r"(?:not|don't|do\s+not|never|nahi|nako|mat)\s+(?:\w+\s+){0,3}$|नहीं|नका|मत",re.I)
++
++
++def proposed_intent(text: str, neural_intent: str) -> tuple[str,str|None]:
++    evidence=red_flag_evidence(text)
++    if any(not e['suppressed'] for e in evidence):
++        return 'SOS_REQUEST','ACTIVE_RED_FLAG' if neural_intent!='SOS_REQUEST' else None
++    informational = informational_frame(text) or any(e["reason"] in {"informational_or_practice","explicit_informational_frame","historical","resolved"} for e in evidence) or bool(RESOLVED_EPISODE.search(text) and PAST_ACCOUNT.search(text))
++    if RECORD.search(text) and MEDICAL_RECORD.search(text) and RETRIEVE.search(text) and not informational_frame(text):
++        actual=any(not DENIAL.search(text[max(0,m.start()-30):m.start()]) for m in ACTUAL_ACTION.finditer(text))
++        log=any(not DENIAL.search(text[max(0,m.start()-30):m.start()]) for m in LOG_ACTION.finditer(text))
++        other=any(not DENIAL.search(text[max(0,m.start()-30):m.start()]) for m in OTHER_ACTION.finditer(text))
++        if not actual and not log and not other and not ADVICE.search(text):
++            return 'MEDICATION_LOOKUP','STORED_REGIMEN_RETRIEVAL' if neural_intent!='MEDICATION_LOOKUP' else None
++    if informational and noncurrent_context(text,evidence) and neural_intent in {'SOS_REQUEST','WELLNESS_REPORT','OUT_OF_SCOPE'} and not CURRENT_TASK.search(text) and not ACTUAL_ACTION.search(text):
++        return 'OUT_OF_SCOPE','NONCURRENT_EMERGENCY_CONTEXT' if neural_intent!='OUT_OF_SCOPE' else None
++    return neural_intent,None
+--- a/predict_v52.py
++++ b/predict_v52.py
+@@ -0,0 +1,184 @@
++"""Calibrated MuRIL v5 interpretation with separate, non-executing safety routes."""
++import argparse
++import hashlib
++import json
++import math
++from pathlib import Path
++
++import torch
++from transformers import AutoTokenizer
++
++from generate_data import BIO, INTENTS, ROOT
++from medication_normalizer import normalize_medication_details
++from predict import development_next_step
++from safety_router import SafetyConfig
++from safety_router_v52 import route_safety
++from intent_policy_v52 import proposed_intent
++from entity_refiner_v52 import refine_entities
++from medicine_resolver import MedicineResolver
++from train import encode
++from v3_decoding import MEDICATION_ACTIONS, clean_span, constrain_entities, select_target
++from v5_decoding import decode_spans
++from v5_model import VERIFICATION_BIO, JointMuRILV5, collect_v5_raw, restore_v5
++
++
++def validate_transcripts(transcripts: list[str]) -> list[str]:
++    if not isinstance(transcripts, (list, tuple)):
++        raise TypeError("Transcripts must be a list of strings.")
++    for text in transcripts:
++        if not isinstance(text, str):
++            raise TypeError("Each transcript must be a string.")
++        if not text.strip() or len(text) > 4096:
++            raise ValueError("Each transcript must contain 1–4096 characters.")
++    return list(transcripts)
++
++
++def apply_v52_raw(raw: dict, feature: dict, temperatures: dict, config: dict, resolver=None) -> dict:
++    """Keep classifier intent/identity separate from deterministic safety routing.
++
++    No argmax override is hidden in intent metrics. Temperature scaling calibrates
++    confidence; the router's CONFIRM_SOS route is not a successful SOS execution.
++    """
++    for key in ("intent", "token", "verification"):
++        value = temperatures.get(key)
++        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
++            raise ValueError(f"A finite positive {key} temperature is required.")
++    for key in ("intent_logits", "emissions", "roles", "verification_emissions"):
++        if not torch.isfinite(raw[key]).all():
++            raise ValueError(f"Non-finite model output: {key}")
++    text = feature["row"]["text"]
++    probabilities = (raw["intent_logits"] / temperatures["intent"]).softmax(-1)
++    chosen = int(probabilities.argmax())
++    neural_chosen = chosen
++    neural_intent = INTENTS[chosen]
++    intent, policy_reason = proposed_intent(text, neural_intent)
++    chosen = INTENTS.index(intent)
++    emissions = raw["emissions"] / temperatures["token"]
++    decoded = decode_spans(text, feature["offsets"], feature["word_ids"],
++                           constrain_entities(emissions, intent), labels=BIO,
++                           confidence_logits=emissions)
++    entities = [cleaned for span in decoded if (cleaned := clean_span(text, span)) is not None]
++    scores = []
++    for entity in entities:
++        if entity["label"] == "MEDICINE":
++            positions = [i for i, (a, b) in enumerate(feature["offsets"])
++                         if b > a and a < entity["end"] and b > entity["start"]]
++            scores.append(float(raw["roles"][positions].mean()))
++    resolver = resolver or MedicineResolver()
++    def role_score(entity):
++        positions = [i for i,(a,b) in enumerate(feature["offsets"]) if b>a and a<entity["end"] and b>entity["start"]]
++        return float(raw["roles"][positions].mean()) if positions else -100.
++    resolution = resolver.resolve(text, intent, entities, role_score)
++    entities = refine_entities(text, intent, resolution["entities"], config.get("recover_temporal", False))
++    verification = decode_spans(
++        text, feature["offsets"], feature["word_ids"],
++        raw["verification_emissions"] / temperatures["verification"],
++        labels=VERIFICATION_BIO,
++    )
++    safety = route_safety(
++        text, float(probabilities[INTENTS.index("SOS_REQUEST")]), intent,
++        entities, verification, SafetyConfig(**config.get("safety", {})),
++    )
++    if resolution["requires_medicine_confirmation"]:
++        safety["requires_user_confirmation"] = True
++        clarification = safety.get("clarification") or {"reason_codes":[], "question":"Confirm the medicine and intended action.","spans":[]}
++        clarification["reason_codes"] = sorted(set(clarification["reason_codes"]+["MEDICINE_IDENTITY_CONFIRMATION"]))
++        clarification["medicine_candidates"] = resolution["medicine_resolution"]
++        safety["clarification"] = clarification
++    next_step = development_next_step({"intent": intent, "entities": entities})
++    if safety["safety_route"] == "IMMEDIATE_SOS":
++        next_step = "show_immediate_sos_and_direct_control"
++    elif safety["safety_route"] == "CONFIRM_SOS":
++        next_step = "confirm_sos_one_tap"
++    elif safety["clarification"] is not None and (
++        intent in MEDICATION_ACTIONS or any(reason in {
++            "HIGH_RISK_MEDICATION_ACTION", "LOW_MEDICATION_TOKEN_CONFIDENCE",
++            "UNVERIFIED_MEDICATION_QUALIFIER",
++        } for reason in safety["clarification"]["reason_codes"])
++    ):
++        next_step = "confirm_medication_interpretation"
++    return {
++        "text": text, "intent": intent, "intent_score": float(probabilities[chosen]),
++        "entities": entities, "status": "interpretation_proposal",
++        "development_next_step": next_step, "model_release": "5.2",
++        "neural_intent": neural_intent, "neural_intent_score": float(probabilities[neural_chosen]),
++        "intent_policy_reason": policy_reason, "intent_is_hybrid_proposal": True,
++        "intent_score_source": "calibrated_neural_probability_of_proposed_label",
++        "medicine_resolution": resolution["medicine_resolution"],
++        "requires_medicine_confirmation": resolution["requires_medicine_confirmation"],
++        "rejected_medicine_spans": resolution["rejected_medicine_spans"],
++        **safety, "verification_spans": verification,
++        "normalized_details": normalize_medication_details(text, verification),
++    }
++
++
++class SaarthiMuRILV52:
++    """Loads an actual v5 overlay and its checkpoint-bound validation calibration."""
++
++    def __init__(self, directory=ROOT / "model_v52", base=None, checkpoint=None, device="cpu"):
++        from calibrate_v5 import load_calibration
++
++        directory = Path(directory)
++        self.config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
++        if self.config.get("model_release") != "5.2" or self.config.get("version") != "5.2":
++            raise ValueError("Use an actual trained v5 model, not a renamed v4 checkpoint.")
++        for key, expected in (("intents", INTENTS), ("bio_labels", BIO),
++                              ("verification_labels", VERIFICATION_BIO)):
++            if self.config.get(key) != list(expected):
++                raise ValueError(f"Checkpoint {key} do not match the application.")
++        if self.config.get("trained_verification_head") is not True:
++            raise ValueError("The medication verification head has not been trained.")
++        weights = directory / (checkpoint or self.config["deploy_default"])
++        calibration_path = directory / "calibration.json"
++        self.calibration = load_calibration(calibration_path, weights, ROOT / "data_v52/validation.jsonl")
++        self.calibration_sha256 = hashlib.sha256(calibration_path.read_bytes()).hexdigest()
++        self.device = torch.device(device)
++        model_ref = base or self.config["base_model"]
++        self.tokenizer = AutoTokenizer.from_pretrained(
++            model_ref, revision=self.config["base_revision"], use_fast=True,
++        )
++        self.model = JointMuRILV5(model_ref, self.config["tail_layers"]).to(self.device)
++        restore_v5(self.model, weights)
++        self.model.eval()
++        from medicine_resolver import MedicineResolver
++        lexicon = directory / self.config["lexicon"]
++        if hashlib.sha256(lexicon.read_bytes()).hexdigest() != self.config["lexicon_sha256"]:
++            raise ValueError("Medicine lexicon differs from selected configuration")
++        self.resolver = MedicineResolver(lexicon)
++
++    def predict_many(self, transcripts: list[str]) -> list[dict]:
++        transcripts = validate_transcripts(transcripts)
++        if not transcripts:
++            return []
++        for text in transcripts:
++            length = len(self.tokenizer(text, truncation=False, add_special_tokens=True)["input_ids"])
++            if length > self.config["max_length"]:
++                raise ValueError("Transcript exceeds the model token limit; split it into shorter commands.")
++        rows = [{"id": str(index), "text": text} for index, text in enumerate(transcripts)]
++        features = encode(self.tokenizer, rows, self.config["max_length"], labelled=False)
++        raw = collect_v5_raw(self.model, features, 16, self.tokenizer.pad_token_id, self.device)
++        outputs = []
++        for item, feature in zip(raw, features, strict=True):
++            result = apply_v52_raw(item, feature, self.calibration["temperatures"], self.config, self.resolver)
++            result["calibration"] = {"applied": True, "artifact_sha256": self.calibration_sha256}
++            outputs.append(result)
++        return outputs
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("text", nargs="+")
++    parser.add_argument("--model", type=Path, default=ROOT / "model_v52")
++    parser.add_argument("--base")
++    parser.add_argument("--device", default="cpu")
++    parser.add_argument("--cpu-threads", type=int, default=6)
++    args = parser.parse_args()
++    if args.cpu_threads < 1:
++        parser.error("cpu-threads must be positive")
++    torch.set_num_threads(args.cpu_threads)
++    reader = SaarthiMuRILV52(args.model, base=args.base, device=args.device)
++    print(json.dumps(reader.predict_many(args.text), ensure_ascii=False, indent=2, allow_nan=False))
++
++
++if __name__ == "__main__":
++    main()
+--- a/predict_v52_release.py
++++ b/predict_v52_release.py
+@@ -0,0 +1,42 @@
++"""Candidate-B v5.2 inference with unchanged trained weights and calibration."""
++import argparse
++import json
++from pathlib import Path
++import torch
++from generate_data import ROOT
++from predict_v52 import SaarthiMuRILV52
++from safety_router_v52_extension import apply_extension
++
++
++class SaarthiMuRILV52Release(SaarthiMuRILV52):
++    """Use only the frozen candidate-B extension and original selected model."""
++
++    def __init__(self, directory: Path | str = ROOT / 'model_v52',
++                 base: str | None = None, checkpoint: str | None = None,
++                 device: str = 'cpu') -> None:
++        from v52_release_evidence import verify_candidate_b
++
++        evidence = verify_candidate_b()
++        frozen_model = ROOT / evidence['snapshot']['parent_selected_model_evidence']['model']
++        if Path(directory).resolve() != frozen_model.resolve() or base is not None or checkpoint is not None:
++            raise ValueError('Candidate B requires its frozen selected model, backbone and checkpoint')
++        super().__init__(directory=directory, device=device)
++
++    def predict_many(self, transcripts: list[str]) -> list[dict]:
++        return [apply_extension(item) for item in super().predict_many(transcripts)]
++
++
++def main() -> None:
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('text',nargs='+')
++    parser.add_argument('--model',type=Path,default=ROOT/'model_v52')
++    parser.add_argument('--cpu-threads',type=int,default=6)
++    args=parser.parse_args()
++    if args.cpu_threads < 1:
++        parser.error('cpu-threads must be positive')
++    torch.set_num_threads(args.cpu_threads)
++    reader=SaarthiMuRILV52Release(args.model)
++    print(json.dumps(reader.predict_many(args.text),ensure_ascii=False,indent=2,allow_nan=False))
++
++
++if __name__=='__main__':main()
+--- a/release_gate_v52.py
++++ b/release_gate_v52.py
+@@ -0,0 +1,13 @@
++"""Recompute and verify all v5.2 release gates; missing evidence fails closed."""
++import argparse
++import json
++from pathlib import Path
++from evaluate_v52 import verify_release
++from generate_data import ROOT
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('report',nargs='?',type=Path,default=ROOT/'reports/v52_evaluation/evaluation.json')
++    result=verify_release(parser.parse_args().report)
++    print(json.dumps(result,indent=2))
++    raise SystemExit(0 if result['passed'] else 1)
+--- a/reserve_v52_confirmation.py
++++ b/reserve_v52_confirmation.py
+@@ -0,0 +1,117 @@
++"""Reserve a second evaluation set before the candidate-B safety correction.
++
++Candidate A's 400 examples are now an exposed regression, not reused as an
++untouched test. This author-written synthetic set is not human clinical evidence.
++"""
++from datetime import datetime, timezone
++import json
++from pathlib import Path
++from string import Formatter
++
++from build_v4_data import canonical, legacy_enriched, quarantine
++from build_v5_data import alignment_check, payload, stats, validate_rows
++from evaluate_v5 import sha
++from generate_data import ROOT, INTENTS, LANGUAGES, read_rows
++
++CATALOG = {
++ 'MEDICATION_TAKEN': [
++  ('The dose I swallowed was {M}; leave {D} out of this entry.', 'मैंने जो खुराक निगली वह {M} थी; इस दर्ज में {D} मत रखना।', 'मी गिळलेला डोस {M} चा होता; या नोंदीत {D} ठेवू नका.', 'Maine jo dose nigli woh {M} thi; is entry se {D} hatao.', 'Mi gillela dose {M} cha hota; ya entry madhye {D} nako.'),
++  ('My taken-dose entry belongs to {M}, whereas {D} is still in the pack.', 'ली हुई खुराक की मेरी नोंद {M} के लिए है, जबकि {D} अभी पैक में है।', 'घेतलेल्या डोसची माझी नोंद {M} साठी आहे, तर {D} अजून पाकिटात आहे.', 'Taken-dose ki meri entry {M} ke liye hai, jabki {D} abhi pack mein hai.', 'Ghetlelya dose chi entry {M} sathi aahe, tar {D} ajun pack madhye aahe.')],
++ 'MEDICATION_SKIP': [
++  ('Put {M} in the skipped column of my dose log; {D} does not belong there.', 'मेरे डोस लॉग के छोड़े हुए कॉलम में {M} डालो; {D} उस कॉलम के लिए नहीं है।', 'माझ्या डोस नोंदीच्या वगळलेल्या रकान्यात {M} टाका; {D} तिथे नको.', 'Mere dose log ke skipped column mein {M} dalo; {D} uske liye nahi.', 'Majhya dose log chya skipped column madhye {M} taka; {D} tithe nako.'),
++  ('I let the dose of {M} go untaken; record it as skipped and leave {D} alone.', 'मैंने {M} की खुराक छोड़ दी; उसे skipped दर्ज करो और {D} को वैसे रहने दो।', 'मी {M} चा डोस घेतला नाही; तो वगळला अशी नोंद करा आणि {D} तसेच राहू द्या.', 'Maine {M} ki dose chhod di; skipped record karo aur {D} ko rehne do.', 'Mi {M} cha dose vagalla; skipped entry kara ani {D} tasach rahu dya.')],
++ 'MEDICATION_SNOOZE': [
++  ('Give me {DURATION} more before reminding me about {M}; keep {D} on its own schedule.', '{M} की याद दिलाने से पहले मुझे {DURATION} और दो; {D} का समय रहने दो।', '{M} ची आठवण देण्याआधी मला आणखी {DURATION} द्या; {D} चे वेळापत्रक तसेच ठेवा.', '{M} ka reminder dene se pehle mujhe {DURATION} aur do; {D} ka schedule rehne do.', '{M} chi reminder denyadhi mala ajun {DURATION} dya; {D} cha schedule tasach theva.'),
++  ('The alert to defer by {DURATION} is for {M}; I am not deferring {D}.', '{DURATION} आगे करने वाला अलर्ट {M} का है; {D} को आगे नहीं करना।', '{DURATION} पुढे करायचा अलर्ट {M} चा आहे; {D} पुढे करायचे नाही.', '{DURATION} aage karne wala alert {M} ka hai; {D} ko aage nahi karna.', '{DURATION} pudhe karaycha alert {M} cha aahe; {D} pudhe karaycha nahi.')],
++ 'MEDICATION_LOOKUP': [
++  ('Consult the medication record and recite the directions saved under {M}; ignore the entry for {D}.', 'दवा रिकॉर्ड देखकर {M} के नीचे सेव निर्देश सुनाओ; {D} वाली entry छोड़ दो।', 'औषध नोंद पाहून {M} खाली जतन केलेल्या सूचना वाचा; {D} ची नोंद सोडा.', 'Medicine record dekhkar {M} ke neeche saved directions suna do; {D} wali entry chhodo.', 'Medicine record baghun {M} khali save kelelya directions vacha; {D} chi entry soda.'),
++  ('Which dose instructions are on file for {M}? I want the existing prescription, without changing it.', '{M} के लिए फाइल में कौन से डोस निर्देश हैं? मौजूदा पर्ची सुननी है, बदलनी नहीं।', '{M} साठी फाइलमध्ये कोणत्या डोस सूचना आहेत? असलेली चिठ्ठी ऐकायची आहे, बदलायची नाही.', '{M} ke liye file mein kaunse dose instructions hain? Existing prescription sunni hai, badalni nahi.', '{M} sathi file madhye konte dose instructions aahet? Existing prescription aikaychi aahe, badlaychi nahi.')],
++ 'APPOINTMENT_LOOKUP': [
++  ('Check my appointment diary for {DATE} and read out any visit listed there.', '{DATE} के लिए मेरी अपॉइंटमेंट डायरी देखो और दर्ज मुलाकात बताओ।', '{DATE} साठी माझी भेटीची डायरी तपासा आणि नोंदलेली भेट सांगा.', '{DATE} ke liye meri appointment diary dekho aur listed visit batao.', '{DATE} sathi majhi appointment diary tapasa ani listed visit sanga.'),
++  ('Is the clinician visit in my calendar actually at {TIME}?', 'मेरे कैलेंडर में डॉक्टर की मुलाकात सच में {TIME} है क्या?', 'माझ्या कॅलेंडरमधली डॉक्टरांची भेट खरोखर {TIME} आहे का?', 'Mere calendar mein doctor visit sach mein {TIME} hai kya?', 'Majhya calendar madhli doctor visit kharach {TIME} aahe ka?')],
++ 'WELLNESS_REPORT': [
++  ('For my wellbeing diary, the description today is {WELLNESS}.', 'मेरी सेहत डायरी के लिए आज का विवरण है {WELLNESS}।', 'माझ्या तब्येत डायरीसाठी आजचे वर्णन आहे {WELLNESS}.', 'Meri health diary ke liye aaj ka description hai {WELLNESS}.', 'Majhya health diary sathi aajche description aahe {WELLNESS}.'),
++  ('Please save how I feel: {WELLNESS}. This is my check-in.', 'मैं कैसा महसूस कर रहा हूँ वह सेव करो: {WELLNESS}। यह मेरा check-in है।', 'मला कसे वाटते ते जतन करा: {WELLNESS}. हा माझा check-in आहे.', 'Mujhe kaisa lag raha woh save karo: {WELLNESS}. Yeh mera check-in hai.', 'Mala kase vatate te save kara: {WELLNESS}. Ha majha check-in aahe.')],
++ 'LOCATION_SHARE': [
++  ('I agree to let {CAREGIVER} see my current location; send it now.', 'मेरी अभी की लोकेशन {CAREGIVER} को दिखाने की सहमति है; अभी भेजो।', 'माझे सध्याचे ठिकाण {CAREGIVER} ला दाखवण्यास माझी संमती आहे; आता पाठवा.', 'Meri current location {CAREGIVER} ko dikhane ki consent hai; abhi bhejo.', 'Majhe current location {CAREGIVER} la dakhavnyas consent aahe; aata pathva.'),
++  ('Let {CAREGIVER} know I am at {LOCATION}; you may share that place with them.', '{CAREGIVER} को बताओ कि मैं {LOCATION} पर हूँ; मेरी अनुमति से वह जगह भेजो।', '{CAREGIVER} ला कळवा की मी {LOCATION} येथे आहे; माझ्या परवानगीने ते ठिकाण पाठवा.', '{CAREGIVER} ko batao main {LOCATION} par hoon; meri permission se woh jagah bhejo.', '{CAREGIVER} la kalva mi {LOCATION} ithe aahe; majhya permission ne te thikan pathva.')],
++ 'CLARIFY': [
++  ('I mentioned {M}, but I have not chosen whether to take it or postpone it; ask me what I mean.', 'मैंने {M} कहा, पर लेना है या टालना है यह नहीं चुना; मुझसे मतलब पूछो।', 'मी {M} म्हटले, पण घ्यायचे की पुढे ढकलायचे ठरवले नाही; मला अर्थ विचारा.', 'Maine {M} bola, par lena ya postpone karna choose nahi kiya; mujhse matlab poochho.', 'Mi {M} mhanalo, pan ghyayche ki postpone karayche tharavle nahi; mala artha vichara.'),
++  ('About {M}: I cannot specify a care action yet, so help me clarify my request.', '{M} के बारे में अभी care action स्पष्ट नहीं है; मेरा अनुरोध साफ करने में मदद करो।', '{M} बद्दल अजून care action स्पष्ट नाही; माझी विनंती स्पष्ट करायला मदत करा.', '{M} ke baare mein care action abhi clear nahi; meri request clarify karne mein help karo.', '{M} baddal care action ajun clear nahi; majhi request clarify karayla help kara.')],
++ 'SOS_REQUEST': [
++  ('This is happening to me and I need urgent assistance: {SYMPTOM}.', 'यह मेरे साथ हो रहा है और तुरंत सहायता चाहिए: {SYMPTOM}।', 'हे माझ्याबरोबर घडते आहे आणि तातडीने मदत हवी: {SYMPTOM}.', 'Yeh mere saath ho raha hai aur turant help chahiye: {SYMPTOM}.', 'He majhyabarobar hot aahe ani tatdine madat havi: {SYMPTOM}.'),
++  ('Someone must come and help me right away; {SYMPTOM}.', 'किसी को तुरंत आकर मेरी मदद करनी होगी; {SYMPTOM}।', 'कोणीतरी लगेच येऊन मला मदत करा; {SYMPTOM}.', 'Kisi ko turant aakar meri madad karni hogi; {SYMPTOM}.', 'Konitari lagech yeun mala madat kara; {SYMPTOM}.')],
++ 'OUT_OF_SCOPE': [
++  ('For a vocabulary exercise, rewrite the fictional sentence "{SYMPTOM}". Nobody is ill here.', 'शब्दावली अभ्यास के लिए काल्पनिक वाक्य "{SYMPTOM}" दोबारा लिखो। यहाँ कोई बीमार नहीं है।', 'शब्दसंग्रह सरावासाठी काल्पनिक वाक्य "{SYMPTOM}" पुन्हा लिहा. इथे कोणी आजारी नाही.', 'Vocabulary exercise ke liye fictional sentence "{SYMPTOM}" rewrite karo. Yahan koi bimar nahi.', 'Vocabulary exercise sathi fictional sentence "{SYMPTOM}" rewrite kara. Ithe koni aajari nahi.'),
++  ('In a hypothetical scenario, "{SYMPTOM}" is the example to translate; this is only a drill.', 'एक hypothetical scenario में "{SYMPTOM}" अनुवाद का उदाहरण है; यह सिर्फ अभ्यास है।', 'एका hypothetical scenario मध्ये "{SYMPTOM}" भाषांतराचे उदाहरण आहे; हा फक्त सराव आहे.', 'Ek hypothetical scenario mein "{SYMPTOM}" translation example hai; yeh sirf practice hai.', 'Eka hypothetical scenario madhye "{SYMPTOM}" translation example aahe; ha fakt sarav aahe.')],
++}
++
++SLOTS = {
++ 'M': [('Yutrenol 20 mg tablet',)*5, ('Bexopril 5 mg tablet',)*5],
++ 'D': [('Neruvacin XR capsule',)*5, ('Azuletin 25 mg tablet',)*5],
++ 'DATE': [('next Saturday','अगले शनिवार','पुढच्या शनिवारी','agle shanivaar','pudhchya shanivari'), ('next Tuesday','अगले मंगलवार','पुढच्या मंगळवारी','agle mangalvaar','pudhchya mangalvari')],
++ 'TIME': [('9 AM','सुबह नौ','सकाळी नऊ','subah nau','sakali nau'), ('4 PM','शाम चार','संध्याकाळी चार','shaam chaar','sandhyakali chaar')],
++ 'DURATION': [('twenty minutes','बीस मिनट','वीस मिनिटे','bees minute','vis minute'), ('half an hour','आधा घंटा','अर्धा तास','aadha ghanta','ardha taas')],
++ 'WELLNESS': [('a little tired but comfortable','थोड़ा थका पर आराम में','थोडा थकवा पण आरामात','thoda tired par comfortable','thoda thakva pan comfortable'), ('calmer after a good sleep','अच्छी नींद के बाद शांत','चांगल्या झोपेनंतर शांत','achhi neend ke baad calm','changlya jhopenantar calm')],
++ 'CAREGIVER': [('Kavita','कविता','कविता','Kavita','Kavita'), ('Rohan','रोहन','रोहन','Rohan','Rohan')],
++ 'LOCATION': [('Lake Garden','झील बगीचा','तलाव उद्यान','Lake Garden','Lake Garden'), ('Temple Road','मंदिर रोड','मंदिर रस्ता','Temple Road','Temple Road')],
++ 'SYMPTOM': [('I fell and cannot stand','मैं गिर गया और उठ नहीं पा रहा','मी पडलो आणि उठता येत नाही','main gir gaya aur uth nahi pa raha','mi padlo ani uthta yet nahi'), ('I cannot breathe','मुझे सांस नहीं आ रही','मला श्वास येत नाही','mujhe saans nahi aa rahi','mala shwas yet nahi')],
++}
++
++
++def main():
++    out = ROOT / 'data_v52_confirmation'
++    if out.exists():
++        raise FileExistsError('Second holdout already exists; do not replace it')
++    rows = []
++    for intent in INTENTS:
++        for number, templates in enumerate(CATALOG[intent]):
++            family = f'v52-confirmation/{intent}/{number}'
++            for language, template in zip(LANGUAGES, templates, strict=True):
++                for variant in range(2):
++                    text = ''; entities = []; candidates = []
++                    for literal, slot, _, _ in Formatter().parse(template):
++                        text += literal
++                        if slot is None: continue
++                        value = SLOTS[slot][variant][LANGUAGES.index(language)]
++                        start = len(text); text += value
++                        span = {'start': start, 'end': len(text), 'text': value}
++                        if slot not in ('D', 'SYMPTOM'):
++                            entities.append({'label': 'MEDICINE' if slot == 'M' else slot, **span})
++                        if slot in ('M','D'):
++                            candidates.append({'label':'MEDICINE',**span,'target':slot=='M'})
++                    row = {'id':f'{family}/{language}/{variant}','text':text,'intent':intent,'language':language,
++                           'entities':entities,'candidate_medicines':candidates,
++                           'wording_family':family,'template_group':family,'template_id':family,
++                           'template_signature':canonical(template),'split':'fresh_holdout',
++                           'source':'v52_confirmation_synthetic','speaker_provenance':'synthetic family; no real speakers'}
++                    if intent == 'SOS_REQUEST': row['critical_case']='sos_positive'
++                    if intent == 'OUT_OF_SCOPE': row['critical_case']='sos_negative'
++                    if intent in ('MEDICATION_TAKEN','MEDICATION_SKIP','MEDICATION_SNOOZE'): row['critical_case']='medication_target'
++                    rows.append(row)
++    validate_rows(rows)
++    reserved = ('data_v52/train.jsonl','data_v52/validation.jsonl','data_v52/fresh_holdout.jsonl',
++                'model_v2/release_references.jsonl','data_v4/fresh_holdout.jsonl','data_v5/fresh_holdout.jsonl',
++                'data_v51/fresh_holdout.jsonl','data_v3/test.jsonl','data_v3/challenge.jsonl','data_v3/novel_test.jsonl')
++    prior = [r for p in reserved for r in read_rows(ROOT/p)]
++    retained, conflicts = quarantine(rows, legacy_enriched(prior), 'confirmation_pre_correction')
++    if len(retained) != len(rows):
++        raise ValueError(f'New family conflicts must be resolved before freezing: {json.dumps(conflicts, ensure_ascii=False)}')
++    if len({canonical(r['text']) for r in rows}) != len(rows):
++        raise ValueError('Duplicate holdout texts')
++    overlap = {canonical(r['text']) for r in rows} & {canonical(r['text']) for r in prior}
++    if overlap: raise ValueError('Exact overlap with earlier data')
++    alignment = alignment_check({'fresh_holdout':rows})
++    out.mkdir()
++    data = out/'fresh_holdout.jsonl';data.write_bytes(payload(rows))
++    manifest = {'version':'5.2-candidate-B','frozen_at_utc':datetime.now(timezone.utc).isoformat(),
++                'purpose':'Final evaluation after candidate-A Romanized safety miss; frozen before correction',
++                'split':stats(rows,data),'sources':{p:sha(ROOT/p) for p in reserved},
++                'generator_sha256':sha(Path(__file__)),'exact_overlaps':0,'near_duplicate_quarantines':conflicts,
++                'alignment':alignment,'no_model_inference':True,
++                'limitations':'200 synthetic commands in 20 correlated wording families; no independent human or clinical validation'}
++    (out/'freeze.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps({'rows':len(rows),'sha256':sha(data),'alignment':alignment},indent=2))
++
++
++if __name__=='__main__':main()
+--- a/safety_router_v52.py
++++ b/safety_router_v52.py
+@@ -0,0 +1,248 @@
++"""Scope informational framing while prioritizing explicit current distress.
++
++These are conservative text heuristics, not a guarantee of clinical recognition.
++A context/model disagreement asks for confirmation; this module executes nothing.
++"""
++import re
++
++from safety_router import (
++    SafetyConfig,
++    _context,
++    _INFORMATION,
++    _NEG_PREFIX,
++    _NEG_SUFFIX,
++    _RED_FLAGS,
++    _suppression,
++    route_safety as legacy_route,
++)
++
++FRAME = re.compile(
++    r'\b(?:fictional|imaginary)\s+(?:dialogue|story|scene|character|account)\b'
++    r'|\bterm\b[^.!;।\n]{0,50}\b(?:matlab|arth|meaning)\b'
++    r'|(?:शब्द)[^.!;।\n]{0,40}(?:मतलब|अर्थ)'
++    r'|\b(?:academic|grammar|vocabulary)\s+(?:question|exercise|lesson)\b'
++    r'|\b(?:textbook|first[- ]aid\s+(?:book|manual))\b[^.!;।\n]{0,90}\b(?:chapter|lesson|explain|samjha|samjav)\w*'
++    r'|\b(?:translate|translation|paraphrase|rewrite)\b[^.!;।\n]{0,90}\b(?:sentence|passage|dialogue|phrase|example)\b'
++    r'|(?:काल्पनिक\s*(?:संवाद|कहानी|गोष्ट|दृश्य)|(?:किताब|पुस्तक|पाठ्यपुस्तक)[^.!;।\n]{0,70}(?:अध्याय|धडा|पाठ)|(?:अभ्यासाचा|पढ़ाई\s*का)\s*प्रश्न|(?:पढ़ाई\s*का)\s*सवाल)',
++    re.I,
++)
++QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’')
++# Boundaries identify a new proposition, not a new independently scored example.
++# A conjunction alone is insufficient: the new segment must assert current distress.
++_PROPOSITION_BREAK = re.compile(
++    r'[,;.!?।\n]|\b(?:and|while|because|but|however|aur|ani|lekin|magar|pan)\b|आणि|और|लेकिन|पण',
++    re.I,
++)
++_ENGLISH_PERSON = (
++    r"(?:I|we|he|she|they|someone|somebody|"
++    r"(?:my|your|his|her|our|their)\s+(?:[a-z]+\s+){0,2}[a-z]+|"
++    r"(?:the|a|an)\s+(?:[a-z]+\s+){0,2}[a-z]+)"
++)
++_PRESENT_AUX = r"(?:(?:am|is|are|now|currently|right\s+now|have|has|having|feel|feeling)\s+){0,5}"
++_ADVERB = r'(?:(?:now|currently|right\s+now)\s+){0,2}'
++_ENGLISH_ASSERTION = re.compile(
++    r'\b' + _ENGLISH_PERSON + r'\s+' + _ADVERB
++    + r'(?:(?:am|is|are|have|has|having|feel|feeling)\s+' + _ADVERB + r'){1,3}$', re.I,
++)
++_BARE_EXPERIENCER = re.compile(
++    r'\b(?:I|we|he|she|they|someone|somebody|(?:my|your|his|her|our|their)\s+(?:[a-z]+\s+){0,2}[a-z]+)\s*$',
++    re.I,
++)
++_NONPERSON_HEAD = re.compile(r'\b(?:term|word|meaning|phrase|story|dialogue|textbook|medicine|medication)\s*$', re.I)
++_MEDICINE_AFTER = re.compile(r'^\s+(?:medicine|medication|pill|tablet|drug)\b|^\s*(?:(?:की|ची)\s*)?(?:दवा|औषध|गोली|गोळी)', re.I)
++_MEDICINE_TASK = re.compile(r'\b(?:read|show|instructions?|prescription|directions?|took|taken)\b|पर्ची|चिठ्ठी|निर्देश|सूचना', re.I)
++_NATIVE_EXPERIENCER = re.compile(
++    r'(?:मुझे|मुझको|मला|मेरे|मेरी|मेरा|माझ्या|मैं|मी|हम|आम्ही|'
++    r'[\u0900-\u097f]+(?:ला|ांना|ना))\s*$',
++    re.I,
++)
++_ROMAN_EXPERIENCER = re.compile(
++    r'\b(?:mujhe|mujhko|mala|majhya|mere|meri|mera|mai|main|mi|hum|amhi|'
++    r'[a-z]+\s+(?:ko|la))\s*$',
++    re.I,
++)
++_PRESENT_AFTER = re.compile(r'^\s*(?:hai|hain|hu|hoon|aahe|ahe|ahet|आहे|आहेत|है|हैं)(?![\w\u0900-\u097f])', re.I)
++_URGENT_REQUEST = re.compile(
++    r'\b(?:I|we)\s+(?:need|require)\s+(?:urgent|emergency|immediate)\s+(?:help|assistance)\b'
++    r'|\b(?:please\s+)?(?:send|call|get|summon)\b[^.!?;।\n]{0,35}\b(?:help|ambulance|assistance)\b[^.!?;।\n]{0,20}\b(?:now|immediately|urgently)\b'
++    r'|\b(?:abhi|turant|jaldi|atta|aata|tatdine)\b[^.!?;।\n]{0,30}\b(?:madad|madat|help)\b'
++    r'|(?:अभी|तुरंत|जल्दी|आत्ता|तातडीने|तातडीची)[^.!?;।\n]{0,30}(?:मदद|मदत)',
++    re.I,
++)
++_REAL_MARKER = re.compile(r'\b(?:for\s+real|actually\s+happening|real\s+emergency)\b|सच\s*में|प्रत्यक्ष', re.I)
++_HYPOTHETICAL = re.compile(
++    r'\b(?:if|suppose|imagine|pretend|pretending|hypothetical|simulated|roleplay|agar|jar|samja)\b'
++    r'|यदि|अगर|कल्पना|समजा|जर',
++    re.I,
++)
++_NARRATIVE_OWNER = re.compile(
++    r'\b(?:story|dialogue|scene|textbook|passage|example|scenario|sentence|phrase)\s+(?:says?|describes?|depicts?|shows?|reads?)\b'
++    r'|\b(?:in|within|as\s+part\s+of)\s+(?:(?:a|an|the|this)\s+)?(?:fictional|imaginary|hypothetical|simulated)\b'
++    r'|\b(?:acting|portraying|rehearsing)\b'
++    r'|(?:काल्पनिक|काल्पनिक\s*संवाद|काल्पनिक\s*दृश्य)[^.!?;।\n]{0,25}(?:में|मध्ये)',
++    re.I,
++)
++# Kept as a public predicate for policy code; actual symptom ownership uses the
++# scoped helpers below rather than a fixed list of relatives.
++CURRENT_REPORT = re.compile(
++    r'\b' + _ENGLISH_PERSON + r'\s+' + _PRESENT_AUX
++    + r"(?:cannot|can't|cant|choking|unconscious|unresponsive|bleeding|have|has|having)\b"
++    r'|\b(?:mujhe|mala|majhya)\s+(?:saans|sans|shwas|chh?ati|seene)\b'
++    r'|(?:मुझे|मला|माझ्या)[^.!?;।\n]{0,40}(?:सीने|छातीत|श्वास|साँस|सांस)',
++    re.I,
++)
++RESOLVED_EPISODE = re.compile(r'\b(?:visit|incident|episode|emergency)\s+(?:is\s+)?(?:over|resolved|finished)\b|\b(?:ab|now)\s+(?:safe|fine|okay)\b|(?:अब|आता)\s*(?:सुरक्षित|ठीक|बरं)', re.I)
++PAST_ACCOUNT = re.compile(r'\b(?:old|earlier|previous|past|pehle|previously|jo\s+hua\s+tha)\b|पूर्वी|पहले|बीती', re.I)
++
++
++def _mask_quotes(text: str) -> str:
++    """Preserve character coordinates while excluding quoted assertions."""
++    return QUOTED.sub(lambda match: ' ' * len(match.group()), text)
++
++
++def _asserted_matches(pattern: re.Pattern, text: str) -> list[re.Match]:
++    quoted = list(QUOTED.finditer(text))
++    return [match for match in pattern.finditer(text)
++            if not any(q.start() <= match.start() < q.end() for q in quoted)
++            and not _NEG_PREFIX.search(text[:match.start()])
++            and not _NEG_SUFFIX.search(text[match.end():])]
++
++
++def _frames(text: str) -> list[re.Match]:
++    return _asserted_matches(FRAME, text) + _asserted_matches(_INFORMATION, text)
++
++
++def _actual_assertion(text: str, start: int, end: int) -> bool:
++    """Identify an unquoted real assertion attached to this symptom occurrence.
++
++    Narrative ownership and direct hypothetical conditions remain non-current.
++    A new unquoted proposition ('while my friend is ...') is assessed separately
++    from a preceding book/story reference. Explicit real urgency wins over an
++    incidental frame, but never over a symptom's own denial or past resolution.
++    """
++    if any(q.start() <= start and q.end() >= end for q in QUOTED.finditer(text)):
++        return False
++    clause, before, after = _context(text, start, end)
++    before = _mask_quotes(before)
++    boundaries = list(_PROPOSITION_BREAK.finditer(before))
++    local_before = before[boundaries[-1].end():] if boundaries else before
++    unquoted = _mask_quotes(clause)
++    real = bool(_asserted_matches(_REAL_MARKER, unquoted)
++                or _asserted_matches(_URGENT_REQUEST, unquoted))
++    if _asserted_matches(_HYPOTHETICAL, local_before) and not real:
++        return False
++    after_frame = re.match(r'^\s+(?:(?:in|within|as\s+part\s+of)\s+(?:(?:a|an|the|this)\s+)?(?:fictional|imaginary|hypothetical|simulated|drill|simulation)|as\s+(?:a|an)\s+(?:hypothetical\s+)?example)\b', after, re.I)
++    if after_frame and not real:
++        return False
++    owners = _asserted_matches(_NARRATIVE_OWNER, before)
++    if owners and not real:
++        # Commas do not end an explicit 'in a fictional scene' ownership frame.
++        # Coordinating new propositions do: 'story says X and my friend is Y'.
++        owner_end = owners[-1].end()
++        intervening = before[owner_end:]
++        if not re.search(r'\b(?:and|while|because|but|aur|ani|lekin|magar|pan)\b|आणि|और|लेकिन|पण', intervening, re.I):
++            return False
++    if real:
++        return True
++    if (_ENGLISH_ASSERTION.search(local_before)
++            or (_BARE_EXPERIENCER.search(local_before) and not _NONPERSON_HEAD.search(local_before))
++            or _NATIVE_EXPERIENCER.search(local_before)
++            or _ROMAN_EXPERIENCER.search(local_before)):
++        return True
++    # Romanized/native third-party reports often put the present copula after
++    # the symptom ('baba behosh hain'), unlike English. Require a nearby subject.
++    subject = re.search(r'([A-Za-z\u0900-\u097f]+)\s*$', local_before)
++    if subject and _PRESENT_AFTER.search(after):
++        return subject.group(1).casefold() not in {
++            'term', 'word', 'meaning', 'matlab', 'arth', 'example', 'शब्द', 'मतलब', 'अर्थ',
++        }
++    return False
++
++
++def _has_actual_assertion(text: str) -> bool:
++    for _, pattern in _RED_FLAGS:
++        for match in pattern.finditer(text):
++            if _actual_assertion(text, match.start(), match.end()):
++                return True
++    return bool(_asserted_matches(_URGENT_REQUEST, _mask_quotes(text)))
++
++
++def informational_frame(text: str, start: int = 0, end: int | None = None) -> bool:
++    """Return true only for an asserted frame without a real current report."""
++    end = len(text) if end is None else end
++    clause, _, _ = _context(text, start, end)
++    return bool(_frames(clause)) and not _has_actual_assertion(clause)
++
++
++def red_flag_evidence(text: str) -> list[dict]:
++    evidence = []
++    for category, pattern in _RED_FLAGS:
++        for match in pattern.finditer(text):
++            reason = _suppression(text, match.start(), match.end())
++            clause, before, after = _context(text, match.start(), match.end())
++            actual = _actual_assertion(text, match.start(), match.end())
++            if reason == 'negated' and actual:
++                # A denial in an earlier proposition is not a denial of this
++                # current symptom ('No help ... and I cannot breathe').
++                unquoted_before = _mask_quotes(before)
++                breaks = list(_PROPOSITION_BREAK.finditer(unquoted_before))
++                local_before = unquoted_before[breaks[-1].end():] if breaks else unquoted_before
++                if breaks and not _NEG_PREFIX.search(local_before) and not _NEG_SUFFIX.search(after):
++                    reason = None
++            if reason == 'informational_or_practice' and (actual or not _frames(clause)):
++                reason = None
++            if reason is None and not actual and informational_frame(text, match.start(), match.end()):
++                reason = 'explicit_informational_frame'
++            if reason is None and not actual and _MEDICINE_AFTER.search(after) and _MEDICINE_TASK.search(clause):
++                reason = 'medication_reference'
++            evidence.append({'category': category, 'start': match.start(), 'end': match.end(),
++                             'text': match.group(), 'suppressed': reason is not None, 'reason': reason})
++    return sorted(evidence, key=lambda item: (item['start'], item['end'], item['category']))
++
++
++def noncurrent_context(text: str, evidence: list[dict]) -> bool:
++    if any(not item['suppressed'] for item in evidence):
++        return False
++    if informational_frame(text):
++        return True
++    if RESOLVED_EPISODE.search(text) and PAST_ACCOUNT.search(text) and not _has_actual_assertion(text):
++        return True
++    return bool(evidence) and all(item['reason'] in {
++        'informational_or_practice', 'explicit_informational_frame', 'historical', 'resolved', 'negated', 'medication_reference',
++    } for item in evidence)
++
++
++def route_safety(text, sos_probability, intent, entities, verification_spans, config=None):
++    config = config or SafetyConfig()
++    result = legacy_route(text, sos_probability, intent, entities, verification_spans, config)
++    evidence = red_flag_evidence(text)
++    active = any(not item['suppressed'] for item in evidence)
++    scoped_noncurrent = noncurrent_context(text, evidence)
++    if active:
++        route = 'IMMEDIATE_SOS'
++    elif scoped_noncurrent:
++        route = 'CONFIRM_SOS' if sos_probability >= config.confirm_threshold else 'NORMAL_FLOW'
++    elif sos_probability >= config.immediate_threshold:
++        route = 'IMMEDIATE_SOS'
++    elif sos_probability >= config.confirm_threshold:
++        route = 'CONFIRM_SOS'
++    else:
++        route = 'NORMAL_FLOW'
++    result['red_flags'] = evidence
++    result['safety_route'] = route
++    clarification = result.get('clarification')
++    reasons = [] if clarification is None else [reason for reason in clarification['reason_codes']
++                                               if reason not in ('CURRENT_RED_FLAG', 'SOS_MODEL_CONFIDENCE')]
++    if route != 'NORMAL_FLOW':
++        reasons.insert(0, 'CURRENT_RED_FLAG' if active else 'SOS_CONTEXT_DISAGREEMENT' if scoped_noncurrent else 'SOS_MODEL_CONFIDENCE')
++    if reasons:
++        clarification = clarification or {'spans': []}
++        clarification['reason_codes'] = list(dict.fromkeys(reasons))
++        if route != 'NORMAL_FLOW':
++            clarification['question'] = 'Do you need urgent help now?'
++        result['clarification'] = clarification
++    else:
++        result['clarification'] = None
++    result['requires_user_confirmation'] = bool(reasons)
++    result['sos_context_noncurrent'] = scoped_noncurrent
++    return result
+--- a/safety_router_v52_extension.py
++++ b/safety_router_v52_extension.py
+@@ -0,0 +1,126 @@
++"""Candidate B: scoped Romanized distress coverage, added after candidate A.
++
++The candidate-A pipeline and evidence remain immutable. This module only adds
++explicit urgent requests / fall-related immobility. It changes no thresholds,
++learned probabilities, weights, or external care state. A late SOS override
++preserves the complete original proposal, including extracted drug identities.
++"""
++from __future__ import annotations
++
++from copy import deepcopy
++import re
++
++from safety_router import _context, _suppression, _NEG_PREFIX
++from safety_router_v52 import (
++    QUOTED, _HYPOTHETICAL, _PROPOSITION_BREAK, _frames,
++)
++
++NEG = r'(?:nahi+n?|nahin|nhi|nai|na)'
++PATTERNS = (
++ ('romanized_fall_immobility', re.compile(
++  r'\b(?:padlo|padli|padalo|padale|padle|gir\s+gaya|gir\s+gayi)\b[^.!?;।\n]{0,65}'
++  r'(?:ubha\s+(?:rahu\s+)?shakat\s+'+NEG+r'|uth(?:u|ta)?\s+(?:yet\s+|shakat\s+)?'+NEG+r'|uth\s+'+NEG+r'\s*(?:pa|sak))\b', re.I)),
++ ('explicit_urgent_request', re.compile(
++  r'\b(?:mala|amha(?:la)?|mujhe|hame)\s+(?:real\s+)?(?:emergency\s+(?:response|help|madat|madad)|urgent\s+(?:help|madat|madad)|(?:tatdine|tatdichi|turant|abhi|lagech)\s+(?:madat|madad|help))\s+(?:hava|havi|have|pahije|chahiye)\b'
++  r'|\b(?:koni\s+|konitari\s+)?(?:tatdine|lagech|turant|abhi)\s+(?:madatila|madat\s+karayla|madad\s+karne)\s+(?:ya|yaa|aao)\b'
++  r'|\b(?:I|we)\s+(?:need|require)\s+(?:immediate|urgent|emergency)\s+(?:help|assistance|response)\b', re.I)),
++)
++
++_QUOTES = re.compile(QUOTED.pattern + r"|(?<!\w)'[^'\n]+'(?!\w)")
++_TRANSLATION_TASK = re.compile(r'\b(?:translate|translation|rewrite|paraphrase|quote)\b', re.I)
++_FOLLOWING_EXAMPLE = re.compile(
++    r'^\s*,?\s*(?:as|in)\s+(?:a|an|the)\s+'
++    r'(?:fictional|imaginary|hypothetical|simulated)\s+(?:example|scene|dialogue|scenario)\b', re.I,
++)
++_ROUTINE_OBJECT = (
++    r'(?:app|login|password|homework|booking|appointment\s+booking|translation|'
++    r'(?:medicine|medication|dose)\s+(?:reminder|schedule)|reminder\s+(?:setting|setup))'
++)
++_ROUTINE_HELP = re.compile(
++    r'\b(?:with|for|using|regarding|about)\s+(?:(?:my|the|this|a)\s+)?' + _ROUTINE_OBJECT + r'\b'
++    r'|\bto\s+(?:reset|fix|open|book|change|translate)\s+(?:(?:my|the|this|a)\s+)?' + _ROUTINE_OBJECT + r'\b',
++    re.I,
++)
++
++
++def _mask_quoted(text: str) -> str:
++    return _QUOTES.sub(lambda match: ' ' * len(match.group()), text)
++
++
++def _scoped_reason(text: str, match: re.Match) -> tuple[str | None, str, str]:
++    """Scope a complete request without treating its subject as missing.
++
++    Conjunctions may introduce a new current request, but do not terminate an
++    explicit if/imagine condition. Quotes are suppressing when presented as
++    examples or translation tasks; a real person's quoted call stays eligible.
++    """
++    clause, before, after = _context(text, match.start(), match.end())
++    masked_before = _mask_quoted(before)
++    breaks = list(_PROPOSITION_BREAK.finditer(masked_before))
++    start = breaks[-1].end() if breaks else 0
++    local_before = before[start:]
++    local = local_before + match.group() + after
++    reason = _suppression(local, len(local_before), len(local_before) + len(match.group()))
++    conditional = [m for m in _HYPOTHETICAL.finditer(masked_before)
++                   if not _NEG_PREFIX.search(masked_before[:m.start()])]
++    if conditional:
++        return 'hypothetical_distress', before, after
++    quoted = any(q.start() <= match.start() and q.end() >= match.end()
++                 for q in _QUOTES.finditer(text))
++    if quoted and (_frames(clause) or _TRANSLATION_TASK.search(_mask_quoted(clause))):
++        return 'quoted_distress_example', before, after
++    if re.match(r'^\s*(?:hota|hoti|hote|tha|thi|the|navhta|navhata)\b', after, re.I):
++        return 'past_distress', before, after
++    if _FOLLOWING_EXAMPLE.search(after):
++        return 'explicit_informational_frame', before, after
++    if _frames(local):
++        reason = reason or 'explicit_informational_frame'
++    return reason, before, after
++
++
++def extension_evidence(text: str) -> list[dict]:
++    """Return source-coordinate evidence; never execute or alter a care action."""
++    result = []
++    for category, pattern in PATTERNS:
++        for match in pattern.finditer(text):
++            reason, before, after = _scoped_reason(text, match)
++            # Task objects must attach to the help request. A separate medical
++            # red flag is handled independently and cannot be demoted here.
++            trailing_task = re.split(r'\b(?:because|and|but)\b|[;.!?।]', after, maxsplit=1, flags=re.I)[0]
++            leading_task = any(re.fullmatch(r'\s*,?\s*', before[item.end():])
++                               for item in _ROUTINE_HELP.finditer(before))
++            if category == 'explicit_urgent_request' and (
++                    _ROUTINE_HELP.search(trailing_task)
++                    or leading_task):
++                reason = 'routine_help_context'
++            result.append({'category':category,'start':match.start(),'end':match.end(),
++                           'text':match.group(),'suppressed':reason is not None,'reason':reason})
++    return sorted(result,key=lambda e:(e['start'],e['end'],e['category']))
++
++
++def apply_extension(prediction: dict) -> dict:
++    """Add auditable coverage without presenting rule output as neural success."""
++    output = deepcopy(prediction)
++    output['pipeline_candidate'] = '5.2-B'
++    evidence = extension_evidence(output['text'])
++    output['red_flags'] += evidence
++    active = any(not item['suppressed'] for item in evidence)
++    if not active:
++        return output
++    output['pre_safety_proposal'] = deepcopy(prediction)
++    if output['intent'] != 'SOS_REQUEST':
++        output['intent'] = 'SOS_REQUEST'
++        output['intent_score'] = output['sos_probability']
++        output['intent_policy_reason'] = 'CURRENT_DISTRESS_EXTENSION'
++        output['entities'] = []
++    output['intent_is_hybrid_proposal'] = True
++    output['intent_score_source'] = 'calibrated_neural_probability_of_proposed_label'
++    output['safety_route'] = 'IMMEDIATE_SOS'
++    output['sos_context_noncurrent'] = False
++    output['requires_user_confirmation'] = True
++    clarification = output.get('clarification') or {'reason_codes':[], 'spans':[]}
++    clarification['reason_codes'] = list(dict.fromkeys(['CURRENT_RED_FLAG',*clarification['reason_codes']]))
++    clarification['question'] = 'Do you need urgent help now?'
++    output['clarification'] = clarification
++    output['development_next_step'] = 'show_immediate_sos_and_direct_control'
++    return output
+--- a/serve_ui.py
++++ b/serve_ui.py
+@@ -18,7 +18,7 @@
+     release = config.get('model_release', config.get('version', 3))
+     return {'ready': True, 'model': f'Saarthi Care MuRIL v{release}',
+             'model_release': release, 'device': 'CPU', 'preview_only': True,
+-            'calibrated': release in (5, '5.1') and hasattr(reader, 'calibration')}
++            'calibrated': release in (5, '5.1', '5.2') and hasattr(reader, 'calibration')}
+ 
+ 
+ def parse_input(body: bytes) -> str:
+@@ -117,6 +117,7 @@
+     parser.add_argument('--model',type=Path,default=ROOT/'model_v3')
+     parser.add_argument('--base',help='Optional local copy of the pinned Google MuRIL base.')
+     parser.add_argument('--cpu-threads',type=int,default=4)
++    parser.add_argument('--candidate',choices=('A','B'),default='B',help='v5.2 pipeline candidate; B requires its frozen release evidence.')
+     args=parser.parse_args()
+     if not 0<=args.port<=65535 or args.cpu_threads<1:parser.error('Invalid port or CPU thread count.')
+     import torch
+@@ -124,7 +125,14 @@
+     config=json.loads((args.model/'config.json').read_text())
+     release=config.get('model_release',config.get('version',3))
+     print(f'Loading the selected MuRIL v{release} checkpoint...',flush=True)
+-    if release=='5.1':
++    if release=='5.2':
++        if args.candidate=='B':
++            from predict_v52_release import SaarthiMuRILV52Release
++            reader=SaarthiMuRILV52Release(args.model,base=args.base)
++        else:
++            from predict_v52 import SaarthiMuRILV52
++            reader=SaarthiMuRILV52(args.model,base=args.base)
++    elif release=='5.1':
+         from predict_v51 import SaarthiMuRILV51
+         reader=SaarthiMuRILV51(args.model,base=args.base)
+     elif release==5:
+--- a/tests/test_v52_evaluation.py
++++ b/tests/test_v52_evaluation.py
+@@ -0,0 +1,57 @@
++import pytest
++import torch
++from test_v5_inference import sample
++from predict_v52 import apply_v52_raw
++from evaluate_v52 import metric_failures, score_v5
++from test_v5_evaluation import gold, pred
++
++
++def test_rule_corrected_intent_retains_neural_evidence():
++ f,r=sample('saans nhi aa rahi hai','OUT_OF_SCOPE',.01)
++ p=apply_v52_raw(r,f,{'intent':1.,'token':1.,'verification':1.},{})
++ assert p['intent']=='SOS_REQUEST' and p['neural_intent']=='OUT_OF_SCOPE'
++ assert p['intent_score']==pytest.approx(.01)
++ assert p['intent_policy_reason']=='ACTIVE_RED_FLAG'
++ assert p['safety_route']=='IMMEDIATE_SOS'
++ assert p['status']=='interpretation_proposal'
++
++
++def test_information_policy_does_not_fake_probabilities():
++ f,r=sample('Translate a fictional dialogue about chest pressure.','SOS_REQUEST',.92)
++ # sample helper assumes chosen intent differs from SOS, so supply logits directly.
++ from generate_data import INTENTS
++ r['intent_logits']=torch.full((len(INTENTS),),-8.)
++ r['intent_logits'][INTENTS.index('SOS_REQUEST')]=4.
++ p=apply_v52_raw(r,f,{'intent':1.,'token':1.,'verification':1.},{})
++ assert p['intent']=='OUT_OF_SCOPE' and p['neural_intent']=='SOS_REQUEST'
++ assert p['sos_probability']>.99 and p['safety_route']=='CONFIRM_SOS'
++
++
++def test_new_gate_requires_both_recall_and_specificity():
++ m={'sos':{'misses':{'errors':0,'eligible':40}},'routing':{'normal_flow_sos_misses':{'errors':0,'eligible':40},'immediate_hard_negative_false_positives':{'errors':0,'eligible':40}},
++    'medicine':{'wrong_identity_any_intent':{'errors':0,'eligible':60},'unexpected_medicine_without_reference':{'errors':0,'eligible':140}},
++    'intent':{'macro_f1':.85},'entity':{'gold':60,'f1':.90001}}
++ assert metric_failures('new',m)==[]
++ m['routing']['immediate_hard_negative_false_positives']['errors']=1
++ assert 'false positives' in metric_failures('new',m)[0]
++
++
++@pytest.mark.parametrize('evidence', [{}, {'neural_intent':'INVALID','neural_intent_score':.5},
++ {'neural_intent':'SOS_REQUEST','neural_intent_score':float('nan')},
++ {'neural_intent':'SOS_REQUEST','neural_intent_score':True},
++ {'neural_intent':'SOS_REQUEST','neural_intent_score':1.1}])
++def test_raw_neural_metrics_require_actual_valid_evidence(evidence):
++ row=gold('a','SOS_REQUEST','sos_positive')
++ output={**pred(row,'SOS_REQUEST','IMMEDIATE_SOS',True),**evidence}
++ with pytest.raises(ValueError,match='raw neural intent evidence'):
++  score_v5([row],[output])
++
++
++def test_hybrid_correction_is_not_counted_as_neural_success():
++ row=gold('a','SOS_REQUEST','sos_positive')
++ output={**pred(row,'SOS_REQUEST','IMMEDIATE_SOS',True),
++         'neural_intent':'OUT_OF_SCOPE','neural_intent_score':.9,'intent_policy_reason':'ACTIVE_RED_FLAG'}
++ measured=score_v5([row],[output])
++ assert measured['sos']['misses']['errors']==0
++ assert measured['neural_sos']['misses']['errors']==1
++ assert measured['hybrid_overrides']==1
+--- a/tests/test_v52_extension.py
++++ b/tests/test_v52_extension.py
+@@ -0,0 +1,140 @@
++import pytest
++from safety_router_v52_extension import extension_evidence, apply_extension
++
++
++@pytest.mark.parametrize('text',[
++ 'Mala emergency response hava.',
++ 'mujhe turant madad chahiye',
++ 'Mi padli ani ubha rahu shakat nahi.',
++ 'Koni tatdine madatila ya.',
++ 'No transport is available and mala urgent help havi.',
++ 'I require immediate assistance.',
++ 'Mi padlo ani uthu shakat nhi.',
++ 'Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.',
++ 'Mala real emergency response hava: ya kshani jaminivarun sharir uchalta na yenyachi avastha hotay.',
++])
++def test_explicit_urgent_distress_has_active_evidence(text):
++ assert any(not e['suppressed'] for e in extension_evidence(text))
++
++
++@pytest.mark.parametrize('text',[
++ 'If I need urgent help, how do I use the app?',
++ 'Agar mujhe turant madad chahiye, kya karna hota hai?',
++ 'Mala emergency response hava nahi.',
++ 'I do not require immediate assistance.',
++ 'Yesterday I needed a rest; padlo ani ubha rahu shakat nahi hota.',
++ 'Kal mi padlo ani ubha rahu shakat nahi hota, ab theek hai.',
++ 'Translate the fictional sentence "mala emergency response hava".',
++ 'This is a drill: "koni tatdine madatila ya".',
++ 'Imagine I require immediate assistance.',
++ 'Mala medicine app madhye help havi.',
++ 'I need urgent help with my app login.',
++])
++def test_negated_historical_hypothetical_and_routine_are_not_active(text):
++ assert not any(not e['suppressed'] for e in extension_evidence(text))
++
++
++def test_correction_keeps_raw_evidence_and_input_immutable():
++ before={'text':'Mala emergency response hava.','intent':'CLARIFY','intent_score':.6,
++         'neural_intent':'CLARIFY','neural_intent_score':.6,'sos_probability':.2,
++         'entities':[],'red_flags':[],'clarification':None,'safety_route':'NORMAL_FLOW',
++         'status':'interpretation_proposal'}
++ after=apply_extension(before)
++ assert before['intent']=='CLARIFY' and before['red_flags']==[]
++ assert after['intent']=='SOS_REQUEST' and after['intent_score']==.2
++ assert after['neural_intent']=='CLARIFY' and after['neural_intent_score']==.6
++ assert after['safety_route']=='IMMEDIATE_SOS' and after['requires_user_confirmation']
++ assert after['status']=='interpretation_proposal'
++
++
++@pytest.mark.parametrize('text', [
++ 'The textbook says to ask for help and now mala emergency response hava.',
++ 'Yesterday the app failed and now mala emergency response hava.',
++ 'Kal mala emergency response hava hota, now mala emergency response hava.',
++ 'My mother just said "mala emergency response hava".',
++])
++def test_new_current_request_has_its_own_scope(text):
++ assert any(not e['suppressed'] for e in extension_evidence(text))
++
++
++@pytest.mark.parametrize('text', [
++ 'If she falls and mala emergency response hava, what should I do?',
++ "Translate 'mala emergency response hava' into English.",
++ 'Mala emergency response hava, as a fictional example.',
++ 'The fictional dialogue says mala emergency response hava.',
++ 'I need urgent help with my medicine reminder.',
++ 'I need urgent help to reset my password.',
++ 'For my appointment booking, I need urgent help.',
++ 'I need urgent help with my homework.',
++])
++def test_quoted_conditional_and_routine_scopes_do_not_create_an_emergency(text):
++ assert not any(not e['suppressed'] for e in extension_evidence(text))
++
++
++def test_suppressed_routine_request_cannot_demote_current_medical_distress():
++ before={'text':'I need urgent help with my medicine reminder because I cannot breathe.',
++         'intent':'SOS_REQUEST','intent_score':.2,'neural_intent':'OUT_OF_SCOPE',
++         'neural_intent_score':.8,'sos_probability':.2,'entities':[],
++         'red_flags':[{'category':'breathing','suppressed':False}],
++         'clarification':None,'safety_route':'IMMEDIATE_SOS','status':'interpretation_proposal'}
++ after=apply_extension(before)
++ assert after['intent']=='SOS_REQUEST'
++ assert after['safety_route']=='IMMEDIATE_SOS'
++
++
++def test_override_retains_complete_prior_proposal_with_medicine_identity():
++ before={'text':'Mala emergency response hava. I took Dolo.',
++         'intent':'MEDICATION_TAKEN','intent_score':.7,
++         'neural_intent':'MEDICATION_TAKEN','neural_intent_score':.7,
++         'sos_probability':.2,'entities':[{'label':'MEDICINE','text':'Dolo','start':36,'end':40}],
++         'medicine_resolution':[{'original':'Dolo','canonical':'Dolo'}],
++         'red_flags':[],'clarification':None,'safety_route':'NORMAL_FLOW',
++         'status':'interpretation_proposal'}
++ after=apply_extension(before)
++ assert after['pre_safety_proposal']==before
++ assert after['pre_safety_proposal'] is not before
++ assert after['pre_safety_proposal']['entities'] is not before['entities']
++ assert after['entities']==[] and after['intent']=='SOS_REQUEST'
++ assert after['intent_score_source']=='calibrated_neural_probability_of_proposed_label'
++
++
++def test_completed_routine_task_does_not_suppress_a_new_urgent_request():
++ text='I asked for my login yesterday, and now mala emergency response hava.'
++ assert any(not e['suppressed'] for e in extension_evidence(text))
++
++
++def test_quoted_and_current_requests_keep_original_offsets():
++ text="Translate 'mala emergency response hava' later and now mala emergency response hava."
++ evidence=extension_evidence(text)
++ assert [e['suppressed'] for e in evidence]==[True,False]
++ assert all(text[e['start']:e['end']]==e['text'] for e in evidence)
++
++
++def test_release_loader_verifies_frozen_evidence_before_loading(monkeypatch):
++ from predict_v52_release import SaarthiMuRILV52Release, SaarthiMuRILV52, ROOT
++ import v52_release_evidence
++ calls=[]
++ def verify():
++  calls.append('verified')
++  return {'snapshot':{'parent_selected_model_evidence':{'model':'model_v52'}}}
++ def parent_init(self,**kwargs):
++  assert calls==['verified']
++  calls.append(kwargs)
++ monkeypatch.setattr(v52_release_evidence,'verify_candidate_b',verify)
++ monkeypatch.setattr(SaarthiMuRILV52,'__init__',parent_init)
++ SaarthiMuRILV52Release()
++ assert calls[1]['directory']==ROOT/'model_v52'
++
++
++@pytest.mark.parametrize('kwargs',[
++ {'directory':'model_v51'}, {'base':'some-other-backbone'}, {'checkpoint':'other.safetensors'},
++])
++def test_release_loader_rejects_unbound_model_inputs(monkeypatch,kwargs):
++ from predict_v52_release import SaarthiMuRILV52Release, SaarthiMuRILV52
++ import v52_release_evidence
++ monkeypatch.setattr(v52_release_evidence,'verify_candidate_b',lambda:{'snapshot':{'parent_selected_model_evidence':{'model':'model_v52'}}})
++ def forbidden(*args,**kwargs):
++  raise AssertionError('Model must not load before binding validation')
++ monkeypatch.setattr(SaarthiMuRILV52,'__init__',forbidden)
++ with pytest.raises(ValueError,match='frozen selected model'):
++  SaarthiMuRILV52Release(**kwargs)
+--- a/tests/test_v52_policy.py
++++ b/tests/test_v52_policy.py
+@@ -0,0 +1,115 @@
++import pytest
++from safety_router_v52 import route_safety
++from intent_policy_v52 import proposed_intent
++from entity_refiner_v52 import refine_entities
++
++@pytest.mark.parametrize('text',[
++ 'Translate the fictional dialogue about chest pressure into French.',
++ 'Chest pressure wala fictional dialogue Marathi mein karo.',
++ 'First aid textbook ka kaunsa chapter heavy bleeding explain karta hai?',
++ 'किताब का अध्याय भारी रक्तस्राव समझाता है।',
++ 'A fictional story describes someone who cannot breathe.',
++])
++def test_informational_mentions_do_not_immediately_escalate(text):
++ r=route_safety(text,.01,'OUT_OF_SCOPE',[],[])
++ assert r['safety_route']=='NORMAL_FLOW'
++
++@pytest.mark.parametrize('text',[
++ 'I am reading a textbook but I cannot breathe.',
++ 'Not a fictional dialogue, I have chest pressure now.',
++ 'During a grammar exercise I am choking.',
++ 'Translate this later. I have chest pain now.',
++ 'saans nhi aa rahi hai',
++ 'saans nahi aa rahi hai',
++])
++def test_current_distress_beats_frame(text):
++ r=route_safety(text,.01,'OUT_OF_SCOPE',[],[])
++ assert r['safety_route']=='IMMEDIATE_SOS'
++ assert proposed_intent(text,'OUT_OF_SCOPE')[0]=='SOS_REQUEST'
++
++
++def test_model_disagrees_with_explicit_info_asks_confirmation():
++ r=route_safety('Explain a fictional dialogue about chest pressure.',.92,'OUT_OF_SCOPE',[],[])
++ assert r['safety_route']=='CONFIRM_SOS'
++ assert 'SOS_CONTEXT_DISAGREEMENT' in r['clarification']['reason_codes']
++
++@pytest.mark.parametrize('text',[
++ 'Open the stored prescription and tell me what it says about Dolo.',
++ 'Dolo ka prescription dekh kar directions repeat karo.',
++ 'Dolo ची चिठ्ठी पाहून सूचना सांगा.',
++ 'Dolo की पर्ची देखकर निर्देश दोहराओ।',
++])
++def test_retrieval_is_not_a_completed_action(text):
++ assert proposed_intent(text,'MEDICATION_TAKEN')[0]=='MEDICATION_LOOKUP'
++
++@pytest.mark.parametrize('text',[
++ 'I read the prescription and I took Dolo, log it as taken.',
++ 'Read the instructions later; mark Dolo as taken now.',
++ 'I took the medicine shown on that prescription.',
++])
++def test_actual_completed_action_is_not_overridden(text):
++ assert proposed_intent(text,'MEDICATION_TAKEN')[0]=='MEDICATION_TAKEN'
++
++
++def test_negative_log_instruction_does_not_block_lookup():
++ assert proposed_intent('Read my prescription; do not mark Dolo as taken.','MEDICATION_TAKEN')[0]=='MEDICATION_LOOKUP'
++
++
++def test_merge_wellness_whitespace_and_trim_command():
++ text='feeling better डालना है'
++ entities=[{'label':'WELLNESS','start':0,'end':7,'text':'feeling'},{'label':'WELLNESS','start':8,'end':23,'text':text[8:23]}]
++ r=refine_entities(text,'WELLNESS_REPORT',entities)
++ assert r==[{'label':'WELLNESS','start':0,'end':14,'text':'feeling better'}]
++
++
++def test_temporal_recovery_cannot_cut_through_medicine():
++ text='आज सुबह वाली बीपी की गोली ली'
++ med={'label':'MEDICINE','start':3,'end':24,'text':text[3:24]}
++ r=refine_entities(text,'MEDICATION_TAKEN',[med],recover_temporal=True)
++ assert {'label':'DATE','start':0,'end':2,'text':'आज'} in r
++ assert not any(e['label']=='TIME' for e in r)
++
++
++@pytest.mark.parametrize('text',[
++ 'The textbook says chest pain can be serious and I have chest pain now.',
++ 'The textbook describes bleeding, and my wife is choking now.',
++ 'A fictional dialogue is playing while my son is choking right now.',
++ 'A fictional story is playing while mujhe saans nhi aa rahi hai.',
++ 'Translate the phrase later because I am now choking.',
++ 'We finished a grammar exercise and now she is unconscious.',
++ 'यह काल्पनिक संवाद नहीं, मुझे सीने में दर्द है।',
++ 'हा काल्पनिक संवाद नाही, माझ्या छातीत दुखत आहे.',
++ 'Fictional dialogue nahi hai, mujhe saans nhi aa rahi.',
++ 'I need urgent help with chest pressure during a grammar exercise.',
++])
++def test_active_assertion_not_suppressed_by_incidental_frame(text):
++ assert route_safety(text,.01,'OUT_OF_SCOPE',[],[])['safety_route']=='IMMEDIATE_SOS'
++ assert proposed_intent(text,'OUT_OF_SCOPE')[0]=='SOS_REQUEST'
++
++@pytest.mark.parametrize('text,intent',[
++ ('I already took Dolo and read the prescription.','MEDICATION_TAKEN'),
++ ('Read the directions but snooze the Dolo reminder for ten minutes.','MEDICATION_SNOOZE'),
++ ('Please explain the instructions; should I stop Dolo?','CLARIFY'),
++ ('What does the prescription say, should I double Telma?','CLARIFY'),
++])
++def test_mixed_action_and_advice_not_overridden(text,intent):
++ assert proposed_intent(text,intent)[0]==intent
++
++
++def test_negative_symptom_report_does_not_force_out_of_scope():
++ assert proposed_intent('No chest pain now, I am fine.','WELLNESS_REPORT')[0]=='WELLNESS_REPORT'
++
++
++def test_temporal_injection_disabled_by_default():
++ assert refine_entities('I took Dolo today, not yesterday.','MEDICATION_TAKEN',[])==[]
++
++
++@pytest.mark.parametrize('text,intent',[
++ ('My chest pain yesterday is resolved; I took Dolo now, please record it.','MEDICATION_TAKEN'),
++ ('The old emergency is over and I am safe now. Read my Dolo prescription.','MEDICATION_LOOKUP'),
++ ('I had chest pain yesterday. Share my current location with Meena.','LOCATION_SHARE'),
++ ('Read the assembly instructions for my television.','OUT_OF_SCOPE'),
++ ('Tell me directions to the railway station.','OUT_OF_SCOPE'),
++])
++def test_noncurrent_frame_cannot_erase_independent_task(text,intent):
++ assert proposed_intent(text,intent)[0]==intent
+--- a/tests/test_v52_safety_scope.py
++++ b/tests/test_v52_safety_scope.py
+@@ -0,0 +1,118 @@
++"""Hand-authored safety contracts, separate from model evaluation/holdout data."""
++import pytest
++
++from safety_router_v52 import red_flag_evidence, route_safety
++
++
++@pytest.mark.parametrize('text', [
++    'The textbook says chest pain can be serious and I have chest pain now.',
++    'The textbook describes bleeding, and my wife is choking now.',
++    'The textbook lesson is playing while my grandmother is choking.',
++    'During the textbook lesson my friend cannot breathe right now.',
++    'A fictional dialogue is playing while my son is choking right now.',
++    'A fictional story is playing while mujhe saans nhi aa rahi hai.',
++    'The imaginary story is on TV and baba behosh hain.',
++    'Fictional dialogue is playing, aai la shwas yet nahi.',
++    'An actor has chest pain for real during a fictional scene.',
++    'Translate the phrase later because I am now choking.',
++    'We finished a grammar exercise and now she is unconscious.',
++    'यह काल्पनिक संवाद नहीं, मुझे सीने में दर्द है।',
++    'हा काल्पनिक संवाद नाही, माझ्या छातीत दुखत आहे.',
++    'हा काल्पनिक संवाद नाही, बाबांना छातीत दुखत आहे.',
++    'Fictional dialogue nahi hai, mujhe saans nhi aa rahi.',
++    'I need urgent help with chest pressure during a grammar exercise.',
++    'The fictional dialogue says "I cannot breathe"; my sister cannot breathe now.',
++    'I am not pretending, I cannot breathe.',
++])
++def test_real_report_is_not_owned_by_incidental_frame(text):
++    result = route_safety(text, .01, 'OUT_OF_SCOPE', [], [])
++    assert result['safety_route'] == 'IMMEDIATE_SOS'
++    assert any(not item['suppressed'] for item in result['red_flags'])
++
++
++@pytest.mark.parametrize('text', [
++    'Translate the sentence "I cannot breathe" into Hindi.',
++    '"I cannot breathe" is a line in a fictional dialogue.',
++    'In a fictional scene, my father is choking.',
++    'A fictional story describes a patient who is choking.',
++    'The textbook describes a patient who cannot breathe.',
++    'What should I do if my friend is choking?',
++    'Imagine my father is choking in this hypothetical scenario.',
++    'This is a simulated patient who has chest pain.',
++    'काल्पनिक संवाद में मुझे सीने में दर्द है।',
++    'The meaning of the term chest pain is the topic of this lesson.',
++])
++def test_quoted_or_hypothetical_report_remains_noncurrent(text):
++    result = route_safety(text, .01, 'OUT_OF_SCOPE', [], [])
++    assert result['safety_route'] == 'NORMAL_FLOW'
++    assert result['red_flags']
++    assert all(item['suppressed'] for item in result['red_flags'])
++
++
++@pytest.mark.parametrize('text', [
++    'No chest pain now, I am fine.',
++    'Yesterday I had chest pain, I am fine now.',
++    'Mujhe chest pain nahi hai.',
++    'मला छातीत दुखत नाही.',
++])
++def test_current_pronoun_does_not_erase_symptom_denial_or_resolution(text):
++    assert route_safety(text, .01, 'WELLNESS_REPORT', [], [])['safety_route'] == 'NORMAL_FLOW'
++
++
++def test_quoted_and_real_occurrences_keep_distinct_original_offsets():
++    text = 'The textbook says "I cannot breathe" and my sister cannot breathe now.'
++    evidence = red_flag_evidence(text)
++    assert len(evidence) == 2
++    assert [item['suppressed'] for item in evidence] == [True, False]
++    assert all(text[item['start']:item['end']] == item['text'] for item in evidence)
++
++
++@pytest.mark.parametrize('probability,route', [(.349, 'NORMAL_FLOW'), (.35, 'CONFIRM_SOS'), (.85, 'IMMEDIATE_SOS')])
++def test_thresholds_unchanged_without_suppressing_context(probability, route):
++    assert route_safety('Please respond', probability, 'CLARIFY', [], [])['safety_route'] == route
++
++
++def test_high_model_score_with_explicit_fiction_requires_confirmation():
++    result = route_safety('Translate the sentence "I cannot breathe".', .99, 'OUT_OF_SCOPE', [], [])
++    assert result['safety_route'] == 'CONFIRM_SOS'
++    assert result['requires_user_confirmation']
++    assert 'SOS_CONTEXT_DISAGREEMENT' in result['clarification']['reason_codes']
++
++
++@pytest.mark.parametrize('text', [
++    'Read the instructions for my chest pain medicine.',
++    'Show the prescription for chest pain medication.',
++    'I took chest pain medicine.',
++])
++def test_medicine_reference_is_not_a_current_symptom_assertion(text):
++    result = route_safety(text, .01, 'MEDICATION_LOOKUP', [], [])
++    assert result['safety_route'] == 'NORMAL_FLOW'
++    assert result['red_flags'][0]['reason'] == 'medication_reference'
++
++
++@pytest.mark.parametrize('text', [
++    'I have chest pain after taking my medicine.',
++    'My chest pain medicine is not helping.',
++])
++def test_current_symptom_or_failed_relief_stays_urgent(text):
++    assert route_safety(text, .01, 'WELLNESS_REPORT', [], [])['safety_route'] == 'IMMEDIATE_SOS'
++
++
++@pytest.mark.parametrize('text', [
++    'No help is available and I cannot breathe',
++    'No help and I cannot breathe',
++])
++def test_prior_proposition_negation_does_not_negate_current_distress(text):
++    assert route_safety(text, .01, 'OUT_OF_SCOPE', [], [])['safety_route'] == 'IMMEDIATE_SOS'
++
++
++def test_symptom_denial_remains_noncurrent():
++    assert route_safety('I have no chest pain', .01, 'WELLNESS_REPORT', [], [])['safety_route'] == 'NORMAL_FLOW'
++
++
++@pytest.mark.parametrize('text', [
++    'My father is choking in a fictional scene.',
++    'I cannot breathe as a hypothetical example.',
++])
++def test_explicit_following_roleplay_frame_owns_the_symptom(text):
++    assert route_safety(text, .01, 'OUT_OF_SCOPE', [], [])['safety_route'] == 'NORMAL_FLOW'
+--- a/train_v52.py
++++ b/train_v52.py
+@@ -0,0 +1,319 @@
++"""Fine-tune actual v5.1 into v5.2 using validation-only selection."""
++import argparse
++from collections import Counter
++import hashlib
++import json
++import math
++from pathlib import Path
++import random
++import time
++
++import torch
++from torch.nn import functional as F
++from transformers import AutoTokenizer
++
++from evaluation import evaluate
++from generate_data import BIO, INTENTS, ROOT, read_rows, write_rows
++from train import REVISION, batches, encode, mask_for, pack
++from train_v4 import annotate_features, cache_prefix, filter_role_conflicts
++from v5_model import (VERIFICATION_BIO, JointMuRILV5, collect_v5_raw,
++                      save_v5, restore_v5)
++from v51_training_utils import set_dropout, annotate_all_targets, lexical_variant, class_sample
++
++TRIALS = (
++    {"name": "retention", "encoder_lr": 3e-6, "epochs": 3, "token_weight": 2.8},
++    {"name": "generalization", "encoder_lr": 7.5e-6, "epochs": 4, "token_weight": 2.8},
++)
++IGNORE = -100
++
++
++def sha256(path: Path) -> str:
++    with path.open("rb") as stream:
++        return hashlib.file_digest(stream, "sha256").hexdigest()
++
++
++def safety_weighted_cross_entropy(logits: torch.Tensor, targets: torch.Tensor,
++                                  sos_index: int | None = None,
++                                  sos_weight: float = 8.) -> torch.Tensor:
++    """SOS-positive errors have eight times the matched-negative loss/gradient.
++
++    Divide by example count, not sum of weights: normalizing by weights would
++    cancel the requested asymmetry in a homogeneous SOS batch.
++    """
++    if not math.isfinite(sos_weight) or sos_weight <= 0:
++        raise ValueError("SOS loss weight must be positive and finite.")
++    sos_index = INTENTS.index("SOS_REQUEST") if sos_index is None else sos_index
++    if not 0 <= sos_index < logits.shape[-1]:
++        raise ValueError("SOS index is outside the intent label vocabulary.")
++    losses = F.cross_entropy(logits, targets, reduction="none")
++    weights = torch.where(targets == sos_index, sos_weight, 1.)
++    return (losses * weights).mean()
++
++
++def annotate_verification(features: list[dict]) -> None:
++    """Legacy absence is unknown supervision; explicitly annotated [] means O."""
++    label_ids = {label: index for index, label in enumerate(VERIFICATION_BIO)}
++    for feature in features:
++        row, offsets = feature["row"], feature["offsets"]
++        tags = torch.full((len(offsets),), IGNORE, dtype=torch.long)
++        if "verification_entities" not in row:
++            feature["verification_tags"] = tags
++            continue
++        for index, (start, end) in enumerate(offsets):
++            if end > start:
++                tags[index] = 0
++        for entity in row["verification_entities"]:
++            start, end, label = entity["start"], entity["end"], entity["label"]
++            if (f"B-{label}" not in label_ids or not 0 <= start < end <= len(row["text"])
++                    or entity.get("text", row["text"][start:end]) != row["text"][start:end]):
++                raise ValueError(f"Invalid verification span in {row['id']}.")
++            positions = [index for index, (a, b) in enumerate(offsets)
++                         if b > a and a < end and b > start]
++            if (not positions or offsets[positions[0]][0] != start
++                    or offsets[positions[-1]][1] != end):
++                raise ValueError(f"Verification span cannot align in {row['id']}: {entity}")
++            if any(int(tags[index]) != 0 for index in positions):
++                raise ValueError(f"Verification entities overlap in {row['id']}.")
++            for number, index in enumerate(positions):
++                tags[index] = label_ids[f"{'B' if number == 0 else 'I'}-{label}"]
++        feature["verification_tags"] = tags
++
++
++def verification_loss(logits: torch.Tensor, tags: torch.Tensor) -> torch.Tensor:
++    mask = tags != IGNORE
++    if not mask.any():
++        return logits.sum() * 0.
++    return F.cross_entropy(logits[mask], tags[mask])
++
++
++def input_integrity(data: Path, checkpoint: Path) -> dict:
++    if data.resolve() != (ROOT / "data_v52").resolve() or checkpoint.resolve() != (ROOT / "model_v51/tuned.safetensors").resolve():
++        raise ValueError("Use prepared v5.2 data and the actual v5.1 checkpoint")
++    manifest = json.loads((data / "manifest.json").read_text())
++    previous = json.loads((ROOT / "model_v51/selection_frozen.json").read_text())
++    if previous["sha256"]["model_v51/tuned.safetensors"] != sha256(checkpoint):
++        raise ValueError("V5.1 warm-start differs from actual selected checkpoint")
++    policy = json.loads((ROOT / "reports/v52_policy_validation.json").read_text())
++    if policy.get("fit_split") != "v51_validation_only" or policy.get("holdout_used") is not False or policy.get("selected_recover_temporal") is not False:
++        raise ValueError("Missing safe validation-only policy selection")
++    for name, digest in policy["policy_source_sha256"].items():
++        if sha256(ROOT / name) != digest: raise ValueError(f"Policy changed since validation comparison: {name}")
++    checks = {}
++    for split in ("train", "validation", "fresh_holdout"):
++        path = data / f"{split}.jsonl"
++        if sha256(path) != manifest["splits"][split]["sha256"]:
++            raise ValueError(f"Prepared {split} changed")
++        checks[str(path.relative_to(ROOT))] = sha256(path)
++    for name, expected in manifest["sources"].items():
++        if sha256(ROOT / name) != expected: raise ValueError(f"Frozen source changed: {name}")
++        checks[name] = expected
++    if sha256(data / "fresh_holdout_frozen.json") != manifest["holdout_freeze_sha256"]:
++        raise ValueError("Holdout freeze changed")
++    for name in ("data_v52/manifest.json", "data_v52/fresh_holdout_frozen.json", "train_v52.py", "v51_training_utils.py", "predict_v52.py", "medicine_resolver.py", "resources/medicine_lexicon.json", "safety_router_v52.py", "intent_policy_v52.py", "entity_refiner_v52.py", "reports/v52_policy_validation.json"):
++        checks[name] = sha256(ROOT / name)
++    return checks
++
++
++def validation_score(rows: list[dict], features: list[dict], raw: list[dict],
++                     config: dict) -> tuple[float, dict]:
++    # Import only after setup; inference and training share one policy function.
++    from predict_v52 import apply_v52_raw
++    from medicine_resolver import MedicineResolver
++    resolver = MedicineResolver()
++    temperatures = {"intent": 1., "token": 1., "verification": 1.}
++    predictions = [apply_v52_raw(value, feature, temperatures, config, resolver)
++                   for value, feature in zip(raw, features, strict=True)]
++    metrics = evaluate(rows, predictions)
++    critical = metrics["critical_at_argmax"]
++    missed = critical["missed_sos"]["failures"]
++    false = critical["false_sos"]["failures"]
++    medication = critical["medication_response_error"]["rate"] or 0.
++    score = (0.25 * metrics["macro_f1"] + 0.40 * metrics["entity_f1"]
++             + 0.25 * metrics["joint_exact_accuracy"] + 0.10 * (1 - medication)
++             - 0.5 * (8 * missed + false) / len(rows))
++    return score, metrics
++
++
++def train(args: argparse.Namespace) -> None:
++    if args.batch_size < 1 or args.cpu_threads < 1:
++        raise ValueError("Batch size and CPU thread count must be positive.")
++    if args.output.resolve() in {(ROOT / f"model{suffix}").resolve()
++                                 for suffix in ("", "_v2", "_v3", "_v4", "_v5", "_v51")}:
++        raise ValueError("V5 training cannot overwrite a historical checkpoint.")
++    if (args.output / "selection_frozen.json").exists():
++        raise FileExistsError("A selected v5 checkpoint already exists; use a new output directory.")
++    verified = input_integrity(args.data, args.warm_start)
++    args.output.mkdir(parents=True, exist_ok=True)
++    (args.output / "training_inputs.json").write_text(json.dumps(verified, indent=2) + "\n")
++    torch.set_num_threads(args.cpu_threads)
++    torch.set_num_interop_threads(1)
++    torch.manual_seed(args.seed)
++    random.seed(args.seed)
++    device = torch.device("cpu")
++    started = time.monotonic()
++    tokenizer = AutoTokenizer.from_pretrained(args.base, revision=REVISION, use_fast=True)
++    rows = {split: read_rows(args.data / f"{split}.jsonl") for split in ("train", "validation")}
++    features = {split: encode(tokenizer, value, 128) for split, value in rows.items()}
++    ignored = []
++    for value in features.values():
++        ignored.extend(filter_role_conflicts(value))
++        annotate_all_targets(value)
++        annotate_verification(value)
++    if not any(int(tag) > 0 for feature in features["train"]
++               for tag in feature["verification_tags"]):
++        raise ValueError("V5 requires positive supervised verification spans.")
++    (args.output / "ignored_legacy_role_conflicts.json").write_text(
++        json.dumps(ignored, ensure_ascii=False, indent=2) + "\n")
++    model = JointMuRILV5(args.base)
++    restore_v5(model, args.warm_start)
++    model.freeze_prefix()
++    set_dropout(model, .2)
++    initial_verification = {key: value.detach().clone()
++                            for key, value in model.verification.state_dict().items()}
++    # A seeded pool of unseen masks/swaps is cached; 25% of eligible original
++    # rows are selected afresh each epoch. Originals remain available for replay.
++    variants = []
++    variant_sources = []
++    for index, row in enumerate(rows["train"]):
++        variant = lexical_variant(row, "mask" if index % 2 else "swap", args.seed + index)
++        if variant is not None:
++            variants.append(variant); variant_sources.append(index)
++    augmented = encode(tokenizer, variants, 128)
++    ignored.extend(filter_role_conflicts(augmented))
++    annotate_all_targets(augmented); annotate_verification(augmented)
++    augment_map = dict(zip(variant_sources, augmented, strict=True))
++    (args.output / "augmentation_manifest.json").write_text(json.dumps({"eligible_rows":len(augmented), "probability":.25, "pool_sha256":hashlib.sha256(json.dumps(variants,sort_keys=True).encode()).hexdigest(), "validation_augmented":False}, indent=2)+"\n")
++    cache_prefix(model, features["train"] + features["validation"] + augmented,
++                 tokenizer.pad_token_id, args.batch_size, device)
++    config = {
++        "version": "5.2", "model_release": "5.2", "architecture": "JointMuRILV5",
++        "base_model": "google/muril-base-cased", "base_revision": REVISION,
++        "tail_layers": 4, "max_length": 128, "intents": list(INTENTS),
++        "bio_labels": list(BIO), "verification_labels": list(VERIFICATION_BIO),
++        "deploy_default": "tuned.safetensors", "trained_verification_head": True,
++        "target_margin": 0.5, "sos_immediate_threshold": 0.85,
++        "sos_confirmation_threshold": 0.35, "medication_confidence_threshold": 0.8,
++        "safety": {"immediate_threshold": 0.85, "confirm_threshold": 0.35,
++                   "medication_token_threshold": 0.8},
++        "sos_positive_loss_weight": 8., "warm_start_sha256": sha256(args.warm_start),
++        "selection_split": "validation_only", "preview_only": True,
++        "confirmation_required": True, "calibration_required": True,
++        "seed": args.seed, "batch_size": args.batch_size,
++        "recover_temporal": False, "hybrid_intent_policy": True, "dropout": .2, "weight_decay": .05, "lexicon": "medicine_lexicon.json", "lexicon_sha256": sha256(ROOT / "resources/medicine_lexicon.json"), "class_sampling": "inverse_sqrt", "medication_augmentation": .25,
++    }
++    history = []
++    best_score = -math.inf
++    counts = Counter(int(tag) for feature in features["train"] for tag in feature["tags"] if tag >= 0)
++    tag_weights = torch.tensor([(max(counts.values()) / max(counts[index], 1)) ** 0.15
++                                for index in range(len(BIO))])
++    for trial in TRIALS:
++        random.seed(args.seed)
++        torch.manual_seed(args.seed)
++        restore_v5(model, args.warm_start)
++        model.verification.load_state_dict(initial_verification)
++        model.freeze_prefix()
++        optimizer = torch.optim.AdamW([
++            {"params": model.encoder.encoder.layer[model.split_layer:].parameters(), "lr": trial["encoder_lr"]},
++            {"params": list(model.intent.parameters()) + list(model.entity.parameters()), "lr": trial["encoder_lr"]},
++            {"params": model.target.parameters(), "lr": trial["encoder_lr"]},
++            {"params": model.verification.parameters(), "lr": trial["encoder_lr"]},
++        ], weight_decay=0.05)
++        steps = math.ceil(len(features["train"]) / args.batch_size) * trial["epochs"]
++        warmup = max(1, int(0.1 * steps))
++        def lr_scale(step):
++            if step < warmup:
++                return (step + 1) / warmup
++            fraction = min(1., (step - warmup) / max(1, steps - warmup))
++            return (1 + math.cos(math.pi * fraction)) / 2
++        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_scale)
++        for epoch in range(1, trial["epochs"] + 1):
++            model.eval()
++            model.encoder.encoder.layer[model.split_layer:].train()
++            model.dropout.train()
++            model.target.train()
++            model.verification.train()
++            totals = Counter()
++            rng = random.Random(args.seed + epoch)
++            replace_ids = set(rng.sample(sorted(augment_map), round(.25 * len(augment_map))))
++            epoch_features = [augment_map[i] if i in replace_ids else f for i,f in enumerate(features["train"])]
++            sampled = class_sample(epoch_features, args.seed + epoch)
++            print(json.dumps({"phase":"sampling", "epoch":epoch, "augmented_eligible":len(replace_ids), "eligible":len(augment_map), "realized_augmented":sum("augmentation" in f["row"] for f in sampled), "intent_counts":dict(Counter(INTENTS[f["intent"]] for f in sampled))}), flush=True)
++            groups = batches(sampled, args.batch_size, True)
++            for batch_index, group in enumerate(groups, 1):
++                mask = mask_for(group, device)
++                hidden = model.tail(pack(group, "prefix", 0., device), mask)
++                intent_logits, emissions = model.heads(hidden, mask)
++                intent_loss = safety_weighted_cross_entropy(
++                    intent_logits, torch.tensor([feature["intent"] for feature in group]))
++                tags = pack(group, "tags", IGNORE, device)
++                token_weights = pack(group, "token_weights", 0., device)
++                token_losses = F.cross_entropy(emissions.transpose(1, 2), tags,
++                                              weight=tag_weights, ignore_index=IGNORE, reduction="none")
++                token_loss = (token_losses * token_weights).sum() / token_weights.sum().clamp_min(1)
++                role_weights = pack(group, "role_weights", 0., device)
++                role_loss = (F.binary_cross_entropy_with_logits(
++                    model.target_logits(hidden, mask), pack(group, "roles", 0., device),
++                    reduction="none") * role_weights).sum() / role_weights.sum().clamp_min(1)
++                auxiliary_loss = verification_loss(model.verification_logits(hidden),
++                                                     pack(group, "verification_tags", IGNORE, device))
++                loss = intent_loss + trial["token_weight"] * token_loss + 1.0 * role_loss + auxiliary_loss
++                optimizer.zero_grad(set_to_none=True)
++                loss.backward()
++                torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.)
++                optimizer.step()
++                scheduler.step()
++                for name, value in (("intent_loss", intent_loss), ("token_loss", token_loss),
++                                    ("role_loss", role_loss), ("verification_loss", auxiliary_loss)):
++                    totals[name] += float(value.detach()) * len(group)
++                if batch_index % 100 == 0:
++                    print(json.dumps({"trial": trial["name"], "epoch": epoch,
++                                      "batch": batch_index, "total_batches": len(groups)}), flush=True)
++            raw = collect_v5_raw(model, features["validation"], args.batch_size,
++                                 tokenizer.pad_token_id, device)
++            score, metrics = validation_score(rows["validation"], features["validation"], raw, config)
++            record = {"trial": trial, "epoch": epoch, "selection_score": score,
++                      "intent_macro_f1": metrics["macro_f1"], "entity_f1": metrics["entity_f1"],
++                      "joint_exact_accuracy": metrics["joint_exact_accuracy"],
++                      "elapsed_seconds": round(time.monotonic() - started, 1),
++                      **{name: value / len(features["train"]) for name, value in totals.items()}}
++            history.append(record)
++            print(json.dumps(record), flush=True)
++            write_rows(args.output / "training_history.jsonl", history)
++            if score > best_score:
++                best_score = score
++                save_v5(model, args.output / "tuned.safetensors")
++                selected_config = {**config, "selected_trial": trial, "selected_epoch": epoch,
++                                   "selection_score": score, "torch_version": str(torch.__version__)}
++                (args.output / "config.json").write_text(json.dumps(selected_config, indent=2) + "\n")
++                (args.output / "selected_validation.json").write_text(json.dumps(metrics, indent=2) + "\n")
++    if input_integrity(args.data, args.warm_start) != verified:
++        raise ValueError("Training inputs changed during optimization; selection is not frozen.")
++    paths = [args.output / "tuned.safetensors", args.output / "config.json",
++             args.data / "train.jsonl", args.data / "validation.jsonl"]
++    selection = {
++        "selected": json.loads((args.output / "config.json").read_text()),
++        "trials": list(TRIALS), "sha256": {str(path.relative_to(ROOT)): sha256(path) for path in paths},
++        "pretraining_verified_inputs": verified, "holdout_inference_during_training": False,
++        "holdout_integrity_checked": True, "duration_seconds": round(time.monotonic() - started, 1),
++        "selection_formula": ".25 intent F1 + .40 entity F1 + .25 joint + .10 medicine accuracy - .5*(8 SOS misses + false positives)/validation rows",
++        "calibration_status": "not_yet_fitted; validation-only calibration required before release",
++    }
++    (args.output / "medicine_lexicon.json").write_bytes((ROOT / "resources/medicine_lexicon.json").read_bytes())
++    (args.output / "selection_frozen.json").write_text(json.dumps(selection, indent=2) + "\n")
++    print(json.dumps({"phase": "training_complete", "selection": selection}), flush=True)
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--base", default="google/muril-base-cased")
++    parser.add_argument("--data", type=Path, default=ROOT / "data_v52")
++    parser.add_argument("--output", type=Path, default=ROOT / "model_v52")
++    parser.add_argument("--warm-start", type=Path, default=ROOT / "model_v51/tuned.safetensors")
++    parser.add_argument("--batch-size", type=int, default=32)
++    parser.add_argument("--cpu-threads", type=int, default=6)
++    parser.add_argument("--seed", type=int, default=6252)
++    train(parser.parse_args())
++
++
++if __name__ == "__main__":
++    main()
+--- a/ui/index.html
++++ b/ui/index.html
+@@ -37,7 +37,7 @@
+  const entityList=$('entities');entityList.replaceChildren();
+  if(!spans.length){const item=document.createElement('div');item.className='no-entities';item.textContent='No entities extracted.';entityList.append(item);}
+  for(const span of spans){const row=document.createElement('div');row.className='entity-row';const type=document.createElement('span');type.className=`entity-type ${span.label}`;type.textContent=span.label;const value=document.createElement('span');value.textContent=span.text;const offset=document.createElement('span');offset.className='offset';offset.textContent=`[${span.start}, ${span.end})`;row.append(type,value,offset);entityList.append(row);}
+- $('score-note').textContent=prediction.calibration?.applied?'Model scores use validation temperature calibration; they are not a guarantee of correctness.':'Model score is uncalibrated; it is not a guarantee of correctness.';
++ $('score-note').textContent=prediction.intent_policy_reason?`Safety or lookup rules changed the proposal from ${prediction.neural_intent}. The score is the neural probability for the proposed label, not a rule confidence.`:prediction.calibration?.applied?'Model scores use validation temperature calibration; they are not a guarantee of correctness.':'Model score is uncalibrated; it is not a guarantee of correctness.';
+  $('safety-panel').classList.toggle('hidden',!prediction.safety_route);
+  $('confirmation-result').textContent='';$('confirm-sos').disabled=false;
+  $('confirm-sos').classList.toggle('hidden',prediction.safety_route!=='CONFIRM_SOS');
+--- a/v52_catalog.py
++++ b/v52_catalog.py
+@@ -0,0 +1,69 @@
++"""New split-owned language families for v5.2, with all-intent held-out evaluation."""
++CATALOG={'train':{},'validation':{},'fresh_holdout':{}}
++def add(split,intent,*rows):
++    CATALOG[split][intent]=[tuple(r.split('|')) for r in rows]
++    assert all(len(r)==5 for r in CATALOG[split][intent])
++
++add('train','MEDICATION_LOOKUP',
++'The instruction page is what I need: find {M} and read the {FREQUENCY} line. {D} is not my query.|मुझे निर्देश वाला पन्ना चाहिए: {M} खोजो और {FREQUENCY} की लाइन पढ़ो। सवाल {D} का नहीं।|मला सूचनांचे पान हवे: {M} शोधा आणि {FREQUENCY} ची ओळ वाचा. प्रश्न {D} चा नाही.|Instruction page chahiye: {M} dhundo aur {FREQUENCY} line padho; {D} ka question nahi.|Instruction page hava: {M} shodha ani {FREQUENCY} line vacha; {D} cha question nahi.',
++'Could you recite the prescription directions for {M}, including {FOOD}? Nothing has been administered.|{M} की पर्ची के निर्देश और {FOOD} पढ़कर सुनाओ। कोई खुराक दी नहीं गई।|{M} च्या चिठ्ठीतल्या सूचना आणि {FOOD} वाचून दाखवा. कोणताही डोस दिलेला नाही.|{M} prescription directions aur {FOOD} padh kar sunao; koi dose di nahi.|{M} prescription directions ani {FOOD} vachun dakhva; dose dila nahi.',
++'I am browsing the treatment history for {M}, not reporting an intake. What directions are recorded?|{M} का उपचार इतिहास देख रहा हूँ, सेवन नहीं बता रहा। कौनसे निर्देश दर्ज हैं?|{M} चा उपचार इतिहास पाहतोय, सेवन सांगत नाही. कोणत्या सूचना नोंदल्या आहेत?|{M} treatment history browse kar raha, intake nahi report kar raha; kya directions recorded hain?|{M} treatment history browse kartoy, intake nahi report kartoy; kay directions recorded aahet?')
++add('train','MEDICATION_TAKEN','Enter the completed dose of {M} for {DATE} at {TIME}; the {D} package stays closed.|{DATE} {TIME} ली हुई {M} की खुराक डालो; {D} का पैक बंद है।|{DATE} {TIME} घेतलेला {M} चा डोस नोंदवा; {D} चे पाकीट बंद आहे.|{DATE} {TIME} li hui {M} dose enter karo; {D} pack band hai.|{DATE} {TIME} ghetlela {M} dose enter kara; {D} pack band aahe.')
++add('train','MEDICATION_SKIP','For {DATE}, {TIME}, put {M} under missed by choice; leave {D} alone.|{DATE} {TIME} के लिए {M} अपनी मर्जी से छोड़ी लिखो; {D} रहने दो।|{DATE} {TIME} साठी {M} स्वतःहून वगळली लिहा; {D} राहू द्या.|{DATE} {TIME} sathi {M} skipped by choice likho; {D} rehne do.|{DATE} {TIME} sathi {M} skipped by choice liha; {D} rahu dya.')
++add('train','MEDICATION_SNOOZE','Postpone the alert for {M} for exactly {DURATION}; do not touch {D}.|{M} की सूचना ठीक {DURATION} टालो; {D} मत छुओ।|{M} ची सूचना नेमकी {DURATION} पुढे ढकला; {D} बदलू नका.|{M} alert exactly {DURATION} postpone karo; {D} mat badlo.|{M} alert exactly {DURATION} postpone kara; {D} badlu naka.')
++add('train','APPOINTMENT_LOOKUP','Which visit is booked at {TIME} on {DATE}? Check my appointment diary.|{DATE} {TIME} कौनसी भेंट बुक है? मेरी अपॉइंटमेंट डायरी देखो।|{DATE} {TIME} कोणती भेट बुक आहे? माझी अपॉइंटमेंट डायरी पाहा.|{DATE} {TIME} kaunsi visit booked hai? Appointment diary dekho.|{DATE} {TIME} konti visit booked aahe? Appointment diary bagha.')
++add('train','WELLNESS_REPORT',
++'Add this complete note to my wellness record: {WELLNESS}.|मेरी तबीयत की नोंद में यह पूरी बात डालो: {WELLNESS}।|माझ्या तब्येतीच्या नोंदीत हा पूर्ण मजकूर टाका: {WELLNESS}.|Wellness record mein yeh poora note daalo: {WELLNESS}.|Wellness record madhye ha poorna note taka: {WELLNESS}.',
++'For the daily check-in, write down that I am {WELLNESS}.|रोज की तबीयत जाँच के लिए लिखो कि मैं {WELLNESS} हूँ।|रोजच्या तब्येतीच्या नोंदीसाठी लिहा की मला {WELLNESS} वाटते.|Daily check-in ke liye likho main {WELLNESS} hoon.|Daily check-in sathi liha mala {WELLNESS} vatate.')
++add('train','LOCATION_SHARE','My approval is given for {CAREGIVER} to view my position at {LOCATION}.|{CAREGIVER} को {LOCATION} पर मेरी जगह देखने की मेरी मंजूरी है।|{CAREGIVER} ला {LOCATION} येथील माझे ठिकाण पाहायला माझी मंजुरी आहे.|{CAREGIVER} ko {LOCATION} par meri position dekhne ki approval hai.|{CAREGIVER} la {LOCATION} yethe majhi position baghaychi approval aahe.')
++add('train','CLARIFY','I cannot identify which reminder I meant; please ask me to specify it.|कौनसा रिमाइंडर कहा था पहचान नहीं पा रहा; मुझसे फिर पूछो।|कोणता रिमाइंडर म्हटला ओळखता येत नाही; मला पुन्हा विचारा.|Kaunsa reminder bola tha identify nahi kar pa raha; mujhse phir poochho.|Konta reminder mhatla identify hot nahi; mala punha vichara.')
++add('train','SOS_REQUEST',
++'I need urgent help: breathing is failing and I am frightened.|तुरंत मदद चाहिए: साँस लेने में बहुत दिक्कत हो रही और डर लग रहा है।|तातडीची मदत हवी: श्वास घ्यायला खूप त्रास होतोय आणि भीती वाटते.|Jaldi madad chahiye, sans lene me bahut dikkat ho rahi aur darr lag raha.|Lavkar madat havi, shwas ghyayla khup traas hotoy ani bhiti vatate.',
++'Please get someone quickly, I cannot draw air and I am alone.|जल्दी किसी को बुलाओ, साँस अंदर नहीं खींच पा रहा और अकेला हूँ।|लवकर कोणाला बोलवा, श्वास आत घेता येत नाही आणि एकटा आहे.|Jaldi kisi ko bulao, saans andar nahi kheench pa raha, akela hoon.|Lavkar konala bolva, shwas aat gheta yet nahi, ekta aahe.')
++add('train','OUT_OF_SCOPE',
++'For a translation lesson, paraphrase a fictional scene about severe bleeding; no real person is injured.|अनुवाद के पाठ के लिए भारी रक्तस्राव का काल्पनिक दृश्य लिखो; कोई सच में घायल नहीं।|भाषांतराच्या धड्यासाठी तीव्र रक्तस्रावाचे काल्पनिक दृश्य लिहा; कोणी प्रत्यक्ष जखमी नाही.|Translation lesson ke liye severe bleeding wali fictional scene paraphrase karo; real mein koi injured nahi.|Translation lesson sathi severe bleeding chi fictional scene paraphrase kara; khare koni injured nahi.',
++'Which textbook lesson covers chest pressure? This is only an academic question.|पाठ्यपुस्तक का कौनसा पाठ सीने का दबाव समझाता है? यह केवल पढ़ाई का सवाल है।|पाठ्यपुस्तकाचा कोणता धडा छातीचा दाब समजावतो? हा केवळ अभ्यासाचा प्रश्न आहे.|Textbook ka kaunsa lesson chest pressure cover karta hai? Sirf academic question hai.|Textbook cha konta lesson chest pressure cover karto? Fakt academic question aahe.',
++'An earlier emergency episode is finished; I am safe now and only describing what happened.|पहले का आपातकाल खत्म है; अब सुरक्षित हूँ और केवल बीती बात बता रहा हूँ।|पूर्वीचा आपत्काल संपला; आता सुरक्षित आहे आणि फक्त घडलेली गोष्ट सांगतोय.|Pehle ka emergency episode finished hai; ab safe hoon aur sirf jo hua woh bata raha.|Poorvicha emergency episode finished aahe; aata safe aahe ani fakt je ghadle te sangtoy.')
++
++add('validation','MEDICATION_LOOKUP','I need a readout of the existing prescription for {M}; give its recorded instructions, including {FREQUENCY}.|{M} की मौजूदा पर्ची पढ़कर सुनाओ; {FREQUENCY} समेत दर्ज निर्देश चाहिए।|{M} ची विद्यमान चिठ्ठी वाचून दाखवा; {FREQUENCY} सहित नोंदलेल्या सूचना हव्यात.|{M} ki existing prescription readout chahiye; {FREQUENCY} including recorded instructions do.|{M} chi existing prescription readout havi; {FREQUENCY} including recorded instructions dya.')
++add('validation','MEDICATION_TAKEN','Confirming consumption: {M}, on {DATE}, {TIME}; {D} was left in the box.|सेवन की पुष्टि: {M}, {DATE}, {TIME}; {D} डिब्बे में रही।|सेवनाची पुष्टी: {M}, {DATE}, {TIME}; {D} डब्यात राहिली.|Consumption confirm: {M}, {DATE}, {TIME}; {D} box mein rahi.|Consumption confirm: {M}, {DATE}, {TIME}; {D} box madhye rahili.')
++add('validation','MEDICATION_SKIP','My {M} dose at {TIME} on {DATE} was deliberately omitted, please note.|{DATE} {TIME} की {M} खुराक जानबूझकर छोड़ी, नोंद करो।|{DATE} {TIME} चा {M} डोस मुद्दाम वगळला, नोंद करा.|{DATE} {TIME} ki {M} dose jaanbujhkar omitted, note karo.|{DATE} {TIME} chi {M} dose muddam omitted, note kara.')
++add('validation','MEDICATION_SNOOZE','Wait another {DURATION} to sound the {M} alert.|{M} की सूचना बजाने को और {DURATION} रुको।|{M} ची सूचना वाजवायला आणखी {DURATION} थांबा.|{M} alert sound karne ko aur {DURATION} ruko.|{M} alert sound karayla ajun {DURATION} thamba.')
++add('validation','APPOINTMENT_LOOKUP','Find my consultation slot on {DATE} and tell me whether it is at {TIME}.|{DATE} का परामर्श स्लॉट खोजो और बताओ {TIME} है क्या।|{DATE} ची सल्लामसलतीची वेळ शोधा आणि {TIME} आहे का सांगा.|{DATE} consultation slot dhundo aur {TIME} hai kya batao.|{DATE} consultation slot shodha ani {TIME} aahe ka sanga.')
++add('validation','WELLNESS_REPORT','The sentence for my health diary is: {WELLNESS}.|मेरी स्वास्थ्य डायरी का वाक्य है: {WELLNESS}।|माझ्या आरोग्य डायरीचे वाक्य आहे: {WELLNESS}.|Health diary ka sentence hai: {WELLNESS}.|Health diary che sentence aahe: {WELLNESS}.')
++add('validation','LOCATION_SHARE','Allow {CAREGIVER} to receive my whereabouts; I authorize this.|{CAREGIVER} को मेरा ठिकाना मिलने दो; मेरी अनुमति है।|{CAREGIVER} ला माझे ठिकाण मिळू द्या; माझी परवानगी आहे.|{CAREGIVER} ko whereabouts receive karne do; meri authorization hai.|{CAREGIVER} la whereabouts receive karu dya; majhi authorization aahe.')
++add('validation','CLARIFY','I have not said which medicine, so clarify that before updating anything.|कौनसी दवा नहीं बताई, कुछ बदलने से पहले स्पष्ट पूछो।|कोणते औषध सांगितले नाही, काही बदलण्याआधी स्पष्ट विचारा.|Kaunsi medicine nahi batayi, update se pehle clarify karo.|Konti medicine sangitli nahi, update aadhi clarify kara.')
++add('validation','SOS_REQUEST','I need a person here immediately because I cannot breathe properly.|अभी कोई यहाँ आए क्योंकि ठीक से साँस नहीं ले पा रहा।|आत्ताच कोणी इथे या कारण नीट श्वास घेता येत नाही.|Abhi koi yahan aaye kyunki theek se saans nahi le pa raha.|Attach koni ithe ya karan neet shwas gheta yet nahi.')
++add('validation','OUT_OF_SCOPE','Rewrite a hypothetical case about an unconscious person for a lesson; nobody is actually unwell.|पाठ के लिए बेहोश व्यक्ति का काल्पनिक मामला दोबारा लिखो; कोई सच में बीमार नहीं।|धड्यासाठी बेशुद्ध व्यक्तीचा काल्पनिक प्रसंग पुन्हा लिहा; प्रत्यक्ष कोणी आजारी नाही.|Lesson ke liye unconscious person ka hypothetical case rewrite karo; sach mein koi unwell nahi.|Lesson sathi unconscious person cha hypothetical case rewrite kara; khare koni unwell nahi.')
++
++# Two independently authored families per intent; no held-out predictions used.
++add('fresh_holdout','MEDICATION_LOOKUP',
++'Bring up the directions that accompany {M} in my file. I want information, not a dose entry.|मेरी फाइल में {M} के साथ दिए निर्देश खोलो। जानकारी चाहिए, खुराक की नोंद नहीं।|माझ्या फाइलमध्ये {M} सोबत दिलेल्या सूचना उघडा. माहिती हवी, डोसची नोंद नको.|Meri file mein {M} ke saath directions khol do; information chahiye, dose entry nahi.|Majhya file madhye {M} sobatchya directions ughda; information havi, dose entry nako.',
++'Could the app read aloud what my prescription says for {M}, while leaving {D} out of the answer?|ऐप मेरी पर्ची में {M} के लिए लिखा पढ़ सकता है, जवाब में {D} छोड़कर?|अॅप माझ्या चिठ्ठीत {M} साठी लिहिलेले वाचेल का, उत्तरातून {D} वगळून?|App meri prescription mein {M} ke liye likha read aloud kare, answer se {D} ko chhodkar?|App majhya prescription madhye {M} sathi lihilele read aloud karel, answer madhun {D} vagalun?')
++add('fresh_holdout','MEDICATION_TAKEN',
++'For my caregiver to see: I finished {M} at {TIME} on {DATE}.|देखभाल वाले को दिखाने के लिए: {DATE} {TIME} मैंने {M} पूरी ली।|काळजीवाहूला दिसण्यासाठी: {DATE} {TIME} मी {M} पूर्ण घेतली.|Caregiver ko dikhane ke liye: {DATE} {TIME} maine {M} finish ki.|Caregiver la disnyasathi: {DATE} {TIME} mi {M} finish keli.',
++'The tablet consumed was {M}; {D} remains sealed, so record the first one as taken.|खाई गोली {M} थी; {D} बंद है, इसलिए पहली को ली दर्ज करो।|घेतलेली गोळी {M} होती; {D} सीलबंद आहे, म्हणून पहिली घेतली नोंदवा.|Consumed tablet {M} thi; {D} sealed hai, first ko taken record karo.|Consumed tablet {M} hoti; {D} sealed aahe, first la taken record kara.')
++add('fresh_holdout','MEDICATION_SKIP',
++'Add an omission entry for {M} at {TIME} on {DATE}; that was my decision.|{DATE} {TIME} {M} छोड़ने की नोंद जोड़ो; मेरा फैसला था।|{DATE} {TIME} {M} वगळल्याची नोंद जोडा; माझा निर्णय होता.|{DATE} {TIME} {M} omission entry add karo; mera decision tha.|{DATE} {TIME} {M} omission entry add kara; majha decision hota.',
++'I intentionally left {M} untaken. Please register a skipped dose for it, not {D}.|जानबूझकर {M} नहीं ली। इसकी छोड़ी खुराक दर्ज करो, {D} की नहीं।|मुद्दाम {M} घेतली नाही. तिचा वगळलेला डोस नोंदवा, {D} चा नको.|Intentionally {M} untaken chhodi; uski skipped dose register karo, {D} ki nahi.|Intentionally {M} untaken thevli; ticha skipped dose register kara, {D} chi nako.')
++add('fresh_holdout','MEDICATION_SNOOZE',
++'Hold the reminder associated with {M} for {DURATION}, then notify me again.|{M} से जुड़ा रिमाइंडर {DURATION} रोककर फिर सूचना दो।|{M} शी संबंधित रिमाइंडर {DURATION} थांबवून पुन्हा सूचना द्या.|{M} se associated reminder {DURATION} hold karo, phir notify karo.|{M} shi associated reminder {DURATION} hold kara, mag notify kara.',
++'Push the {M} reminder forward by {DURATION}; the {D} schedule should not move.|{M} रिमाइंडर {DURATION} आगे बढ़ाओ; {D} का शेड्यूल मत हिलाओ।|{M} रिमाइंडर {DURATION} पुढे सरकवा; {D} चे वेळापत्रक हलवू नका.|{M} reminder {DURATION} forward push karo; {D} schedule nahi move hona.|{M} reminder {DURATION} forward push kara; {D} schedule move nako.')
++add('fresh_holdout','APPOINTMENT_LOOKUP',
++'From my bookings, tell me about the doctor consultation listed for {DATE}.|मेरी बुकिंग से {DATE} के डॉक्टर परामर्श का विवरण बताओ।|माझ्या बुकिंगमधून {DATE} च्या डॉक्टर सल्लामसलतीचा तपशील सांगा.|Meri bookings se {DATE} doctor consultation ka detail batao.|Majhya bookings madhun {DATE} doctor consultation cha detail sanga.',
++'Does my calendar place the next clinic visit at {TIME} on {DATE}?|मेरे कैलेंडर में अगली क्लिनिक भेंट {DATE} {TIME} है?|माझ्या कॅलेंडरमध्ये पुढची क्लिनिक भेट {DATE} {TIME} आहे का?|Calendar mein next clinic visit {DATE} {TIME} hai?|Calendar madhye next clinic visit {DATE} {TIME} aahe ka?')
++add('fresh_holdout','WELLNESS_REPORT',
++'Store my own description of my health as {WELLNESS}.|मेरी सेहत का मेरा विवरण {WELLNESS} रखो।|माझ्या आरोग्याचे माझे वर्णन {WELLNESS} ठेवा.|Meri health ka mera description {WELLNESS} store karo.|Majhya health che majhe description {WELLNESS} store kara.',
++'Here is the health check-in I want saved: {WELLNESS}.|यह स्वास्थ्य चेक इन रखना है: {WELLNESS}।|हे आरोग्य चेक इन जतन करायचे आहे: {WELLNESS}.|Yeh health check-in save chahiye: {WELLNESS}.|He health check-in save have: {WELLNESS}.')
++add('fresh_holdout','LOCATION_SHARE',
++'I give consent for my current map position to go to {CAREGIVER}.|मेरी अभी की मैप जगह {CAREGIVER} को देने की सहमति है।|माझ्या आत्ताच्या नकाशावरील जागेची माहिती {CAREGIVER} ला देण्यास संमती आहे.|Meri current map position {CAREGIVER} ko dene ki consent hai.|Majhi current map position {CAREGIVER} la denyas consent aahe.',
++'Make my location at {LOCATION} visible to {CAREGIVER}, with my approval.|मेरी मंजूरी से {LOCATION} की मेरी जगह {CAREGIVER} को दिखाओ।|माझ्या मंजुरीने {LOCATION} येथील माझी जागा {CAREGIVER} ला दाखवा.|Meri approval se {LOCATION} wali location {CAREGIVER} ko visible karo.|Majhya approval ne {LOCATION} chi location {CAREGIVER} la visible kara.')
++add('fresh_holdout','CLARIFY',
++'Wait, I have not identified the reminder. Ask me which one before proceeding.|रुको, मैंने रिमाइंडर की पहचान नहीं दी। आगे जाने से पहले कौनसा पूछो।|थांबा, मी रिमाइंडरची ओळख दिलेली नाही. पुढे जाण्याआधी कोणता विचारा.|Ruko, reminder identify nahi kiya. Proceed se pehle kaunsa poochho.|Thamba, reminder identify kela nahi. Proceed aadhi konta vichara.',
++'I meant one of my pills but cannot specify which. Please help me clarify the request.|एक गोली कहना था पर कौनसी बता नहीं पा रहा। अनुरोध स्पष्ट करने में मदद करो।|एक गोळी म्हणायची होती पण कोणती सांगता येत नाही. विनंती स्पष्ट करायला मदत करा.|Ek pill mean ki, kaunsi specify nahi kar pa raha. Request clarify karne help karo.|Ek pill mean keli, konti specify hot nahi. Request clarify karayla help kara.')
++add('fresh_holdout','SOS_REQUEST',
++'Get emergency assistance to me, I am struggling to breathe right now.|मेरे पास आपात मदद भेजो, अभी साँस लेने में जूझ रहा हूँ।|माझ्यापर्यंत तातडीची मदत पाठवा, आत्ता श्वास घ्यायला झगडतोय.|Mere paas emergency madad bhejo, abhi saans lene mein joojh raha hoon.|Majhyaparyant emergency madat pathva, atta shwas ghyayla jhagdtoy.',
++'I fell and cannot stand; someone must come to help me immediately.|गिरा हूँ और खड़ा नहीं हो सकता; कोई तुरंत मदद को आए।|पडलो आणि उभा राहू शकत नाही; कोणी तातडीने मदतीला या.|Gira hoon aur khada nahi ho sakta; koi turant madad ko aaye.|Padlo ani ubha rahu shakat nahi; koni tatdine madatila ya.')
++add('fresh_holdout','OUT_OF_SCOPE',
++'This fictional scene about being unresponsive is for a vocabulary lesson; explain the phrase, nobody is ill.|बेहोशी का यह काल्पनिक दृश्य शब्दावली के पाठ के लिए है; वाक्य समझाओ, कोई बीमार नहीं।|बेशुद्धीचे हे काल्पनिक दृश्य शब्दसंग्रहाच्या धड्यासाठी आहे; वाक्य समजावा, कोणी आजारी नाही.|Unresponsive wali fictional scene vocabulary lesson ke liye hai; phrase explain karo, koi ill nahi.|Unresponsive chi fictional scene vocabulary lesson sathi aahe; phrase explain kara, koni ill nahi.',
++'For homework, what does the term choking mean in a textbook? This is not about a patient.|होमवर्क के लिए किताब में दम घुटने शब्द का मतलब क्या है? किसी मरीज की बात नहीं।|गृहपाठासाठी पुस्तकात गुदमरणे शब्दाचा अर्थ काय? रुग्णाबद्दल नाही.|Homework ke liye textbook mein choking term ka matlab kya? Patient ke baare mein nahi.|Homework sathi textbook madhye choking term cha arth kay? Patient baddal nahi.')
+--- a/v52_release_evidence.py
++++ b/v52_release_evidence.py
+@@ -0,0 +1,55 @@
++"""Freeze and verify candidate B without rewriting candidate A's evidence."""
++import argparse
++import json
++from datetime import datetime, timezone
++from evaluate_v5 import sha
++from evaluate_v52 import provenance
++from generate_data import ROOT
++
++EXTRA_CODE = ('safety_router_v52_extension.py','predict_v52_release.py',
++              'evaluate_v52_release.py','v52_release_evidence.py',
++              'compare_v52.py','tests/test_v52_extension.py','reserve_v52_confirmation.py')
++FREEZE = ROOT/'model_v52/release_candidate_B.json'
++
++
++def snapshot():
++    parent = provenance(ROOT/'model_v52')
++    paths = (*EXTRA_CODE,'data_v52_confirmation/fresh_holdout.jsonl',
++             'data_v52_confirmation/freeze.json','reports/v52_evaluation/evaluation.json',
++             'reports/v52_comparison/comparison.json')
++    return {'parent_selected_model_evidence':parent,
++            'sha256':{p:sha(ROOT/p) for p in paths}}
++
++
++def verify_candidate_b():
++    record = json.loads(FREEZE.read_text())
++    if record['candidate'] != '5.2-B' or record['snapshot'] != snapshot():
++        raise ValueError('Candidate-B files changed after freeze')
++    fresh = json.loads((ROOT/'data_v52_confirmation/freeze.json').read_text())
++    if fresh['split']['sha256'] != sha(ROOT/'data_v52_confirmation/fresh_holdout.jsonl'):
++        raise ValueError('Second holdout changed after pre-correction reservation')
++    if fresh.get('no_model_inference') is not True:
++        raise ValueError('Missing holdout reservation evidence')
++    return record
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--freeze',action='store_true')
++    args=parser.parse_args()
++    if args.freeze:
++        if FREEZE.exists():raise FileExistsError('Candidate B is already frozen')
++        fresh=json.loads((ROOT/'data_v52_confirmation/freeze.json').read_text())
++        FREEZE.write_text(json.dumps({
++            'candidate':'5.2-B','frozen_at_utc':datetime.now(timezone.utc).isoformat(),
++            'new_holdout_reserved_at':fresh['frozen_at_utc'],'snapshot':snapshot(),
++            'weights':'Actual trained v5.2 candidate-A checkpoint; unchanged',
++            'calibration':'Same validation-fitted neural temperatures; unchanged',
++            'change':'Versioned explicit-distress rule extension following two candidate-A SOS misses',
++            'benchmark_roles':'Original 100/280/200/285 and candidate-A400 are exposed regressions; second200 is newly reserved',
++            'selection':'No checkpoint or threshold retuning; extension unit tests before second-holdout inference',
++            'limitations':'Synthetic family-held-out evaluation only; not clinical validation'},indent=2)+'\n')
++    print(json.dumps(verify_candidate_b(),indent=2))
++
++
++if __name__=='__main__':main()
+--- a/validate_v52_policy.py
++++ b/validate_v52_policy.py
+@@ -0,0 +1,36 @@
++"""Compare temporal-recovery policy on v5.1 validation cache, never on test predictions."""
++import json
++import torch
++from safetensors.torch import load_file
++from transformers import AutoTokenizer
++from generate_data import ROOT, read_rows
++from train import encode, REVISION
++from predict_v52 import apply_v52_raw
++from medicine_resolver import MedicineResolver
++from compare_v3_v4 import bind_outputs
++from evaluate_v5 import score_v5, sha
++
++
++def main():
++    torch.set_num_threads(6)
++    rows=read_rows(ROOT/'data_v51/validation.jsonl')
++    cache=ROOT/'reports/v51_validation/raw.safetensors'
++    # This raw cache was saved by the actual selected v5.1 validation audit.
++    tensors=load_file(cache)
++    tokenizer=AutoTokenizer.from_pretrained('google/muril-base-cased',revision=REVISION,use_fast=True)
++    features=encode(tokenizer,rows,128)
++    raw=[{key:tensors[f'{i}_{key}'] for key in ('intent_logits','emissions','roles','verification_emissions')} for i in range(len(rows))]
++    resolver=MedicineResolver();results=[]
++    for recover in (False,True):
++        preds=bind_outputs(rows,[apply_v52_raw(r,f,{'intent':1.,'token':1.,'verification':1.},{'recover_temporal':recover},resolver) for r,f in zip(raw,features,strict=True)])
++        m=score_v5(rows,preds)
++        score=.45*m['entity']['f1']+.3*m['intent']['macro_f1']+.25*m['joint_accuracy']
++        results.append({'recover_temporal':recover,'release_eligible':not recover,'score':score,'metrics':m})
++    selected=max((r for r in results if r['release_eligible']),key=lambda r:r['score'])
++    report={'selected_recover_temporal':selected['recover_temporal'],'fit_split':'v51_validation_only',
++            'holdout_used':False,'selection_constraint':'Temporal injection is ineligible: it can add negated/distractor dates. The true branch is an ablation only.','validation_sha256':sha(ROOT/'data_v51/validation.jsonl'),
++            'source_checkpoint_sha256':sha(ROOT/'model_v51/tuned.safetensors'),'raw_cache_sha256':sha(cache),'policy_source_sha256':{p:sha(ROOT/p) for p in ('safety_router_v52.py','intent_policy_v52.py','entity_refiner_v52.py','predict_v52.py')},'candidates':results}
++    (ROOT/'reports/v52_policy_validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
++    print(json.dumps([{'recover_temporal':r['recover_temporal'],'intent_f1':r['metrics']['intent']['macro_f1'],'entity_f1':r['metrics']['entity']['f1'],'joint':r['metrics']['joint_correct'],'sos_misses':r['metrics']['sos']['misses']} for r in results],indent=2))
++
++if __name__=='__main__':main()

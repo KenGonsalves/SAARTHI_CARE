@@ -1,0 +1,12 @@
+{
+  "rows": 200,
+  "sha256": "00acdc921a304374000cfcc9a9387883dc5f3ec436b459fcc936030d6c33b98c",
+  "alignment": {
+    "fresh_holdout": {
+      "rows": 200,
+      "max_tokens": 36,
+      "auxiliary_spans": 0,
+      "alignment_errors": 0
+    }
+  }
+}

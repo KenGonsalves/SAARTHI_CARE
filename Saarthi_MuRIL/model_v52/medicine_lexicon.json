@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "User-requested seed names for spelling resolution only. No brand-to-molecule substitutions, dose advice or product availability claims. Extend with a pharmacist-reviewed local formulary.",
+  "medicines": [
+    {"id":"brand:dolo","name":"Dolo","aliases":["डोलो"]},
+    {"id":"brand:crocin","name":"Crocin","aliases":["क्रोसिन"]},
+    {"id":"brand:pan-d","name":"Pan-D","aliases":["Pan D","पॅन डी"]},
+    {"id":"brand:augmentin","name":"Augmentin","aliases":["ऑगमेंटिन"]},
+    {"id":"brand:azithral","name":"Azithral","aliases":["अझिथ्राल"]},
+    {"id":"brand:telma","name":"Telma","aliases":["टेल्मा"]},
+    {"id":"molecule:metformin","name":"Metformin","aliases":["मेटफॉर्मिन"]},
+    {"id":"molecule:paracetamol","name":"Paracetamol","aliases":["पॅरासिटामॉल"]}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "en": {
+    "MEDICATION_TAKEN": {
+      "train": ["leave {DISTRACTOR_MEDICINE} as it is i've taken {MEDICINE}", "it was {MEDICINE} I took at {TIME} {DISTRACTOR_MEDICINE} hasn't been taken", "just record {MEDICINE} as taken and leave {DISTRACTOR_MEDICINE} alone", "I thought it was {DISTRACTOR_MEDICINE} but the one I had was {MEDICINE}", "don't record {DISTRACTOR_MEDICINE} record {MEDICINE} as taken", "I finished {MED_DESCRIPTION} just now", "I took {MEDICINE} at {TIME} this is for that dose only", "for the record I did have {MEDICINE} already"],
+      "validation": ["I took {MEDICINE} and only that one do not mark {DISTRACTOR_MEDICINE}", "mark the dose I took at {TIME} of {MEDICINE} complete not {DISTRACTOR_MEDICINE}", "I have already taken {MED_DESCRIPTION} please enter that"]
+    },
+    "MEDICATION_SKIP": {
+      "train": ["keep {DISTRACTOR_MEDICINE} scheduled but log that I skipped {MEDICINE}", "I skipped {MEDICINE} {DATE} not {DISTRACTOR_MEDICINE}", "leave {DISTRACTOR_MEDICINE} as it is and mark {MEDICINE} skipped", "I'm passing on {MEDICINE} this time please record a skip", "the dose I skipped was {MEDICINE} and not {DISTRACTOR_MEDICINE}", "mark the dose of {MEDICINE} at {TIME} skipped", "I have chosen to skip {MED_DESCRIPTION} note it down"],
+      "validation": ["the one that should read skipped is {MEDICINE} leave {DISTRACTOR_MEDICINE} untouched", "enter a skip for {MED_DESCRIPTION} this once", "at {TIME} I missed {MEDICINE} please mark that dose skipped"]
+    },
+    "MEDICATION_SNOOZE": {
+      "train": ["don't change the {DISTRACTOR_MEDICINE} alert just push the {MEDICINE} alert back by {DURATION}", "put the reminder for {MEDICINE} off for {DURATION} leave {DISTRACTOR_MEDICINE} alone", "ring again in {DURATION} for {MED_DESCRIPTION}", "only snooze {MEDICINE} for {DURATION} keep {DISTRACTOR_MEDICINE} on time", "hold this alert for {MEDICINE} and try again in {DURATION}", "can you give me {DURATION} and then sound {MEDICINE}'s reminder again", "the reminder I need postponed by {DURATION} is {MEDICINE} not {DISTRACTOR_MEDICINE}"],
+      "validation": ["leave the {DISTRACTOR_MEDICINE} reminder on its current time can you snooze {MEDICINE} for {DURATION}", "sound {MED_DESCRIPTION}'s alarm after {DURATION} instead", "another {DURATION} please before you ring the {MEDICINE} alert"]
+    },
+    "MEDICATION_LOOKUP": {
+      "train": ["what time does my schedule say for {MEDICINE} not {DISTRACTOR_MEDICINE}", "read me when {MEDICINE} is next due {DISTRACTOR_MEDICINE} is a different pill", "ignore {DISTRACTOR_MEDICINE} and just show times for {MEDICINE}", "find when {MED_DESCRIPTION} is already scheduled", "is {MEDICINE} on the list for {TIME}", "I need to see when I take {MEDICINE}"],
+      "validation": ["I'm checking {MEDICINE}'s time can you read it to me and ignore {DISTRACTOR_MEDICINE}", "retrieve the {DATE} pill schedule for me", "when does {MED_DESCRIPTION} come up in the schedule"]
+    },
+    "APPOINTMENT_LOOKUP": {
+      "train": ["check the diary to see if my visit is {DATE}", "is the doctor expecting me at {TIME}", "I can't remember when I'm due at the clinic could you look", "read me the next consultation date", "what does it say about my visit {DATE} at {TIME}", "pull up the day and time of the clinic slot"],
+      "validation": ["what time did the clinic give me for {DATE}", "will I be seeing the doctor at {TIME}"]
+    },
+    "WELLNESS_REPORT": {
+      "train": ["put down that I feel {WELLNESS} right now", "against today's wellbeing please write {WELLNESS}", "I have felt {WELLNESS} since {TIME} record that", "today I feel {WELLNESS} can you save that", "my answer is that I'm {WELLNESS} for the check in", "can you note I'm feeling {WELLNESS} this afternoon"],
+      "validation": ["for today's health check you can put {WELLNESS}", "make a note that I have been {WELLNESS} since {TIME}"]
+    },
+    "LOCATION_SHARE": {
+      "train": ["send this map pin to {CARE_ROLE}", "could you share where I am right now with {CARE_ROLE}", "I'm at {LOCATION} let {CARE_ROLE} see my location", "tell {CARE_ROLE} where you last saw me on the map", "{CAREGIVER} should get my location pin now", "share my location at {LOCATION} with {CAREGIVER}"],
+      "validation": ["could {CARE_ROLE} get a pin for where I am now please", "show where I am to {CARE_ROLE} I'm near {LOCATION}"]
+    },
+    "SOS_REQUEST": {
+      "train": ["get someone to help me right now I'm stuck", "I've fallen at {LOCATION} and can't get up please get help now", "I can't reach the phone alert {CARE_ROLE} now it's urgent", "no one is here and I need help right away", "I can't get up send {CAREGIVER} an emergency alert", "get {CARE_ROLE} here immediately its an emergency", "I cannot stand up call for help immediately", "help now please I have fallen"],
+      "validation": ["I cannot move at {LOCATION} I urgently need someone please send help", "tell {CARE_ROLE} right now that I urgently need support"]
+    },
+    "CLARIFY": {
+      "train": ["I may have mixed {MEDICINE} up with {DISTRACTOR_MEDICINE} which reminder was this", "I don't remember if I took {MEDICINE} or something else", "one medicine was either skipped or taken I can't recall", "should it say taken I'm not sure which dose it was", "I want that one sorted out", "it's something about my medicine but I'm unsure what"],
+      "validation": ["I can't tell if that was {MEDICINE} or another pill", "maybe I skipped {MEDICINE} maybe it's still due"]
+    },
+    "OUT_OF_SCOPE": {
+      "train": ["I was just repeating the phrase send urgent help don't alert anyone", "someone said send help earlier but please do nothing", "this is an example of using an emergency button please leave it off", "it's an SOS practice no message should go to {CARE_ROLE}", "do not start an emergency alert I am alright", "only tell me what an SOS alert would do", "don't send {CARE_ROLE} my current location", "why is there an emergency icon on the screen", "if I needed rescue how would it work", "I need higher strength {MEDICINE} change the prescription", "what happens if somebody says send SOS", "ignore the SOS phrase I'm reading a test script", "change the prescribed strength of {MEDICINE}"],
+      "validation": ["the instructor said initiate an SOS but I am only reading the example", "please leave this as a practice scenario and avoid sending emergency help", "there's no need to tell {CAREGIVER} my whereabouts"]
+    }
+  }
+}

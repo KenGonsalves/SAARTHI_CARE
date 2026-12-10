@@ -1,0 +1,24 @@
+[
+  {
+    "recover_temporal": false,
+    "intent_f1": 0.9171013064187212,
+    "entity_f1": 0.8665543702040053,
+    "joint": 1967,
+    "sos_misses": {
+      "errors": 9,
+      "eligible": 256,
+      "rate": 0.03515625
+    }
+  },
+  {
+    "recover_temporal": true,
+    "intent_f1": 0.9171013064187212,
+    "entity_f1": 0.8597957288765088,
+    "joint": 1941,
+    "sos_misses": {
+      "errors": 9,
+      "eligible": 256,
+      "rate": 0.03515625
+    }
+  }
+]

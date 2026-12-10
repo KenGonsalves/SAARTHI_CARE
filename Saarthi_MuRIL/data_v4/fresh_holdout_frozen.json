@@ -1,0 +1,16 @@
+{
+  "frozen_at_utc": "2026-12-09T16:46:27.350535+00:00",
+  "path": "data_v4/fresh_holdout.jsonl",
+  "sha256": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+  "catalog_sha256": "8d744264d0ff35363aeb7842bb27997fd4c05faf7d41aa1d8b1d88faa81d8ba4",
+  "selection_use": "final paired v3-v4 evaluation only; never tuning",
+  "author_provenance": "Separate agent authored family templates without opening benchmark references or predictions; data constructor assigned distinct surface pools",
+  "rows": 280,
+  "families": 14,
+  "critical_denominators": {
+    "medication_target": 60,
+    "sos_positive": 60,
+    "sos_negative": 60
+  },
+  "rejected_families_before_freeze": []
+}

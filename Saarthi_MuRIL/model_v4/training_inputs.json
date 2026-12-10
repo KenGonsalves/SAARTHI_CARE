@@ -1,0 +1,8 @@
+{
+  "data_v4/train.jsonl": "2286d399b016663a55ebdcc736033ed8b764965d0700e8a3766b24fb0ce90a38",
+  "data_v4/validation.jsonl": "fc27ed15383565f212ad50d1778c602e7fb15d5672ac36290f76d358d39f014a",
+  "data_v4/fresh_holdout.jsonl": "1b89842c09653931d594c4ad354abd28d3d994deb0f636178f81a0c2d2c5f8cc",
+  "model_v3/tuned.safetensors": "5d90fd28449c7fa5ed0e8a96317639b5967b2cd642493652ed81e59889a78842",
+  "data_v4/manifest.json": "9bc5b3d1d47f2617760f3b02bbfc18c5c19dddc7ec5ebb7abc9a07955b553fc2",
+  "data_v4/fresh_holdout_frozen.json": "3854bcf2511fa220c67bbd74e66eda4a675751272726551fb790e26c3220d740"
+}

@@ -1,0 +1,58 @@
+{
+  "quarantined": {
+    "fresh": [
+      {
+        "split": "fresh_before_freeze",
+        "id": "v51/fresh_holdout/MEDICATION_SNOOZE/1/en/00",
+        "text": "I want another twelve minutes before the Qomnafibstatin 40mg tablet reminder returns.",
+        "family": "v51/fresh_holdout/MEDICATION_SNOOZE/1",
+        "kind": "near_duplicate",
+        "other_id": "v2/templates/en/MEDICATION_SNOOZE/dc30c64cff87a169/02/00",
+        "other_family": "legacy/dc30c64cff87a169cfac",
+        "ratio": 0.7058823529411765,
+        "longest_shared_token_run": 6,
+        "channel": "template_signature"
+      }
+    ],
+    "train": [
+      {
+        "split": "train",
+        "id": "v51/train/LOCATION_SHARE/1/en/12",
+        "text": "Let Anjali see where I am, at River Park.",
+        "family": "v51/train/LOCATION_SHARE/1",
+        "kind": "near_duplicate",
+        "other_id": "challenge-014",
+        "other_family": "challenge-014",
+        "ratio": 0.8571428571428571,
+        "longest_shared_token_run": 6,
+        "channel": "template_signature"
+      }
+    ],
+    "validation": []
+  },
+  "alignment": {
+    "train_additions": {
+      "rows": 1160,
+      "max_tokens": 49,
+      "auxiliary_spans": 480,
+      "alignment_errors": 0
+    },
+    "validation_additions": {
+      "rows": 200,
+      "max_tokens": 49,
+      "auxiliary_spans": 60,
+      "alignment_errors": 0
+    },
+    "fresh_holdout": {
+      "rows": 285,
+      "max_tokens": 44,
+      "auxiliary_spans": 30,
+      "alignment_errors": 0
+    }
+  },
+  "isolation": {
+    "normalized_exact_cross_split_duplicates": 0,
+    "normalized_exact_reserved_overlaps": 0,
+    "cross_split_wording_families": 0
+  }
+}

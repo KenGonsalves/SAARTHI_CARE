@@ -1,0 +1,3 @@
+Python review approved after fixes: target ties/non-finite scores retain ambiguity; pinned local base snapshot prevents optional conversion-thread hang; template registry covers legacy/new train/validation/test; final evaluator verifies selection and all holdout hashes. Reviewer independently ran 42 passing tests and checked 1,343 disjoint template structures. No benchmark inference was performed by the reviewer.
+
+Interface review: loopback Host/Origin validation, bounded JSON, Unicode code-point highlighting, text-only DOM insertion and exact proposal schema confirmed. Added handling and regression coverage for deeply nested JSON (HTTP 400). Parent execution passed all 17 interface tests; reviewer socket tests were sandbox-blocked.

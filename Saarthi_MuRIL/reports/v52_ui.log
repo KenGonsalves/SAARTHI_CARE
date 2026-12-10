@@ -1,0 +1,12 @@
+Loading the selected MuRIL v5.2 checkpoint...
+Saarthi test interface: http://127.0.0.1:8769
+127.0.0.1 - - [10/Dec/2026 20:43:32] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:43:32] "POST /api/predict HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 20:44:15] "POST /api/predict HTTP/1.1" 200 -

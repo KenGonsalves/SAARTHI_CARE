@@ -1,0 +1,9 @@
+{
+  "path": "data_v52/fresh_holdout.jsonl",
+  "sha256": "e6793749d23eb0d5dad63cd113db5a17c9516e5f7647368302bfcdd6fc461a8c",
+  "rows": 400,
+  "frozen_at_utc": "2026-12-10T13:47:12.709619+00:00",
+  "use": "Final evaluation only; never training/checkpoint/threshold selection",
+  "limitation": "Synthetic author-written wording families; not blinded independent human/clinical validation",
+  "catalog_sha256": "23802bca9f59ee22c30d2a2104aef1feecfa6be8f831188c47385370d21e6abd"
+}

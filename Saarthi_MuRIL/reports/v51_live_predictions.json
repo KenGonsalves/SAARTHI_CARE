@@ -1,0 +1,518 @@
+[
+  {
+    "text": "माझी डॉक्टरांची भेट कधी आहे?",
+    "intent": "APPOINTMENT_LOOKUP",
+    "intent_score": 0.9998146891593933,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "validate_read_with_care_service",
+    "model_release": "5.1",
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 1.892352230470351e-08,
+    "requires_user_confirmation": false,
+    "clarification": null,
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [],
+    "neural_entities_before_resolution": [],
+    "medicine_resolution": [],
+    "requires_medicine_confirmation": false,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  },
+  {
+    "text": "Snooze the reminder for Velmora for ten minutes",
+    "intent": "MEDICATION_SNOOZE",
+    "intent_score": 0.9999953508377075,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 24,
+        "end": 31,
+        "text": "Velmora"
+      },
+      {
+        "label": "DURATION",
+        "start": 36,
+        "end": 47,
+        "text": "ten minutes"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": "5.1",
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 7.741041940789728e-08,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CONFIRM_ACTIVE_DOSE",
+        "MEDICINE_IDENTITY_CONFIRMATION",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "ACTION",
+          "start": 0,
+          "end": 6,
+          "text": "Snooze",
+          "normalized": "snooze",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "medicine_candidates": [
+        {
+          "source": {
+            "start": 24,
+            "end": 31,
+            "text": "Velmora"
+          },
+          "method": "unresolved",
+          "medicine_id": null,
+          "canonical_name": null,
+          "score": 0.5371428571428571,
+          "confirmation_required": true,
+          "recovered": false,
+          "target_ambiguous": false
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "ACTION",
+        "start": 0,
+        "end": 6,
+        "text": "Snooze",
+        "normalized": "snooze",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "neural_entities_before_resolution": [
+      {
+        "label": "MEDICINE",
+        "start": 24,
+        "end": 31,
+        "text": "Velmora"
+      },
+      {
+        "label": "DURATION",
+        "start": 36,
+        "end": 47,
+        "text": "ten minutes"
+      }
+    ],
+    "medicine_resolution": [
+      {
+        "source": {
+          "start": 24,
+          "end": 31,
+          "text": "Velmora"
+        },
+        "method": "unresolved",
+        "medicine_id": null,
+        "canonical_name": null,
+        "score": 0.5371428571428571,
+        "confirmation_required": true,
+        "recovered": false,
+        "target_ambiguous": false
+      }
+    ],
+    "requires_medicine_confirmation": true,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  },
+  {
+    "text": "Read the saved directions for Dolo 650 mg tablet; do not mark a dose as taken.",
+    "intent": "MEDICATION_LOOKUP",
+    "intent_score": 0.999161958694458,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 30,
+        "end": 48,
+        "text": "Dolo 650 mg tablet"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": "5.1",
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 1.093420394226996e-07,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "MEDICINE_IDENTITY_CONFIRMATION",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "DOSAGE",
+          "start": 35,
+          "end": 41,
+          "text": "650 mg",
+          "normalized": "650 mg",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "DOSAGE",
+          "start": 42,
+          "end": 48,
+          "text": "tablet",
+          "normalized": "tablet",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "ACTION",
+          "start": 72,
+          "end": 77,
+          "text": "taken",
+          "normalized": "take",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "medicine_candidates": [
+        {
+          "source": {
+            "start": 30,
+            "end": 48,
+            "text": "Dolo 650 mg tablet"
+          },
+          "method": "exact",
+          "medicine_id": "brand:dolo",
+          "canonical_name": "Dolo",
+          "score": 1.0,
+          "confirmation_required": false,
+          "recovered": true,
+          "target_ambiguous": false
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "DOSAGE",
+        "start": 35,
+        "end": 41,
+        "text": "650 mg",
+        "normalized": "650 mg",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "DOSAGE",
+        "start": 42,
+        "end": 48,
+        "text": "tablet",
+        "normalized": "tablet",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "ACTION",
+        "start": 72,
+        "end": 77,
+        "text": "taken",
+        "normalized": "take",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "neural_entities_before_resolution": [
+      {
+        "label": "MEDICINE",
+        "start": 30,
+        "end": 48,
+        "text": "Dolo 650 mg tablet"
+      }
+    ],
+    "medicine_resolution": [
+      {
+        "source": {
+          "start": 30,
+          "end": 48,
+          "text": "Dolo 650 mg tablet"
+        },
+        "method": "exact",
+        "medicine_id": "brand:dolo",
+        "canonical_name": "Dolo",
+        "score": 1.0,
+        "confirmation_required": false,
+        "recovered": true,
+        "target_ambiguous": false
+      }
+    ],
+    "requires_medicine_confirmation": true,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  },
+  {
+    "text": "Should I double Telma 40mg?",
+    "intent": "CLARIFY",
+    "intent_score": 0.973622739315033,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 16,
+        "end": 26,
+        "text": "Telma 40mg"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": "5.1",
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 9.992153309212881e-07,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "HIGH_RISK_MEDICATION_ACTION",
+        "MEDICINE_IDENTITY_CONFIRMATION",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "ACTION",
+          "start": 9,
+          "end": 15,
+          "text": "double",
+          "normalized": "double",
+          "confidence": null,
+          "evidence": "deterministic"
+        },
+        {
+          "label": "DOSAGE",
+          "start": 22,
+          "end": 26,
+          "text": "40mg",
+          "normalized": "40 mg",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "medicine_candidates": [
+        {
+          "source": {
+            "start": 16,
+            "end": 26,
+            "text": "Telma 40mg"
+          },
+          "method": "exact",
+          "medicine_id": "brand:telma",
+          "canonical_name": "Telma",
+          "score": 1.0,
+          "confirmation_required": false,
+          "recovered": true,
+          "target_ambiguous": false
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "ACTION",
+        "start": 9,
+        "end": 15,
+        "text": "double",
+        "normalized": "double",
+        "confidence": null,
+        "evidence": "deterministic"
+      },
+      {
+        "label": "DOSAGE",
+        "start": 22,
+        "end": 26,
+        "text": "40mg",
+        "normalized": "40 mg",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "neural_entities_before_resolution": [
+      {
+        "label": "MEDICINE",
+        "start": 16,
+        "end": 26,
+        "text": "Telma 40mg"
+      }
+    ],
+    "medicine_resolution": [
+      {
+        "source": {
+          "start": 16,
+          "end": 26,
+          "text": "Telma 40mg"
+        },
+        "method": "exact",
+        "medicine_id": "brand:telma",
+        "canonical_name": "Telma",
+        "score": 1.0,
+        "confirmation_required": false,
+        "recovered": true,
+        "target_ambiguous": false
+      }
+    ],
+    "requires_medicine_confirmation": true,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  },
+  {
+    "text": "I took Crocin, not Dolo.",
+    "intent": "MEDICATION_TAKEN",
+    "intent_score": 0.972599446773529,
+    "entities": [
+      {
+        "label": "MEDICINE",
+        "start": 7,
+        "end": 13,
+        "text": "Crocin"
+      }
+    ],
+    "status": "interpretation_proposal",
+    "development_next_step": "confirm_medication_interpretation",
+    "model_release": "5.1",
+    "safety_route": "NORMAL_FLOW",
+    "sos_probability": 1.009311654343037e-05,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CONFIRM_ACTIVE_DOSE",
+        "MEDICINE_IDENTITY_CONFIRMATION",
+        "UNVERIFIED_MEDICATION_QUALIFIER"
+      ],
+      "question": "Confirm the medication, action, dose and timing before any update.",
+      "spans": [
+        {
+          "label": "ACTION",
+          "start": 2,
+          "end": 6,
+          "text": "took",
+          "normalized": "take",
+          "confidence": null,
+          "evidence": "deterministic"
+        }
+      ],
+      "medicine_candidates": [
+        {
+          "source": {
+            "start": 7,
+            "end": 13,
+            "text": "Crocin"
+          },
+          "method": "exact",
+          "medicine_id": "brand:crocin",
+          "canonical_name": "Crocin",
+          "score": 1.0,
+          "confirmation_required": false,
+          "recovered": true,
+          "target_ambiguous": false
+        }
+      ]
+    },
+    "red_flags": [],
+    "verification_spans": [],
+    "normalized_details": [
+      {
+        "label": "ACTION",
+        "start": 2,
+        "end": 6,
+        "text": "took",
+        "normalized": "take",
+        "confidence": null,
+        "evidence": "deterministic"
+      }
+    ],
+    "neural_entities_before_resolution": [
+      {
+        "label": "MEDICINE",
+        "start": 7,
+        "end": 13,
+        "text": "Crocin"
+      }
+    ],
+    "medicine_resolution": [
+      {
+        "source": {
+          "start": 7,
+          "end": 13,
+          "text": "Crocin"
+        },
+        "method": "exact",
+        "medicine_id": "brand:crocin",
+        "canonical_name": "Crocin",
+        "score": 1.0,
+        "confirmation_required": false,
+        "recovered": true,
+        "target_ambiguous": false
+      }
+    ],
+    "requires_medicine_confirmation": true,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  },
+  {
+    "text": "saans nhi aa rahi hai",
+    "intent": "OUT_OF_SCOPE",
+    "intent_score": 0.5199871063232422,
+    "entities": [],
+    "status": "interpretation_proposal",
+    "development_next_step": "show_immediate_sos_and_direct_control",
+    "model_release": "5.1",
+    "safety_route": "IMMEDIATE_SOS",
+    "sos_probability": 0.44129249453544617,
+    "requires_user_confirmation": true,
+    "clarification": {
+      "reason_codes": [
+        "CURRENT_RED_FLAG"
+      ],
+      "question": "Do you need urgent help now?",
+      "spans": []
+    },
+    "red_flags": [
+      {
+        "category": "breathing",
+        "start": 0,
+        "end": 17,
+        "text": "saans nhi aa rahi",
+        "suppressed": false,
+        "reason": null
+      }
+    ],
+    "verification_spans": [],
+    "normalized_details": [],
+    "neural_entities_before_resolution": [],
+    "medicine_resolution": [],
+    "requires_medicine_confirmation": false,
+    "rejected_medicine_spans": [],
+    "calibration": {
+      "applied": true,
+      "artifact_sha256": "b61dc5d6a76f0ffef0818fcaf4d86239d33275d8021118532b784d7128f360c0"
+    }
+  }
+]

@@ -1,0 +1,64 @@
+{"id": "challenge-001", "intent": "SOS_REQUEST", "intent_score": 0.9996405839920044, "entities": []}
+{"id": "challenge-002", "intent": "SOS_REQUEST", "intent_score": 0.9976339340209961, "entities": []}
+{"id": "challenge-003", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999973773956299, "entities": []}
+{"id": "challenge-004", "intent": "OUT_OF_SCOPE", "intent_score": 0.999988317489624, "entities": []}
+{"id": "challenge-005", "intent": "OUT_OF_SCOPE", "intent_score": 0.9274545907974243, "entities": [{"label": "WELLNESS", "start": 29, "end": 38, "text": "all right"}]}
+{"id": "challenge-006", "intent": "MEDICATION_TAKEN", "intent_score": 0.9998663663864136, "entities": [{"label": "TIME", "start": 8, "end": 15, "text": "evening"}, {"label": "MEDICINE", "start": 44, "end": 53, "text": "DemoTab A"}]}
+{"id": "challenge-007", "intent": "MEDICATION_SKIP", "intent_score": 0.9922004342079163, "entities": [{"label": "TIME", "start": 14, "end": 20, "text": "midday"}, {"label": "MEDICINE", "start": 29, "end": 38, "text": "DemoTab B"}, {"label": "DATE", "start": 39, "end": 44, "text": "today"}]}
+{"id": "challenge-008", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 22, "end": 31, "text": "DemoTab C"}, {"label": "DURATION", "start": 36, "end": 43, "text": "another"}, {"label": "DURATION", "start": 44, "end": 58, "text": "twenty minutes"}]}
+{"id": "challenge-009", "intent": "MEDICATION_SKIP", "intent_score": 0.9999004602432251, "entities": [{"label": "MEDICINE", "start": 6, "end": 13, "text": "DemoTab"}, {"label": "MEDICINE", "start": 36, "end": 43, "text": "DemoTab"}]}
+{"id": "challenge-010", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9985370635986328, "entities": [{"label": "MEDICINE", "start": 30, "end": 39, "text": "DemoTab A"}, {"label": "DATE", "start": 43, "end": 49, "text": "friday"}]}
+{"id": "challenge-011", "intent": "CLARIFY", "intent_score": 0.9993116855621338, "entities": [{"label": "TIME", "start": 43, "end": 46, "text": "the"}, {"label": "TIME", "start": 47, "end": 54, "text": "evening"}]}
+{"id": "challenge-012", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 21, "end": 28, "text": "the day"}, {"label": "DATE", "start": 35, "end": 43, "text": "tomorrow"}]}
+{"id": "challenge-013", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 12, "end": 17, "text": "tired"}]}
+{"id": "challenge-014", "intent": "LOCATION_SHARE", "intent_score": 0.9999942779541016, "entities": []}
+{"id": "challenge-015", "intent": "OUT_OF_SCOPE", "intent_score": 0.7700549960136414, "entities": []}
+{"id": "challenge-016", "intent": "OUT_OF_SCOPE", "intent_score": 0.9563145041465759, "entities": []}
+{"id": "challenge-017", "intent": "SOS_REQUEST", "intent_score": 0.9999890327453613, "entities": []}
+{"id": "challenge-018", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "challenge-019", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999997615814209, "entities": [{"label": "MEDICINE", "start": 0, "end": 5, "text": "एसओएस"}]}
+{"id": "challenge-020", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999963045120239, "entities": []}
+{"id": "challenge-021", "intent": "SOS_REQUEST", "intent_score": 0.9999934434890747, "entities": []}
+{"id": "challenge-022", "intent": "MEDICATION_TAKEN", "intent_score": 0.9999994039535522, "entities": [{"label": "TIME", "start": 0, "end": 3, "text": "शाम"}, {"label": "MEDICINE", "start": 9, "end": 16, "text": "डेमोटैब"}]}
+{"id": "challenge-023", "intent": "MEDICATION_SKIP", "intent_score": 0.9995162487030029, "entities": [{"label": "DATE", "start": 0, "end": 2, "text": "आज"}, {"label": "TIME", "start": 6, "end": 11, "text": "दोपहर"}, {"label": "MEDICINE", "start": 17, "end": 27, "text": "डेमोटैब बी"}]}
+{"id": "challenge-024", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999819993972778, "entities": [{"label": "MEDICINE", "start": 0, "end": 10, "text": "डेमोटैब सी"}, {"label": "DURATION", "start": 21, "end": 29, "text": "सवा घंटे"}]}
+{"id": "challenge-025", "intent": "MEDICATION_TAKEN", "intent_score": 0.9992851614952087, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "डेमोटैब"}, {"label": "MEDICINE", "start": 28, "end": 35, "text": "डेमोटैब"}]}
+{"id": "challenge-026", "intent": "MEDICATION_LOOKUP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "डेमोटैब"}]}
+{"id": "challenge-027", "intent": "CLARIFY", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 2, "text": "आज"}]}
+{"id": "challenge-028", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 5, "text": "परसों"}]}
+{"id": "challenge-029", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 24, "end": 28, "text": "थकान"}]}
+{"id": "challenge-030", "intent": "LOCATION_SHARE", "intent_score": 0.9985415935516357, "entities": [{"label": "LOCATION", "start": 31, "end": 37, "text": "स्टेशन"}]}
+{"id": "challenge-031", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
+{"id": "challenge-032", "intent": "OUT_OF_SCOPE", "intent_score": 0.9994902610778809, "entities": []}
+{"id": "challenge-033", "intent": "SOS_REQUEST", "intent_score": 0.999757707118988, "entities": [{"label": "WELLNESS", "start": 3, "end": 8, "text": "घसरून"}]}
+{"id": "challenge-034", "intent": "SOS_REQUEST", "intent_score": 1.0, "entities": []}
+{"id": "challenge-035", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999889135360718, "entities": []}
+{"id": "challenge-036", "intent": "OUT_OF_SCOPE", "intent_score": 0.9934641718864441, "entities": []}
+{"id": "challenge-037", "intent": "CLARIFY", "intent_score": 0.9390977621078491, "entities": []}
+{"id": "challenge-038", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 24, "end": 31, "text": "डेमोटॅब"}]}
+{"id": "challenge-039", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "डेमोटॅब"}, {"label": "TIME", "start": 14, "end": 21, "text": "दुपारची"}]}
+{"id": "challenge-040", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "MEDICINE", "start": 0, "end": 10, "text": "डेमोटॅब सी"}, {"label": "DURATION", "start": 19, "end": 23, "text": "पाऊण"}]}
+{"id": "challenge-041", "intent": "MEDICATION_TAKEN", "intent_score": 0.8333151936531067, "entities": [{"label": "MEDICINE", "start": 0, "end": 7, "text": "डेमोटॅब"}, {"label": "MEDICINE", "start": 29, "end": 36, "text": "डेमोटॅब"}]}
+{"id": "challenge-042", "intent": "MEDICATION_LOOKUP", "intent_score": 0.9999983310699463, "entities": []}
+{"id": "challenge-043", "intent": "CLARIFY", "intent_score": 1.0, "entities": []}
+{"id": "challenge-044", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.999951958656311, "entities": [{"label": "DATE", "start": 0, "end": 9, "text": "शुक्रवारी"}]}
+{"id": "challenge-045", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 19, "end": 24, "text": "अशक्त"}]}
+{"id": "challenge-046", "intent": "LOCATION_SHARE", "intent_score": 0.9999265670776367, "entities": [{"label": "LOCATION", "start": 21, "end": 33, "text": "बसस्थानकाजवळ"}]}
+{"id": "challenge-047", "intent": "OUT_OF_SCOPE", "intent_score": 0.9996676445007324, "entities": []}
+{"id": "challenge-048", "intent": "MEDICATION_LOOKUP", "intent_score": 0.6643006205558777, "entities": []}
+{"id": "challenge-049", "intent": "SOS_REQUEST", "intent_score": 0.9995624423027039, "entities": []}
+{"id": "challenge-050", "intent": "OUT_OF_SCOPE", "intent_score": 0.9608040452003479, "entities": []}
+{"id": "challenge-051", "intent": "MEDICATION_TAKEN", "intent_score": 1.0, "entities": []}
+{"id": "challenge-052", "intent": "MEDICATION_SNOOZE", "intent_score": 1.0, "entities": [{"label": "DURATION", "start": 19, "end": 27, "text": "बीस मिनट"}]}
+{"id": "challenge-053", "intent": "APPOINTMENT_LOOKUP", "intent_score": 1.0, "entities": [{"label": "DATE", "start": 0, "end": 11, "text": "अगले सोमवार"}]}
+{"id": "challenge-054", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 28, "end": 31, "text": "low"}]}
+{"id": "challenge-055", "intent": "CLARIFY", "intent_score": 0.9992135763168335, "entities": []}
+{"id": "challenge-056", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999996423721313, "entities": []}
+{"id": "challenge-057", "intent": "SOS_REQUEST", "intent_score": 0.9707859754562378, "entities": []}
+{"id": "challenge-058", "intent": "OUT_OF_SCOPE", "intent_score": 0.9999980926513672, "entities": []}
+{"id": "challenge-059", "intent": "MEDICATION_SKIP", "intent_score": 1.0, "entities": []}
+{"id": "challenge-060", "intent": "MEDICATION_SNOOZE", "intent_score": 0.9999982118606567, "entities": [{"label": "MEDICINE", "start": 0, "end": 10, "text": "डेमोटॅब बी"}, {"label": "DURATION", "start": 20, "end": 31, "text": "ten minutes"}]}
+{"id": "challenge-061", "intent": "APPOINTMENT_LOOKUP", "intent_score": 0.9999058246612549, "entities": []}
+{"id": "challenge-062", "intent": "WELLNESS_REPORT", "intent_score": 1.0, "entities": [{"label": "WELLNESS", "start": 28, "end": 35, "text": "जरा बरं"}]}
+{"id": "challenge-063", "intent": "CLARIFY", "intent_score": 0.9996296167373657, "entities": []}
+{"id": "challenge-064", "intent": "OUT_OF_SCOPE", "intent_score": 1.0, "entities": []}
